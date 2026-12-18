@@ -92,48 +92,28 @@
   .pdf .sl img{width:100%;height:auto;background:#fff}
   .pdf .ct{position:absolute;right:10px;bottom:10px;background:rgba(30,39,51,.82);color:#f7f3e8;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:4px 9px;border-radius:20px;pointer-events:none}
   .pdf .hint{position:absolute;left:10px;bottom:10px;background:rgba(30,39,51,.82);color:#f7f3e8;font:600 11px -apple-system,sans-serif;padding:4px 10px;border-radius:20px;pointer-events:none;transition:opacity .4s}
-  /* progressive blur */
-  .pb{position:fixed;left:50%;width:min(100%,560px);transform:translateX(-50%);z-index:15;pointer-events:none}
-  .pb.top{top:0;height:calc(64px + env(safe-area-inset-top))}
-  .pb.bot{bottom:0;height:calc(70px + env(safe-area-inset-bottom))}
-  .pb i{position:absolute;inset:0}
-  .pb.top i:nth-child(1){backdrop-filter:blur(.6px);-webkit-backdrop-filter:blur(.6px);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
-  .pb.top i:nth-child(2){backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 80%);mask-image:linear-gradient(to bottom,#000 40%,transparent 80%)}
-  .pb.top i:nth-child(3){backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to bottom,#000 28%,transparent 62%);mask-image:linear-gradient(to bottom,#000 28%,transparent 62%)}
-  .pb.top i:nth-child(4){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to bottom,#000 15%,transparent 45%);mask-image:linear-gradient(to bottom,#000 15%,transparent 45%)}
-  .pb.top i:nth-child(5){backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 28%);mask-image:linear-gradient(to bottom,#000 0%,transparent 28%)}
-  .pb.bot i:nth-child(1){backdrop-filter:blur(.6px);-webkit-backdrop-filter:blur(.6px);-webkit-mask-image:linear-gradient(to top,#000 55%,transparent 100%);mask-image:linear-gradient(to top,#000 55%,transparent 100%)}
-  .pb.bot i:nth-child(2){backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(to top,#000 40%,transparent 80%);mask-image:linear-gradient(to top,#000 40%,transparent 80%)}
-  .pb.bot i:nth-child(3){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to top,#000 28%,transparent 62%);mask-image:linear-gradient(to top,#000 28%,transparent 62%)}
-  .pb.bot i:nth-child(4){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to top,#000 15%,transparent 45%);mask-image:linear-gradient(to top,#000 15%,transparent 45%)}
-  .pb.bot i:nth-child(5){backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 28%);mask-image:linear-gradient(to top,#000 0%,transparent 28%)}
-  .pb::after{content:"";position:absolute;inset:0}
-  .pb.top::after{background:linear-gradient(to bottom,rgba(247,243,232,.18),rgba(247,243,232,0))}
-  .pb.bot::after{background:linear-gradient(to top,rgba(247,243,232,.14),rgba(247,243,232,0))}
   /* sin bordes en iPhone: el fondo llena toda la pantalla, también bajo el notch y la barra inferior */
   html{background:linear-gradient(to bottom,var(--paper2) 50%,var(--navy) 50%);min-height:100%}
   @media (max-width:1000px){
     body{background:var(--paper2)}
     .wrap{box-shadow:none;max-width:640px;min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-    .pb{width:100%}
     footer{box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax)}
-    
   }
-  @media (max-height:500px){.pb.top{height:calc(58px + env(safe-area-inset-top))}.pb.bot{height:calc(60px + env(safe-area-inset-bottom))}}
   .duo.big{grid-template-columns:1fr;gap:10px}
   .duo.big figcaption{padding:8px 14px 12px;font-size:12px}
   .duo.big figure.orig img{width:52%;margin:0 auto;display:block;padding-top:10px}
   .duo.big figure.orig figcaption{text-align:center}
-  /* Safari iOS 26 pinta las barras con el color de los elementos fijos pegados al borde: sin capas fijas, el contenido llega hasta arriba y abajo */
-  /* marco a pantalla completa (100vh) con desenfoque progresivo en el 10% superior e inferior */
-  .pb{display:none!important}
-  .fr{position:fixed;left:0;top:0;width:100%;height:100vh;z-index:15;pointer-events:none}
-  .fr i{position:absolute;inset:0}
+  /* desenfoque progresivo: 5 capas de 100vh, cada una más fuerte y más pegada a los bordes */
+  .blur{position:fixed;inset:0 0 auto;height:100vh;z-index:15;pointer-events:none}
+  .blur i{position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));
+    -webkit-mask-image:linear-gradient(#000,transparent var(--h),transparent calc(100% - var(--h)),#000);
+            mask-image:linear-gradient(#000,transparent var(--h),transparent calc(100% - var(--h)),#000)}
 </style>
 </head>
 <body>
-<div class="pb top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<div class="pb bot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="blur" aria-hidden="true">
+  <i style="--b:.6px;--h:10%"></i><i style="--b:1.5px;--h:8%"></i><i style="--b:3px;--h:6%"></i><i style="--b:6px;--h:4%"></i><i style="--b:10px;--h:2.5%"></i>
+</div>
 <div class="wrap">
 
 <header class="top">
@@ -335,21 +315,6 @@
 
 </div>
 <script>
-(function(){
-  var fr=document.createElement('div');fr.className='fr';
-  [[.6,10],[1.5,8],[3,6],[6,4],[10,2.5]].forEach(function(l){
-    var m='linear-gradient(to bottom,#000 0%,transparent '+l[1]+'%,transparent '+(100-l[1])+'%,#000 100%)';
-    var i=document.createElement('i');
-    i.style.cssText='-webkit-backdrop-filter:blur('+l[0]+'px);backdrop-filter:blur('+l[0]+'px);-webkit-mask-image:'+m+';mask-image:'+m;
-    fr.appendChild(i);
-  });
-  document.body.appendChild(fr);
-})();
-(function(){
-  var bot=document.querySelector('.pb.bot'),root=document.documentElement;
-  function f(){var rest=root.scrollHeight-window.innerHeight-window.scrollY;bot.style.opacity=rest>140?1:Math.max(0,rest/140)}
-  window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();
-})();
 (function(){
   function build(el){
     var dir=el.dataset.dir,n=+el.dataset.n,ratio=el.dataset.ratio.split('/'),alt=el.dataset.alt||'';
