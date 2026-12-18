@@ -4,9 +4,8 @@ Mesa de trabajo interactiva: dosieres arrastrables que se abren con un clic y se
 
 ## Estructura
 
-- `index.html` — estructura (HTML)
-- `estilos.css` — estilos
-- `mesa.js` — lógica y animaciones (arrastrar, abrir, pasar páginas, ordenar, visor de PDF)
+- `index.html` — la web
+- `support.js` — runtime necesario
 - `uploads/` — imágenes, vídeo y PDFs de los proyectos
 - `.nojekyll` — evita que GitHub procese los archivos
 
