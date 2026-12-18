@@ -1,1560 +1,1058 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(window.matchMedia("(max-width:700px)").matches&&!/[?&]escritorio/.test(location.search))location.replace("movil.html")}catch(e){}</script>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
+<title>Adrià Carretero · Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
-<style>
-  body{margin:0;background:#cbb08a;}
-  @keyframes none-pf{from{opacity:1}to{opacity:1}}
-  ::selection{background:oklch(65% 0.13 75);color:#fff;}
-  a{color:#31435c;}
-  a:hover{color:oklch(65% 0.13 75);}
-  .bcn-scroll::-webkit-scrollbar{display:none;}
-  .pf-book .page{display:none;pointer-events:auto;}
-  .pf-book .page:first-child{display:block;position:absolute;left:300px;top:0;width:300px;height:390px;}
-  .pf-wide .page:first-child{left:356px;width:356px;height:211px;}
-  .pf-rev .page:first-child{left:276px;width:276px;height:390px;}
-</style>
-</helmet>
+<link rel="stylesheet" href="estilos.css">
+<script src="mesa.js" defer></script>
+</head>
+<body>
+<div id="mesa">
+<div class="e1" data-style="height:{deskH};overflow:{deskOverflow};touch-action:{deskTouch}">
 
-<div style="position:relative;width:100vw;height:{{ deskH }};min-height:820px;overflow:{{ deskOverflow }};background-color:#c9ae87;background-image:repeating-linear-gradient(73deg, rgba(120,88,54,0.055) 0 1px, transparent 1px 3px), repeating-linear-gradient(163deg, rgba(120,88,54,0.045) 0 1px, transparent 1px 4px), repeating-linear-gradient(17deg, rgba(255,246,228,0.06) 0 1px, transparent 1px 5px), radial-gradient(ellipse 60% 45% at 22% 18%, rgba(214,190,158,0.5), transparent 70%), radial-gradient(ellipse 70% 50% at 80% 82%, rgba(163,131,94,0.28), transparent 72%);user-select:none;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',Helvetica,sans-serif;touch-action:{{ deskTouch }};">
+  <div class="e2"></div>
+  <div class="e3"></div>
+  <div class="e4"></div>
 
-  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 22%, rgba(255,244,214,0.3), transparent 58%), radial-gradient(ellipse 130% 110% at 50% 50%, transparent 52%, rgba(86,58,30,0.26) 100%);pointer-events:none;z-index:0;"></div>
-  <div style="position:absolute;right:12%;bottom:9%;width:96px;height:96px;border-radius:50%;border:11px solid rgba(92,58,28,0.2);pointer-events:none;z-index:0;filter:blur(0.6px);"></div>
-  <div style="position:absolute;right:calc(12% - 10px);bottom:calc(9% + 22px);width:96px;height:96px;border-radius:50%;border:5px solid rgba(92,58,28,0.12);pointer-events:none;z-index:0;filter:blur(0.8px);"></div>
-
-  <div style="position:absolute;left:50%;top:22px;transform:translateX(-50%) rotate(-1deg);background:#f7f3e8;padding:10px 26px;box-shadow:0 2px 6px rgba(0,0,0,0.22), 0 10px 24px rgba(0,0,0,0.34);z-index:8;">
-    <div style="position:absolute;left:-18px;top:-8px;width:52px;height:18px;background:rgba(255,255,255,0.45);transform:rotate(-38deg);box-shadow:0 1px 2px rgba(0,0,0,0.1);"></div>
-    <div style="position:absolute;right:-18px;top:-8px;width:52px;height:18px;background:rgba(255,255,255,0.45);transform:rotate(38deg);box-shadow:0 1px 2px rgba(0,0,0,0.1);"></div>
-    <div style="font-size:13px;letter-spacing:0.26em;text-transform:uppercase;color:#31435c;font-weight:700;">Adrià Carretero</div>
-    <div style="font-size:12px;color:#8a7c5e;text-align:center;margin-top:3px;letter-spacing:0.06em;">mesa de trabajo</div>
+  <div class="e5">
+    <div class="e6"></div>
+    <div class="e7"></div>
+    <div class="e8">Adrià Carretero</div>
+    <div class="e9">mesa de trabajo</div>
   </div>
 
-  <div style="display:{{ helpDisplay }};position:absolute;left:28px;top:24px;transform:rotate(-3deg);background:#fbf7ea;padding:14px 18px 12px;max-width:225px;box-shadow:0 2px 6px rgba(0,0,0,0.22), 0 12px 28px rgba(0,0,0,0.34);z-index:8;">
-    <div style="position:absolute;left:50%;top:-9px;transform:translateX(-50%) rotate(2deg);width:64px;height:18px;background:rgba(255,255,255,0.5);box-shadow:0 1px 2px rgba(0,0,0,0.1);"></div>
-    <div style="font-family:'Caveat',cursive;font-size:20px;line-height:1.25;color:#31435c;">Arrastra los dosieres. Clic en uno para abrirlo · dentro, flechas para pasar página.</div>
+  <div class="e10" data-style="display:{helpDisplay}">
+    <div class="e11"></div>
+    <div class="e12">Arrastra los dosieres. Clic en uno para abrirlo · dentro, flechas para pasar página.</div>
   </div>
 
-  <div onClick="{{ toggleTidy }}" style="display:{{ tidyDisplay }};position:absolute;right:28px;top:28px;transform:rotate(2deg);background:rgba(250,244,225,0.92);padding:8px 16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.3);z-index:8;border:1px dashed #b3a582;" style-hover="background:#ffffff;">
-    <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#31435c;font-weight:700;">{{ tidyLabel }}</div>
+  <div class="e13 h1" data-on-click="toggleTidy" data-style="display:{tidyDisplay}">
+    <div class="e14"><span data-text="tidyLabel"></span></div>
   </div>
 
-  <div onClick="{{ closeMax }}" style="position:absolute;inset:0;background:rgba(6,16,30,0.55);z-index:9998;opacity:{{ scrimOpacity }};pointer-events:{{ scrimPointer }};transition:opacity 0.3s;"></div>
+  <div class="e15" data-on-click="closeMax" data-style="opacity:{scrimOpacity};pointer-events:{scrimPointer}"></div>
 
-  <div style="display:{{ lbDisplay }};position:fixed;inset:0;z-index:10000;background:rgba(20,12,4,0.88);">
-    <div onClick="{{ lbClose }}" style="position:absolute;inset:0;cursor:zoom-out;"></div>
-    <div class="bcn-scroll" style="position:absolute;left:0;right:0;top:56px;bottom:56px;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:0 24px;">
-      <canvas ref="{{ lbCanvasRef }}" style="display:block;width:{{ lbWidth }};height:auto;box-shadow:0 24px 60px rgba(0,0,0,0.5);background:#fff;"></canvas>
+  <div class="e16" data-style="display:{lbDisplay}">
+    <div class="e17" data-on-click="lbClose"></div>
+    <div class="bcn-scroll e18">
+      <canvas class="e19" data-ref="lbCanvasRef" data-style="width:{lbWidth}"></canvas>
     </div>
-    <div style="position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;">
-      <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:11px;letter-spacing:0.16em;color:#e9e0cc;">{{ lbTitle }}</div>
-      <div onClick="{{ lbClose }}" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(233,224,204,0.4);color:#e9e0cc;font-size:14px;" style-hover="background:rgba(255,255,255,0.12);">✕</div>
+    <div class="e20">
+      <div class="e21"><span data-text="lbTitle"></span></div>
+      <div class="e22 h2" data-on-click="lbClose">✕</div>
     </div>
-    <div style="position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:10px;">
-      <div onClick="{{ lbPrev }}" style="min-width:34px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(233,224,204,0.4);color:#e9e0cc;font-size:12px;" style-hover="background:rgba(255,255,255,0.12);">◀</div>
-      <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:11px;color:#e9e0cc;min-width:74px;text-align:center;">{{ lbLabel }}</div>
-      <div onClick="{{ lbNext }}" style="min-width:34px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(233,224,204,0.4);color:#e9e0cc;font-size:12px;" style-hover="background:rgba(255,255,255,0.12);">▶</div>
-      <div onClick="{{ lbZoomOut }}" style="min-width:34px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(233,224,204,0.4);color:#e9e0cc;font-size:14px;margin-left:14px;" style-hover="background:rgba(255,255,255,0.12);">−</div>
-      <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:11px;color:#e9e0cc;min-width:46px;text-align:center;">{{ lbZoomLabel }}</div>
-      <div onClick="{{ lbZoomIn }}" style="min-width:34px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(233,224,204,0.4);color:#e9e0cc;font-size:14px;" style-hover="background:rgba(255,255,255,0.12);">+</div>
+    <div class="e23">
+      <div class="e24 h3" data-on-click="lbPrev">◀</div>
+      <div class="e25"><span data-text="lbLabel"></span></div>
+      <div class="e24 h4" data-on-click="lbNext">▶</div>
+      <div class="e26 h5" data-on-click="lbZoomOut">−</div>
+      <div class="e27"><span data-text="lbZoomLabel"></span></div>
+      <div class="e28 h6" data-on-click="lbZoomIn">+</div>
     </div>
   </div>
 
   <!-- DOSIER 01 · PRIORITY CLUB -->
-  <div data-screen-label="Dosier 01" onPointerDown="{{ pc.down }}" style="position:absolute;left:{{ pc.x }}px;top:{{ pc.y }}px;z-index:{{ pc.z }};width:356px;height:211px;transform:rotate({{ pc.r }}deg) scale({{ pc.s }});cursor:{{ pc.cursor }};transition:{{ pc.move }};">
-    <div style="position:absolute;top:-15px;left:16px;width:128px;height:16px;background:#c99f68;border-radius:5px 5px 0 0;display:flex;align-items:center;padding:0 10px;"><span style="font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:#7a5c33;font-weight:700;">01 · Branding</span></div>
-    <div style="position:absolute;inset:0;background:#c99f68;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,0.28), 0 22px 48px rgba(0,0,0,0.42);"></div>
-    <div style="position:absolute;left:-356px;top:0;width:356px;height:211px;background:#b8905c;border-radius:5px 0 0 5px;box-shadow:-4px 6px 12px rgba(0,0,0,0.2), -18px 24px 48px rgba(0,0,0,0.38);opacity:{{ pc.openOp }};transition:opacity 0.3s;pointer-events:none;"></div>
-    <div style="position:absolute;left:-356px;top:0;width:712px;height:211px;pointer-events:none;">
-      <div ref="{{ pc.book }}" class="pf-book pf-wide" style="position:relative;width:712px;height:211px;">
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:5px;"></div>
-          <div style="position:absolute;inset:8px;background:#f7f3e8;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.15);padding:16px 18px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8a7c5e;">DOSIER 01 — BRANDING</div>
-            <div style="font-weight:800;font-size:26px;line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;color:#1e2733;margin-top:8px;">Priority Club</div>
-            <div style="font-size:11px;color:#5c6572;margin-top:6px;">Streetwear · estética Y2K</div>
-            <div style="position:absolute;bottom:14px;left:18px;right:18px;border-top:1px solid #ddd3ba;padding-top:8px;display:flex;flex-direction:column;gap:2px;">
-              <div style="font-size:9.5px;color:#8a7c5e;">Logo + identidad de marca</div>
-              <div style="font-size:9.5px;color:#8a7c5e;">Photoshop · After Effects · Illustrator</div>
+  <div class="e29" data-screen-label="Dosier 01" data-on-pointerdown="pc.down" data-style="left:{pc.x}px;top:{pc.y}px;z-index:{pc.z};transform:rotate({pc.r}deg) scale({pc.s});cursor:{pc.cursor};transition:{pc.move}">
+    <div class="e30"><span class="e31">01 · Branding</span></div>
+    <div class="e32"></div>
+    <div class="e33" data-style="opacity:{pc.openOp}"></div>
+    <div class="e34">
+      <div class="pf-book pf-wide e35" data-ref="pc.book">
+        <div class="page e36" data-density="hard">
+          <div class="e37"></div>
+          <div class="e38">
+            <div class="e39">DOSIER 01 — BRANDING</div>
+            <div class="e40">Priority Club</div>
+            <div class="e41">Streetwear · estética Y2K</div>
+            <div class="e42">
+              <div class="e43">Logo + identidad de marca</div>
+              <div class="e43">Photoshop · After Effects · Illustrator</div>
             </div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:14px 16px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL ENCARGO</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0 0 9px;">Identidad completa para una marca de streetwear con estética Y2K: logotipo, versión animada y un sistema gráfico que sobreviva tanto en prenda como en redes.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">LA DECISIÓN</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0;">Una estrella fugaz como símbolo. La estela comunica velocidad y ambición — una comunidad que corre por delante — y deja un trazo natural para animar la construcción del logo en After Effects.</p>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e45">
+            <div class="e46">EL ENCARGO</div>
+            <p class="e47">Identidad completa para una marca de streetwear con estética Y2K: logotipo, versión animada y un sistema gráfico que sobreviva tanto en prenda como en redes.</p>
+            <div class="e46">LA DECISIÓN</div>
+            <p class="e48">Una estrella fugaz como símbolo. La estela comunica velocidad y ambición — una comunidad que corre por delante — y deja un trazo natural para animar la construcción del logo en After Effects.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:12px;box-sizing:border-box;display:flex;align-items:center;gap:12px;">
-              <div style="background:#ffffff;box-shadow:0 4px 14px rgba(0,0,0,0.12);padding:6px;height:100%;box-sizing:border-box;">
-                <video ref="{{ videoRef }}" src="uploads/logo-assembly.mp4" autoplay="{{ true }}" loop="{{ true }}" muted="{{ true }}" playsinline="{{ true }}" style="display:block;height:100%;width:auto;aspect-ratio:1/1;object-fit:cover;"></video>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e50">
+            <div class="e51">
+              <div class="e52">
+                <video class="e53" src="uploads/logo-assembly.mp4" autoplay loop muted playsinline data-ref="videoRef"></video>
               </div>
-              <div style="font-family:'Caveat',cursive;font-size:17px;color:#31435c;">logo animado&nbsp;</div>
+              <div class="e54">logo animado&nbsp;</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">01 · 1/2</div>
+            <div class="e55">01 · 1/2</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:14px 16px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL RESULTADO</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0 0 9px;">Un logotipo que funciona igual bordado en la etiqueta de una prenda que en movimiento en un reel: reconocible incluso a 32 píxeles, con una estela que da juego para animar cada lanzamiento.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL SISTEMA</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0;">Mayúsculas condensadas, contraste duro blanco/negro y la estrella como único ornamento. Nada decorativo: todo lo que aparece se puede bordar, serigrafiar o animar.</p>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e45">
+            <div class="e46">EL RESULTADO</div>
+            <p class="e47">Un logotipo que funciona igual bordado en la etiqueta de una prenda que en movimiento en un reel: reconocible incluso a 32 píxeles, con una estela que da juego para animar cada lanzamiento.</p>
+            <div class="e46">EL SISTEMA</div>
+            <p class="e48">Mayúsculas condensadas, contraste duro blanco/negro y la estrella como único ornamento. Nada decorativo: todo lo que aparece se puede bordar, serigrafiar o animar.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:14px 16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e50">
+            <div class="e56">
               <div>
-                <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 8px;">APLICACIÓN — REPETICIÓN</div>
-                <div style="font-weight:800;font-size:22px;line-height:0.94;letter-spacing:-0.02em;text-transform:uppercase;color:#1e2733;">Priority Club</div>
-                <div style="font-weight:800;font-size:22px;line-height:0.94;letter-spacing:-0.02em;text-transform:uppercase;color:rgba(30,39,51,0.42);">Priority Club</div>
-                <div style="font-weight:800;font-size:22px;line-height:0.94;letter-spacing:-0.02em;text-transform:uppercase;color:rgba(30,39,51,0.16);">Priority Club</div>
+                <div class="e57">APLICACIÓN — REPETICIÓN</div>
+                <div class="e58">Priority Club</div>
+                <div class="e59">Priority Club</div>
+                <div class="e60">Priority Club</div>
               </div>
-              <div style="font-family:'Caveat',cursive;font-size:15px;color:#31435c;">la marca aguanta la repetición — test de etiqueta</div>
+              <div class="e61">la marca aguanta la repetición — test de etiqueta</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">01 · 2/2</div>
+            <div class="e55">01 · 2/2</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp1 }}" onClick="{{ openM1 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 1 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp1" data-on-click="openM1"></canvas>
+            <div class="e64">MANUAL 1 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp2 }}" onClick="{{ openM2 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 2 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp2" data-on-click="openM2"></canvas>
+            <div class="e66">MANUAL 2 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp3 }}" onClick="{{ openM3 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 3 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp3" data-on-click="openM3"></canvas>
+            <div class="e64">MANUAL 3 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp4 }}" onClick="{{ openM4 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 4 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp4" data-on-click="openM4"></canvas>
+            <div class="e66">MANUAL 4 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp5 }}" onClick="{{ openM5 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 5 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp5" data-on-click="openM5"></canvas>
+            <div class="e64">MANUAL 5 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp6 }}" onClick="{{ openM6 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 6 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp6" data-on-click="openM6"></canvas>
+            <div class="e66">MANUAL 6 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp7 }}" onClick="{{ openM7 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 7 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp7" data-on-click="openM7"></canvas>
+            <div class="e64">MANUAL 7 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp8 }}" onClick="{{ openM8 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 8 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp8" data-on-click="openM8"></canvas>
+            <div class="e66">MANUAL 8 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp9 }}" onClick="{{ openM9 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 9 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp9" data-on-click="openM9"></canvas>
+            <div class="e64">MANUAL 9 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp10 }}" onClick="{{ openM10 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 10 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp10" data-on-click="openM10"></canvas>
+            <div class="e66">MANUAL 10 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp11 }}" onClick="{{ openM11 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 11 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp11" data-on-click="openM11"></canvas>
+            <div class="e64">MANUAL 11 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp12 }}" onClick="{{ openM12 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 12 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp12" data-on-click="openM12"></canvas>
+            <div class="e66">MANUAL 12 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp13 }}" onClick="{{ openM13 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 13 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp13" data-on-click="openM13"></canvas>
+            <div class="e64">MANUAL 13 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp14 }}" onClick="{{ openM14 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 14 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp14" data-on-click="openM14"></canvas>
+            <div class="e66">MANUAL 14 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp15 }}" onClick="{{ openM15 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 15 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp15" data-on-click="openM15"></canvas>
+            <div class="e64">MANUAL 15 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp16 }}" onClick="{{ openM16 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 16 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp16" data-on-click="openM16"></canvas>
+            <div class="e66">MANUAL 16 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <img src="uploads/captura-variants.png" alt="Variants de logo" draggable="{{ false }}" onClick="{{ openImgNew }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;">
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 17 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <img class="e63" src="uploads/captura-variants.png" alt="Variants de logo" draggable="false" data-on-click="openImgNew">
+            <div class="e64">MANUAL 17 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp17 }}" onClick="{{ openM17 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 18 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp17" data-on-click="openM17"></canvas>
+            <div class="e66">MANUAL 18 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp18 }}" onClick="{{ openM18 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 19 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp18" data-on-click="openM18"></canvas>
+            <div class="e64">MANUAL 19 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp19 }}" onClick="{{ openM19 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 20 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp19" data-on-click="openM19"></canvas>
+            <div class="e66">MANUAL 20 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp20 }}" onClick="{{ openM20 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 21 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp20" data-on-click="openM20"></canvas>
+            <div class="e64">MANUAL 21 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <img src="uploads/captura-estil-fotografic.png" alt="Estil fotogràfic" draggable="{{ false }}" onClick="{{ openM21 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;">
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 22 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <img class="e63" src="uploads/captura-estil-fotografic.png" alt="Estil fotogràfic" draggable="false" data-on-click="openM21">
+            <div class="e66">MANUAL 22 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp22 }}" onClick="{{ openM22 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 23 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp22" data-on-click="openM22"></canvas>
+            <div class="e64">MANUAL 23 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp23 }}" onClick="{{ openM23 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 24 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp23" data-on-click="openM23"></canvas>
+            <div class="e66">MANUAL 24 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp24 }}" onClick="{{ openM24 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 25 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp24" data-on-click="openM24"></canvas>
+            <div class="e64">MANUAL 25 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp25 }}" onClick="{{ openM25 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 26 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp25" data-on-click="openM25"></canvas>
+            <div class="e66">MANUAL 26 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp26 }}" onClick="{{ openM26 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 27 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp26" data-on-click="openM26"></canvas>
+            <div class="e64">MANUAL 27 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp27 }}" onClick="{{ openM27 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 28 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp27" data-on-click="openM27"></canvas>
+            <div class="e66">MANUAL 28 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp28 }}" onClick="{{ openM28 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 29 / 30</div>
+        <div class="page e36">
+          <div class="e44"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="pcp28" data-on-click="openM28"></canvas>
+            <div class="e64">MANUAL 29 / 30</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#c99f68;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ pcp29 }}" onClick="{{ openM29 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 30 / 30</div>
+        <div class="page e36">
+          <div class="e49"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="pcp29" data-on-click="openM29"></canvas>
+            <div class="e66">MANUAL 30 / 30</div>
           </div>
         </div>
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b8905c;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;display:flex;align-items:center;justify-content:center;"><div style="font-family:'Caveat',cursive;font-size:17px;color:#8a7c5e;">— fin del dosier —</div></div>
+        <div class="page e36" data-density="hard">
+          <div class="e44"></div>
+          <div class="e67"><div class="e68">— fin del dosier —</div></div>
         </div>
       </div>
     </div>
-    <div onPointerDown="{{ pc.prev }}" title="Página anterior" style="position:absolute;left:-394px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ pc.prevOp }};pointer-events:{{ pc.prevPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(-4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-    <div onPointerDown="{{ pc.next }}" title="Pasar página" style="position:absolute;right:-40px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ pc.nextOp }};pointer-events:{{ pc.nextPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e69 h7" title="Página anterior" data-on-pointerdown="pc.prev" data-style="opacity:{pc.prevOp};pointer-events:{pc.prevPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e71 h8" title="Pasar página" data-on-pointerdown="pc.next" data-style="opacity:{pc.nextOp};pointer-events:{pc.nextPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
   </div>
 
   <!-- DOSIER 02 · SEVERANCE -->
-  <div data-screen-label="Dosier 02" onPointerDown="{{ sev.down }}" style="position:absolute;left:{{ sev.x }}px;top:{{ sev.y }}px;z-index:{{ sev.z }};width:300px;height:390px;transform:rotate({{ sev.r }}deg) scale({{ sev.s }});cursor:{{ sev.cursor }};transition:{{ sev.move }};">
-    <div style="position:absolute;top:-15px;left:16px;width:128px;height:16px;background:#bfa06f;border-radius:5px 5px 0 0;display:flex;align-items:center;padding:0 10px;"><span style="font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71592f;font-weight:700;">02 · Editorial</span></div>
-    <div style="position:absolute;inset:0;background:#bfa06f;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,0.28), 0 22px 48px rgba(0,0,0,0.42);"></div>
-    <div style="position:absolute;left:-300px;top:0;width:300px;height:390px;background:#b2935f;border-radius:5px 0 0 5px;box-shadow:-4px 6px 12px rgba(0,0,0,0.2), -18px 24px 48px rgba(0,0,0,0.38);opacity:{{ sev.openOp }};transition:opacity 0.3s;pointer-events:none;"></div>
-    <div style="position:absolute;left:-300px;top:0;width:600px;height:390px;pointer-events:none;">
-      <div ref="{{ sev.book }}" class="pf-book" style="position:relative;width:600px;height:390px;">
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#bfa06f;border-radius:5px;"></div>
-          <div style="position:absolute;inset:10px;background:#f7f3e8;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.15);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8a7c5e;">DOSIER 02 — CARTEL</div>
-            <div style="font-weight:800;font-size:34px;line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;color:#1e2733;margin-top:14px;">Severance</div>
-            <div style="font-size:13px;color:#5c6572;margin-top:10px;">Rediseño — Estilo Tipográfico Internacional</div>
-            <div style="position:absolute;bottom:22px;left:22px;right:22px;border-top:1px solid #ddd3ba;padding-top:12px;display:flex;flex-direction:column;gap:4px;">
-              <div style="font-size:11px;color:#8a7c5e;">Dirección tipográfica</div>
-              <div style="font-size:11px;color:#8a7c5e;">Adobe Illustrator</div>
+  <div class="e72" data-screen-label="Dosier 02" data-on-pointerdown="sev.down" data-style="left:{sev.x}px;top:{sev.y}px;z-index:{sev.z};transform:rotate({sev.r}deg) scale({sev.s});cursor:{sev.cursor};transition:{sev.move}">
+    <div class="e73"><span class="e74">02 · Editorial</span></div>
+    <div class="e75"></div>
+    <div class="e76" data-style="opacity:{sev.openOp}"></div>
+    <div class="e77">
+      <div class="pf-book e78" data-ref="sev.book">
+        <div class="page e36" data-density="hard">
+          <div class="e79"></div>
+          <div class="e80">
+            <div class="e39">DOSIER 02 — CARTEL</div>
+            <div class="e81">Severance</div>
+            <div class="e82">Rediseño — Estilo Tipográfico Internacional</div>
+            <div class="e83">
+              <div class="e84">Dirección tipográfica</div>
+              <div class="e84">Adobe Illustrator</div>
             </div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b2935f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:18px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 8px;">EL PUNTO DE PARTIDA</div>
-            <img src="uploads/small/vinilo-713.jpg" alt="Cartel original" draggable="{{ false }}" style="display:block;width:150px;height:196px;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,0.2);transform:rotate(-2deg);margin:4px 0 12px;">
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0;">El cartel original vende misterio de prestigio: oscuridad, rostro dividido, serifa elegante. Comunica «drama premium», pero no dice nada del mundo de la serie.</p>
+        <div class="page e36">
+          <div class="e85"></div>
+          <div class="e86">
+            <div class="e87">EL PUNTO DE PARTIDA</div>
+            <img class="e88" src="uploads/small/vinilo-713.jpg" alt="Cartel original" draggable="false">
+            <p class="e89">El cartel original vende misterio de prestigio: oscuridad, rostro dividido, serifa elegante. Comunica «drama premium», pero no dice nada del mundo de la serie.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#bfa06f;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:16px;box-sizing:border-box;">
-              <img src="uploads/SEVERANCE.png" alt="Rediseño Severance" draggable="{{ false }}" style="display:block;width:227px;height:301px;object-fit:contain;box-shadow:0 4px 14px rgba(0,0,0,0.15);position:absolute;left:28px;top:60px;"><div style="font-family:'Caveat',cursive;font-size:19px;color:#31435c;margin-top:10px;text-align:center;">el rediseño — como lo vería Lumon</div>
+        <div class="page e36">
+          <div class="e90"></div>
+          <div class="e50">
+            <div class="e91">
+              <img class="e92" src="uploads/SEVERANCE.png" alt="Rediseño Severance" draggable="false"><div class="e93">el rediseño — como lo vería Lumon</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">02 · 1/2</div>
+            <div class="e55">02 · 1/2</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b2935f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 6px;">EL GIRO</div>
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0 0 16px;">En lugar de vender la serie desde fuera, el rediseño la cuenta desde dentro de Lumon: retícula estricta, mayúsculas, un único acento de color. El cartel como documento corporativo — el horror está en el orden.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 6px;">POR QUÉ FUNCIONA</div>
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0;">El Estilo Tipográfico Internacional nació para transmitir neutralidad y eficiencia: exactamente lo que Lumon finge ser. La forma es el mensaje.</p>
+        <div class="page e36">
+          <div class="e85"></div>
+          <div class="e94">
+            <div class="e95">EL GIRO</div>
+            <p class="e96">En lugar de vender la serie desde fuera, el rediseño la cuenta desde dentro de Lumon: retícula estricta, mayúsculas, un único acento de color. El cartel como documento corporativo — el horror está en el orden.</p>
+            <div class="e95">POR QUÉ FUNCIONA</div>
+            <p class="e89">El Estilo Tipográfico Internacional nació para transmitir neutralidad y eficiencia: exactamente lo que Lumon finge ser. La forma es el mensaje.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#bfa06f;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:16px;box-sizing:border-box;">
-              <img src="uploads/SEVERANCE.png" alt="Detalle tipográfico" draggable="{{ false }}" style="display:block;width:238px;height:317px;object-fit:cover;object-position:top center;box-shadow:0 4px 14px rgba(0,0,0,0.15);"><div style="font-family:'Caveat',cursive;font-size:18px;color:#31435c;margin-top:10px;text-align:center;">detalle — jerarquía y retícula</div>
+        <div class="page e36">
+          <div class="e90"></div>
+          <div class="e50">
+            <div class="e91">
+              <img class="e97" src="uploads/SEVERANCE.png" alt="Detalle tipográfico" draggable="false"><div class="e98">detalle — jerarquía y retícula</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">02 · 2/2</div>
+            <div class="e55">02 · 2/2</div>
           </div>
         </div>
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b2935f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;display:flex;align-items:center;justify-content:center;"><div style="font-family:'Caveat',cursive;font-size:20px;color:#8a7c5e;">— fin del dosier —</div></div>
+        <div class="page e36" data-density="hard">
+          <div class="e85"></div>
+          <div class="e67"><div class="e99">— fin del dosier —</div></div>
         </div>
       </div>
     </div>
-    <div onPointerDown="{{ sev.prev }}" title="Página anterior" style="position:absolute;left:-338px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ sev.prevOp }};pointer-events:{{ sev.prevPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(-4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-    <div onPointerDown="{{ sev.next }}" title="Pasar página" style="position:absolute;right:-38px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ sev.nextOp }};pointer-events:{{ sev.nextPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e100 h9" title="Página anterior" data-on-pointerdown="sev.prev" data-style="opacity:{sev.prevOp};pointer-events:{sev.prevPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e101 h10" title="Pasar página" data-on-pointerdown="sev.next" data-style="opacity:{sev.nextOp};pointer-events:{sev.nextPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
   </div>
 
   <!-- DOSIER 04 · MAGAZINE -->
-  <div data-screen-label="Dosier 04" onPointerDown="{{ mag.down }}" style="position:absolute;left:{{ mag.x }}px;top:{{ mag.y }}px;z-index:{{ mag.z }};width:300px;height:390px;transform:rotate({{ mag.r }}deg) scale({{ mag.s }});cursor:{{ mag.cursor }};transition:{{ mag.move }};">
-    <div style="position:absolute;top:-15px;left:16px;width:128px;height:16px;background:#b09468;border-radius:5px 5px 0 0;display:flex;align-items:center;padding:0 10px;"><span style="font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:#68512c;font-weight:700;">04 · Editorial</span></div>
-    <div style="position:absolute;inset:0;background:#b09468;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,0.28), 0 22px 48px rgba(0,0,0,0.42);"></div>
-    <div style="position:absolute;left:-300px;top:0;width:300px;height:390px;background:#a4885d;border-radius:5px 0 0 5px;box-shadow:-4px 6px 12px rgba(0,0,0,0.2), -18px 24px 48px rgba(0,0,0,0.38);opacity:{{ mag.openOp }};transition:opacity 0.3s;pointer-events:none;"></div>
-    <div style="position:absolute;left:-300px;top:0;width:600px;height:390px;pointer-events:none;">
-      <div ref="{{ mag.book }}" class="pf-book" style="position:relative;width:600px;height:390px;">
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b09468;border-radius:5px;"></div>
-          <div style="position:absolute;inset:10px;background:#f7f3e8;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.15);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8a7c5e;">DOSIER 04 — REVISTA</div>
-            <div style="font-weight:800;font-size:34px;line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;color:#1e2733;margin-top:14px;">Octane Redesign</div>
-            <div style="font-size:13px;color:#5c6572;margin-top:10px;">De editorial clásico a brutalista</div>
-            <div style="position:absolute;bottom:22px;left:22px;right:22px;border-top:1px solid #ddd3ba;padding-top:12px;display:flex;flex-direction:column;gap:4px;">
-              <div style="font-size:11px;color:#8a7c5e;">Duración: 1–7 días</div>
-              <div style="font-size:11px;color:#8a7c5e;">Photoshop · Blender · Procreate</div>
+  <div class="e72" data-screen-label="Dosier 04" data-on-pointerdown="mag.down" data-style="left:{mag.x}px;top:{mag.y}px;z-index:{mag.z};transform:rotate({mag.r}deg) scale({mag.s});cursor:{mag.cursor};transition:{mag.move}">
+    <div class="e102"><span class="e103">04 · Editorial</span></div>
+    <div class="e104"></div>
+    <div class="e105" data-style="opacity:{mag.openOp}"></div>
+    <div class="e77">
+      <div class="pf-book e78" data-ref="mag.book">
+        <div class="page e36" data-density="hard">
+          <div class="e106"></div>
+          <div class="e80">
+            <div class="e39">DOSIER 04 — REVISTA</div>
+            <div class="e81">Octane Redesign</div>
+            <div class="e82">De editorial clásico a brutalista</div>
+            <div class="e83">
+              <div class="e84">Duración: 1–7 días</div>
+              <div class="e84">Photoshop · Blender · Procreate</div>
             </div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#a4885d;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 6px;">EL ENCARGO</div>
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0 0 16px;">Rediseñar la revista OCTANE como ejercicio intensivo de una semana: llevarla del editorial clásico al brutalismo sin perder la identidad de la cabecera.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 6px;">EL LÍMITE</div>
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0;">Entre 1 y 7 días de plazo. La restricción de tiempo obligó a decidir rápido y a defender cada decisión: no hay una sola página «segura».</p>
+        <div class="page e36">
+          <div class="e107"></div>
+          <div class="e94">
+            <div class="e95">EL ENCARGO</div>
+            <p class="e96">Rediseñar la revista OCTANE como ejercicio intensivo de una semana: llevarla del editorial clásico al brutalismo sin perder la identidad de la cabecera.</p>
+            <div class="e95">EL LÍMITE</div>
+            <p class="e89">Entre 1 y 7 días de plazo. La restricción de tiempo obligó a decidir rápido y a defender cada decisión: no hay una sola página «segura».</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b09468;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:16px;box-sizing:border-box;position:relative;">
-              <img src="uploads/small/ilustracion.webp" alt="Portada OCTANE" draggable="{{ false }}" style="display:block;width:170px;height:216px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,0.2);transform:rotate(-2deg);position:absolute;left:18px;top:20px;">
-              <img src="uploads/small/sin-titulo-2.webp" alt="Interior OCTANE" draggable="{{ false }}" style="display:block;width:150px;height:190px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,0.2);transform:rotate(3deg);position:absolute;right:12px;bottom:40px;">
-              <div style="font-family:'Caveat',cursive;font-size:18px;color:#31435c;position:absolute;left:20px;bottom:12px;">portada + interior</div>
+        <div class="page e36">
+          <div class="e108"></div>
+          <div class="e50">
+            <div class="e109">
+              <img class="e110" src="uploads/small/ilustracion.webp" alt="Portada OCTANE" draggable="false">
+              <img class="e111" src="uploads/small/sin-titulo-2.webp" alt="Interior OCTANE" draggable="false">
+              <div class="e112">portada + interior</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">04 · 1/2</div>
+            <div class="e55">04 · 1/2</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#a4885d;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 6px;">LA DECISIÓN</div>
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0 0 16px;">Tratar la tipografía como imagen: cuerpos enormes, una retícula que se rompe con intención y aperturas de sección modeladas en 3D con Blender.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 6px;">EL RESULTADO</div>
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0;">Cada pliego alterna orden y ruptura, manteniendo la esencia de la cabecera original. Una revista que pide ser hojeada, no solo leída.</p>
+        <div class="page e36">
+          <div class="e107"></div>
+          <div class="e94">
+            <div class="e95">LA DECISIÓN</div>
+            <p class="e96">Tratar la tipografía como imagen: cuerpos enormes, una retícula que se rompe con intención y aperturas de sección modeladas en 3D con Blender.</p>
+            <div class="e95">EL RESULTADO</div>
+            <p class="e89">Cada pliego alterna orden y ruptura, manteniendo la esencia de la cabecera original. Una revista que pide ser hojeada, no solo leída.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b09468;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:16px;box-sizing:border-box;">
-              <img src="uploads/small/sin-titulo-2.webp" alt="Interior OCTANE" draggable="{{ false }}" style="display:block;width:100%;height:300px;object-fit:cover;object-position:top center;box-shadow:0 4px 14px rgba(0,0,0,0.15);">
-              <div style="font-family:'Caveat',cursive;font-size:18px;color:#31435c;margin-top:10px;text-align:center;">pliego interior — estructura y ruptura</div>
+        <div class="page e36">
+          <div class="e108"></div>
+          <div class="e50">
+            <div class="e91">
+              <img class="e113" src="uploads/small/sin-titulo-2.webp" alt="Interior OCTANE" draggable="false">
+              <div class="e98">pliego interior — estructura y ruptura</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">04 · 2/2</div>
+            <div class="e55">04 · 2/2</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#a4885d;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#2a1a12;border-radius:2px;overflow:hidden;">
-            <img src="uploads/small/ilustracion.webp" alt="Portada OCTANE" draggable="{{ false }}" style="display:block;width:100%;height:100%;object-fit:contain;">
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e107"></div>
+          <div class="e114">
+            <img class="e115" src="uploads/small/ilustracion.webp" alt="Portada OCTANE" draggable="false">
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b09468;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#fff;border-radius:2px;overflow:hidden;">
-            <img src="uploads/small/sin-titulo-2.webp" alt="Pliego interior OCTANE" draggable="{{ false }}" style="display:block;width:100%;height:100%;object-fit:contain;">
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e108"></div>
+          <div class="e117">
+            <img class="e115" src="uploads/small/sin-titulo-2.webp" alt="Pliego interior OCTANE" draggable="false">
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#a4885d;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;display:flex;align-items:center;justify-content:center;"><div style="font-family:'Caveat',cursive;font-size:20px;color:#8a7c5e;">— fin del dosier —</div></div>
+        <div class="page e36" data-density="hard">
+          <div class="e107"></div>
+          <div class="e67"><div class="e99">— fin del dosier —</div></div>
         </div>
       </div>
     </div>
-    <div onPointerDown="{{ mag.prev }}" title="Página anterior" style="position:absolute;left:-338px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ mag.prevOp }};pointer-events:{{ mag.prevPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(-4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-    <div onPointerDown="{{ mag.next }}" title="Pasar página" style="position:absolute;right:-38px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ mag.nextOp }};pointer-events:{{ mag.nextPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e100 h11" title="Página anterior" data-on-pointerdown="mag.prev" data-style="opacity:{mag.prevOp};pointer-events:{mag.prevPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e101 h12" title="Pasar página" data-on-pointerdown="mag.next" data-style="opacity:{mag.nextOp};pointer-events:{mag.nextPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
   </div>
 
   <!-- DOSIER 07 · SOLELL CAFÉ -->
-  <div data-screen-label="Dosier 07" onPointerDown="{{ cafe.down }}" style="position:absolute;left:{{ cafe.x }}px;top:{{ cafe.y }}px;z-index:{{ cafe.z }};width:356px;height:211px;transform:rotate({{ cafe.r }}deg) scale({{ cafe.s }});cursor:{{ cafe.cursor }};transition:{{ cafe.move }};">
-    <div style="position:absolute;top:-15px;left:16px;width:128px;height:16px;background:#7183b8;border-radius:5px 5px 0 0;display:flex;align-items:center;padding:0 10px;"><span style="font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:#3b4a75;font-weight:700;">07 · Branding</span></div>
-    <div style="position:absolute;inset:0;background:#7183b8;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,0.28), 0 22px 48px rgba(0,0,0,0.42);"></div>
-    <div style="position:absolute;left:-356px;top:0;width:356px;height:211px;background:#65779f;border-radius:5px 0 0 5px;box-shadow:-4px 6px 12px rgba(0,0,0,0.2), -18px 24px 48px rgba(0,0,0,0.38);opacity:{{ cafe.openOp }};transition:opacity 0.3s;pointer-events:none;"></div>
-    <div style="position:absolute;left:-356px;top:0;width:712px;height:211px;pointer-events:none;">
-      <div ref="{{ cafe.book }}" class="pf-book pf-wide" style="position:relative;width:712px;height:211px;">
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:5px;"></div>
-          <div style="position:absolute;inset:8px;background:#f7f3e8;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.15);padding:16px 18px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8a7c5e;">DOSIER 07 — BRANDING</div>
-            <div style="font-weight:800;font-size:26px;line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;color:#1e2733;margin-top:8px;">Solell Café</div>
-            <div style="font-size:11px;color:#5c6572;margin-top:6px;">Cafetería de barrio · Barcelona</div>
-            <div style="position:absolute;bottom:14px;left:18px;right:18px;border-top:1px solid #ddd3ba;padding-top:8px;display:flex;flex-direction:column;gap:2px;">
-              <div style="font-size:9.5px;color:#8a7c5e;">Identidad + packaging + uniforme</div>
-              <div style="font-size:9.5px;color:#8a7c5e;">Illustrator · Photoshop · Blender</div>
+  <div class="e29" data-screen-label="Dosier 07" data-on-pointerdown="cafe.down" data-style="left:{cafe.x}px;top:{cafe.y}px;z-index:{cafe.z};transform:rotate({cafe.r}deg) scale({cafe.s});cursor:{cafe.cursor};transition:{cafe.move}">
+    <div class="e119"><span class="e120">07 · Branding</span></div>
+    <div class="e121"></div>
+    <div class="e122" data-style="opacity:{cafe.openOp}"></div>
+    <div class="e34">
+      <div class="pf-book pf-wide e35" data-ref="cafe.book">
+        <div class="page e36" data-density="hard">
+          <div class="e123"></div>
+          <div class="e38">
+            <div class="e39">DOSIER 07 — BRANDING</div>
+            <div class="e40">Solell Café</div>
+            <div class="e41">Cafetería de barrio · Barcelona</div>
+            <div class="e42">
+              <div class="e43">Identidad + packaging + uniforme</div>
+              <div class="e43">Illustrator · Photoshop · Blender</div>
             </div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:14px 16px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL ENCARGO</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0 0 9px;">Identidad para la cafetería hermana de Solell Jewelry: mismo espíritu mediterráneo, otro ritual. Tenía que sentirse artesanal y de barrio, pero aguantar al lado de las cadenas de especialidad.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">LA DECISIÓN</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0;">Barcelona ya tenía la textura: el trencadís. Azul cobalto sobre blanco roto, un monograma con carácter tipográfico propio, y dejar que el patrón haga el trabajo duro en cada superficie.</p>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e45">
+            <div class="e46">EL ENCARGO</div>
+            <p class="e47">Identidad para la cafetería hermana de Solell Jewelry: mismo espíritu mediterráneo, otro ritual. Tenía que sentirse artesanal y de barrio, pero aguantar al lado de las cadenas de especialidad.</p>
+            <div class="e46">LA DECISIÓN</div>
+            <p class="e48">Barcelona ya tenía la textura: el trencadís. Azul cobalto sobre blanco roto, un monograma con carácter tipográfico propio, y dejar que el patrón haga el trabajo duro en cada superficie.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:14px 16px;box-sizing:border-box;display:flex;align-items:center;gap:14px;text-align:left;">
-              <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;position:absolute;left:16px;top:12px;">EL PORQUÉ</div>
-              <img src="uploads/monograma-solell.svg" alt="Monograma Solell Café" draggable="{{ false }}" style="display:block;width:78px;height:110px;object-fit:contain;flex:none;">
-              <p style="font-size:9.5px;line-height:1.5;color:#3a4250;margin:0;">Dos gotas que se encuentran: la de café que cae y el sol que sale — <em>solell</em> significa «soleado» en catalán. El monograma condensa el ritual de cada mañana: algo oscuro, algo luminoso, y el instante en que se tocan.</p>
-              <div style="font-family:'Caveat',cursive;font-size:14px;color:#8a7c5e;position:absolute;right:14px;bottom:26px;">todo lo demás sale de aquí</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e50">
+            <div class="e126">
+              <div class="e127">EL PORQUÉ</div>
+              <img class="e128" src="uploads/monograma-solell.svg" alt="Monograma Solell Café" draggable="false">
+              <p class="e129">Dos gotas que se encuentran: la de café que cae y el sol que sale — <em>solell</em> significa «soleado» en catalán. El monograma condensa el ritual de cada mañana: algo oscuro, algo luminoso, y el instante en que se tocan.</p>
+              <div class="e130">todo lo demás sale de aquí</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">07 · 1/3</div>
+            <div class="e55">07 · 1/3</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:14px 16px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL NOMBRE</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0 0 9px;">Solell comparte apellido con la joyería: la misma familia, dos rituales distintos. El nombre ya traía consigo el sol, el Mediterráneo y el barrio — solo había que servirlo en taza.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">LA VOZ</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0;">Cercana y en catalán primero. La marca no grita: saluda como se saluda al camarero que ya sabe qué vas a pedir.</p>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e45">
+            <div class="e46">EL NOMBRE</div>
+            <p class="e47">Solell comparte apellido con la joyería: la misma familia, dos rituales distintos. El nombre ya traía consigo el sol, el Mediterráneo y el barrio — solo había que servirlo en taza.</p>
+            <div class="e46">LA VOZ</div>
+            <p class="e48">Cercana y en catalán primero. La marca no grita: saluda como se saluda al camarero que ya sabe qué vas a pedir.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:12px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;">
-              <img src="uploads/coffee-cup.jpg" alt="Vasos Solell Café" draggable="{{ false }}" style="display:block;width:100%;flex:1;min-height:0;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,0.15);">
-              <div style="font-family:'Caveat',cursive;font-size:14px;color:#31435c;text-align:center;">el trencadís envuelve el vaso</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e50">
+            <div class="e131">
+              <img class="e132" src="uploads/coffee-cup.jpg" alt="Vasos Solell Café" draggable="false">
+              <div class="e133">el trencadís envuelve el vaso</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">07 · 2/3</div>
+            <div class="e55">07 · 2/3</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:14px 16px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL SISTEMA</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0 0 9px;">Dos piezas lo hacen todo: el monograma S — dos gotas que se encuentran, tipografía serif afilada — y el patrón de trencadís azul, herencia directa del mosaico de Gaudí. Juntas visten vaso, bolsa, delantal y fachada sin repetirse nunca igual.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL DETALLE</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0;">Las bolsas hablan catalán — «feliços de fer el teu dia especial» — porque la marca es de barrio antes que de franquicia.</p>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e45">
+            <div class="e46">EL SISTEMA</div>
+            <p class="e47">Dos piezas lo hacen todo: el monograma S — dos gotas que se encuentran, tipografía serif afilada — y el patrón de trencadís azul, herencia directa del mosaico de Gaudí. Juntas visten vaso, bolsa, delantal y fachada sin repetirse nunca igual.</p>
+            <div class="e46">EL DETALLE</div>
+            <p class="e48">Las bolsas hablan catalán — «feliços de fer el teu dia especial» — porque la marca es de barrio antes que de franquicia.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:12px;box-sizing:border-box;position:relative;">
-              <img src="uploads/coffee-mockup.jpg" alt="Bolsa Solell Café" draggable="{{ false }}" style="display:block;width:120px;height:150px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,0.2);transform:rotate(-2deg);position:absolute;left:16px;top:14px;">
-              <img src="uploads/delantal.jpg" alt="Delantal Solell Café" draggable="{{ false }}" style="display:block;width:100px;height:126px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,0.2);transform:rotate(3.5deg);position:absolute;right:14px;bottom:26px;">
-              <div style="font-family:'Caveat',cursive;font-size:13px;color:#31435c;position:absolute;left:16px;bottom:10px;">bolsa + delantal — la marca vestida</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e50">
+            <div class="e134">
+              <img class="e135" src="uploads/coffee-mockup.jpg" alt="Bolsa Solell Café" draggable="false">
+              <img class="e136" src="uploads/delantal.jpg" alt="Delantal Solell Café" draggable="false">
+              <div class="e137">bolsa + delantal — la marca vestida</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">07 · 3/3</div>
+            <div class="e55">07 · 3/3</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:14px 16px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL MANUAL</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0 0 9px;">Todo el sistema está documentado en un manual de identidad de 18 páginas: esencia y tono, naming, justificación del símbolo, construcción, color, tipografía y aplicaciones. Versión 4.0 · uso interno.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:8px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL TAGLINE</div>
-            <p style="font-size:9.5px;line-height:1.45;color:#3a4250;margin:0 0 14px;">«On el cafè troba la llum.» Un lugar donde vive el sol.</p>
-            <a href="uploads/manual-solell.pdf" target="_blank" style="display:inline-block;font-size:12px;">Abrir el manual en grande →</a>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e45">
+            <div class="e46">EL MANUAL</div>
+            <p class="e47">Todo el sistema está documentado en un manual de identidad de 18 páginas: esencia y tono, naming, justificación del símbolo, construcción, color, tipografía y aplicaciones. Versión 4.0 · uso interno.</p>
+            <div class="e46">EL TAGLINE</div>
+            <p class="e138">«On el cafè troba la llum.» Un lugar donde vive el sol.</p>
+            <a class="e139" href="uploads/manual-solell.pdf" target="_blank">Abrir el manual en grande →</a>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp1 }}" onClick="{{ openC1 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 1 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp1" data-on-click="openC1"></canvas>
+            <div class="e66">MANUAL 1 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp2 }}" onClick="{{ openC2 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 2 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp2" data-on-click="openC2"></canvas>
+            <div class="e64">MANUAL 2 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp3 }}" onClick="{{ openC3 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 3 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp3" data-on-click="openC3"></canvas>
+            <div class="e66">MANUAL 3 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp4 }}" onClick="{{ openC4 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 4 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp4" data-on-click="openC4"></canvas>
+            <div class="e64">MANUAL 4 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp5 }}" onClick="{{ openC5 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 5 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp5" data-on-click="openC5"></canvas>
+            <div class="e66">MANUAL 5 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp6 }}" onClick="{{ openC6 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 6 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp6" data-on-click="openC6"></canvas>
+            <div class="e64">MANUAL 6 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp7 }}" onClick="{{ openC7 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 7 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp7" data-on-click="openC7"></canvas>
+            <div class="e66">MANUAL 7 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp8 }}" onClick="{{ openC8 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 8 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp8" data-on-click="openC8"></canvas>
+            <div class="e64">MANUAL 8 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp9 }}" onClick="{{ openC9 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 9 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp9" data-on-click="openC9"></canvas>
+            <div class="e66">MANUAL 9 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp10 }}" onClick="{{ openC10 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 10 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp10" data-on-click="openC10"></canvas>
+            <div class="e64">MANUAL 10 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp11 }}" onClick="{{ openC11 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 11 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp11" data-on-click="openC11"></canvas>
+            <div class="e66">MANUAL 11 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp12 }}" onClick="{{ openC12 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 12 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp12" data-on-click="openC12"></canvas>
+            <div class="e64">MANUAL 12 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp13 }}" onClick="{{ openC13 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 13 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp13" data-on-click="openC13"></canvas>
+            <div class="e66">MANUAL 13 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp14 }}" onClick="{{ openC14 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 14 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp14" data-on-click="openC14"></canvas>
+            <div class="e64">MANUAL 14 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp15 }}" onClick="{{ openC15 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 15 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp15" data-on-click="openC15"></canvas>
+            <div class="e66">MANUAL 15 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp16 }}" onClick="{{ openC16 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 16 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp16" data-on-click="openC16"></canvas>
+            <div class="e64">MANUAL 16 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#7183b8;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp17 }}" onClick="{{ openC17 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;right:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 17 / 18</div>
+        <div class="page e36">
+          <div class="e125"></div>
+          <div class="e65">
+            <canvas class="e63" data-ref="cfp17" data-on-click="openC17"></canvas>
+            <div class="e66">MANUAL 17 / 18</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ cfp18 }}" onClick="{{ openC18 }}" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;left:12px;bottom:10px;font-family:ui-monospace,'SF Mono',monospace;font-size:9px;color:#a89a78;">MANUAL 18 / 18</div>
+        <div class="page e36">
+          <div class="e124"></div>
+          <div class="e62">
+            <canvas class="e63" data-ref="cfp18" data-on-click="openC18"></canvas>
+            <div class="e64">MANUAL 18 / 18</div>
           </div>
         </div>
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#65779f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;display:flex;align-items:center;justify-content:center;"><div style="font-family:'Caveat',cursive;font-size:17px;color:#8a7c5e;">— fin del dosier —</div></div>
+        <div class="page e36" data-density="hard">
+          <div class="e124"></div>
+          <div class="e67"><div class="e68">— fin del dosier —</div></div>
         </div>
       </div>
     </div>
-    <div onPointerDown="{{ cafe.prev }}" title="Página anterior" style="position:absolute;left:-394px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ cafe.prevOp }};pointer-events:{{ cafe.prevPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(-4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-    <div onPointerDown="{{ cafe.next }}" title="Pasar página" style="position:absolute;right:-40px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ cafe.nextOp }};pointer-events:{{ cafe.nextPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e69 h13" title="Página anterior" data-on-pointerdown="cafe.prev" data-style="opacity:{cafe.prevOp};pointer-events:{cafe.prevPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e71 h14" title="Pasar página" data-on-pointerdown="cafe.next" data-style="opacity:{cafe.nextOp};pointer-events:{cafe.nextPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
   </div>
 
   <!-- DOSIER 08 · REVISTA GATOS -->
-  <div data-screen-label="Dosier 08" onPointerDown="{{ rev.down }}" style="position:absolute;left:{{ rev.x }}px;top:{{ rev.y }}px;z-index:{{ rev.z }};width:276px;height:390px;transform:rotate({{ rev.r }}deg) scale({{ rev.s }});cursor:{{ rev.cursor }};transition:{{ rev.move }};">
-    <div style="position:absolute;top:-15px;left:16px;width:128px;height:16px;background:#b88a74;border-radius:5px 5px 0 0;display:flex;align-items:center;padding:0 10px;"><span style="font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:#6a4636;font-weight:700;">08 · Editorial</span></div>
-    <div style="position:absolute;inset:0;background:#b88a74;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,0.28), 0 22px 48px rgba(0,0,0,0.42);"></div>
-    <div style="position:absolute;left:-276px;top:0;width:276px;height:390px;background:#ab7d68;border-radius:5px 0 0 5px;box-shadow:-4px 6px 12px rgba(0,0,0,0.2), -18px 24px 48px rgba(0,0,0,0.38);opacity:{{ rev.openOp }};transition:opacity 0.3s;pointer-events:none;"></div>
-    <div style="position:absolute;left:-276px;top:0;width:552px;height:390px;pointer-events:none;">
-      <div ref="{{ rev.book }}" class="pf-book pf-rev" style="position:relative;width:552px;height:390px;">
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:5px;"></div>
-          <div style="position:absolute;inset:10px;background:#f7f3e8;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.15);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8a7c5e;">DOSIER 08 — REVISTA</div>
-            <div style="font-weight:800;font-size:34px;line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;color:#1e2733;margin-top:14px;">Part de la llar</div>
-            <div style="font-size:13px;color:#5c6572;margin-top:10px;">Cómo hacer que tu gato sienta que la casa también es suya</div>
-            <div style="position:absolute;bottom:22px;left:22px;right:22px;border-top:1px solid #ddd3ba;padding-top:12px;display:flex;flex-direction:column;gap:4px;">
-              <div style="font-size:11px;color:#8a7c5e;">2026 · Escola Massana · 24 páginas</div>
-              <div style="font-size:11px;color:#8a7c5e;">Affinity</div>
+  <div class="e140" data-screen-label="Dosier 08" data-on-pointerdown="rev.down" data-style="left:{rev.x}px;top:{rev.y}px;z-index:{rev.z};transform:rotate({rev.r}deg) scale({rev.s});cursor:{rev.cursor};transition:{rev.move}">
+    <div class="e141"><span class="e142">08 · Editorial</span></div>
+    <div class="e143"></div>
+    <div class="e144" data-style="opacity:{rev.openOp}"></div>
+    <div class="e145">
+      <div class="pf-book pf-rev e146" data-ref="rev.book">
+        <div class="page e36" data-density="hard">
+          <div class="e147"></div>
+          <div class="e80">
+            <div class="e39">DOSIER 08 — REVISTA</div>
+            <div class="e81">Part de la llar</div>
+            <div class="e82">Cómo hacer que tu gato sienta que la casa también es suya</div>
+            <div class="e83">
+              <div class="e84">2026 · Escola Massana · 24 páginas</div>
+              <div class="e84">Affinity</div>
             </div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#f3eedf;border-radius:2px 0 0 2px;padding:18px;box-sizing:border-box;overflow:hidden;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL ENCARGO</div>
-            <p style="font-size:9.5px;line-height:1.5;color:#3a4250;margin:0 0 10px;">Una revista que acompaña el póster de <em>Els altres</em> (P2): el póster muestra la necesidad de contacto que tenemos; la revista explica qué hacer para que ese contacto llegue de verdad al gato.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">EL CONTENIDO</div>
-            <p style="font-size:9.5px;line-height:1.5;color:#3a4250;margin:0 0 10px;">Cómo entender a un gato, de cachorro a adulto: razas, lenguaje, sonidos, vacunas, visión, la casa, plantas seguras y señales de alerta. Cierra con un souvenir de hierba gatera.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 4px;">LA DECISIÓN</div>
-            <p style="font-size:9.5px;line-height:1.5;color:#3a4250;margin:0 0 10px;">Titulares pixelados de gran cuerpo, texto de lectura sobrio, azul eléctrico como único color y siluetas de gato en píxeles. Un prototipo que se hojea: bloques cortos, «¿Lo sabías?», tablas y pasos ilustrados.</p>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e149">
+            <div class="e150">EL ENCARGO</div>
+            <p class="e151">Una revista que acompaña el póster de <em>Els altres</em> (P2): el póster muestra la necesidad de contacto que tenemos; la revista explica qué hacer para que ese contacto llegue de verdad al gato.</p>
+            <div class="e150">EL CONTENIDO</div>
+            <p class="e151">Cómo entender a un gato, de cachorro a adulto: razas, lenguaje, sonidos, vacunas, visión, la casa, plantas seguras y señales de alerta. Cierra con un souvenir de hierba gatera.</p>
+            <div class="e150">LA DECISIÓN</div>
+            <p class="e151">Titulares pixelados de gran cuerpo, texto de lectura sobrio, azul eléctrico como único color y siluetas de gato en píxeles. Un prototipo que se hojea: bloques cortos, «¿Lo sabías?», tablas y pasos ilustrados.</p>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp1 }}" onClick="{{ openR1 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp1" data-on-click="openR1"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp2 }}" onClick="{{ openR2 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp2" data-on-click="openR2"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp3 }}" onClick="{{ openR3 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp3" data-on-click="openR3"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp4 }}" onClick="{{ openR4 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp4" data-on-click="openR4"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp5 }}" onClick="{{ openR5 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp5" data-on-click="openR5"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp6 }}" onClick="{{ openR6 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp6" data-on-click="openR6"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp7 }}" onClick="{{ openR7 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp7" data-on-click="openR7"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp8 }}" onClick="{{ openR8 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp8" data-on-click="openR8"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp9 }}" onClick="{{ openR9 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp9" data-on-click="openR9"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp10 }}" onClick="{{ openR10 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp10" data-on-click="openR10"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp11 }}" onClick="{{ openR11 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp11" data-on-click="openR11"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp12 }}" onClick="{{ openR12 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp12" data-on-click="openR12"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp13 }}" onClick="{{ openR13 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp13" data-on-click="openR13"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp14 }}" onClick="{{ openR14 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp14" data-on-click="openR14"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp15 }}" onClick="{{ openR15 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp15" data-on-click="openR15"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp16 }}" onClick="{{ openR16 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp16" data-on-click="openR16"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp17 }}" onClick="{{ openR17 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp17" data-on-click="openR17"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp18 }}" onClick="{{ openR18 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp18" data-on-click="openR18"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp19 }}" onClick="{{ openR19 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp19" data-on-click="openR19"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp20 }}" onClick="{{ openR20 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp20" data-on-click="openR20"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp21 }}" onClick="{{ openR21 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp21" data-on-click="openR21"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp22 }}" onClick="{{ openR22 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp22" data-on-click="openR22"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp23 }}" onClick="{{ openR23 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e153">
+            <canvas class="e154" data-ref="rvp23" data-on-click="openR23"></canvas>
+            <div class="e118"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;right:0;width:262px;background:#fff;border-radius:2px 0 0 2px;overflow:hidden;display:flex;align-items:center;justify-content:center;">
-            <canvas ref="{{ rvp24 }}" onClick="{{ openR24 }}" style="display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in;"></canvas>
-            <div style="position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(to left, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div>
+        <div class="page e36">
+          <div class="e148"></div>
+          <div class="e155">
+            <canvas class="e154" data-ref="rvp24" data-on-click="openR24"></canvas>
+            <div class="e116"></div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#b88a74;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;top:10px;bottom:10px;left:0;width:262px;background:#fff;border-radius:0 2px 2px 0;overflow:hidden;"><div style="position:absolute;top:0;bottom:0;left:0;width:40px;background:linear-gradient(to right, rgba(0,0,0,0.34), rgba(0,0,0,0.12) 40%, rgba(0,0,0,0));pointer-events:none;"></div></div>
+        <div class="page e36">
+          <div class="e152"></div>
+          <div class="e156"><div class="e118"></div></div>
         </div>
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#ab7d68;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;display:flex;align-items:center;justify-content:center;"><div style="font-family:'Caveat',cursive;font-size:20px;color:#8a7c5e;">— fin del dosier —</div></div>
+        <div class="page e36" data-density="hard">
+          <div class="e148"></div>
+          <div class="e67"><div class="e99">— fin del dosier —</div></div>
         </div>
       </div>
     </div>
-    <div onPointerDown="{{ rev.prev }}" title="Página anterior" style="position:absolute;left:-314px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ rev.prevOp }};pointer-events:{{ rev.prevPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(-4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-    <div onPointerDown="{{ rev.next }}" title="Pasar página" style="position:absolute;right:-38px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ rev.nextOp }};pointer-events:{{ rev.nextPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e157 h15" title="Página anterior" data-on-pointerdown="rev.prev" data-style="opacity:{rev.prevOp};pointer-events:{rev.prevPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e101 h16" title="Pasar página" data-on-pointerdown="rev.next" data-style="opacity:{rev.nextOp};pointer-events:{rev.nextPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
   </div>
 
   <!-- DOSIER 06 · FICHA PERSONAL -->
-  <div data-screen-label="Dosier 06" onPointerDown="{{ yo.down }}" style="position:absolute;left:{{ yo.x }}px;top:{{ yo.y }}px;z-index:{{ yo.z }};width:300px;height:390px;transform:rotate({{ yo.r }}deg) scale({{ yo.s }});cursor:{{ yo.cursor }};transition:{{ yo.move }};">
-    <div style="position:absolute;top:-15px;left:16px;width:128px;height:16px;background:#a3777d;border-radius:5px 5px 0 0;display:flex;align-items:center;padding:0 10px;"><span style="font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:#5e3d42;font-weight:700;">06 · Ficha</span></div>
-    <div style="position:absolute;inset:0;background:#a3777d;border-radius:5px;box-shadow:0 3px 8px rgba(0,0,0,0.28), 0 22px 48px rgba(0,0,0,0.42);"></div>
-    <div style="position:absolute;left:-300px;top:0;width:300px;height:390px;background:#95696f;border-radius:5px 0 0 5px;box-shadow:-4px 6px 12px rgba(0,0,0,0.2), -18px 24px 48px rgba(0,0,0,0.38);opacity:{{ yo.openOp }};transition:opacity 0.3s;pointer-events:none;"></div>
-    <div style="position:absolute;left:-300px;top:0;width:600px;height:390px;pointer-events:none;">
-      <div ref="{{ yo.book }}" class="pf-book" style="position:relative;width:600px;height:390px;">
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#a3777d;border-radius:5px;"></div>
-          <div style="position:absolute;inset:10px;background:#f7f3e8;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,0.15);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#8a7c5e;">DOSIER 06 — FICHA PERSONAL</div>
-            <div style="position:relative;width:116px;height:140px;margin:18px 0 0;">
-              <img src="uploads/foto-adria-ficha.jpeg" alt="Adrià Carretero" draggable="{{ false }}" style="display:block;width:110px;height:132px;object-fit:cover;background:#fff;padding:4px 4px 14px;box-shadow:0 5px 14px rgba(0,0,0,0.25);transform:rotate(-2.5deg);">
-              <svg width="26" height="52" viewBox="0 0 26 52" style="position:absolute;right:-6px;top:-16px;transform:rotate(14deg);filter:drop-shadow(1px 2px 2px rgba(0,0,0,0.25));"><path d="M8 14v26a5 5 0 0 0 10 0V12a8 8 0 0 0-16 0v30" fill="none" stroke="#9aa3ad" stroke-width="2.6" stroke-linecap="round"></path></svg>
+  <div class="e72" data-screen-label="Dosier 06" data-on-pointerdown="yo.down" data-style="left:{yo.x}px;top:{yo.y}px;z-index:{yo.z};transform:rotate({yo.r}deg) scale({yo.s});cursor:{yo.cursor};transition:{yo.move}">
+    <div class="e158"><span class="e159">06 · Ficha</span></div>
+    <div class="e160"></div>
+    <div class="e161" data-style="opacity:{yo.openOp}"></div>
+    <div class="e77">
+      <div class="pf-book e78" data-ref="yo.book">
+        <div class="page e36" data-density="hard">
+          <div class="e162"></div>
+          <div class="e80">
+            <div class="e39">DOSIER 06 — FICHA PERSONAL</div>
+            <div class="e163">
+              <img class="e164" src="uploads/foto-adria-ficha.jpeg" alt="Adrià Carretero" draggable="false">
+              <svg class="e165" width="26" height="52" viewBox="0 0 26 52"><path d="M8 14v26a5 5 0 0 0 10 0V12a8 8 0 0 0-16 0v30" fill="none" stroke="#9aa3ad" stroke-width="2.6" stroke-linecap="round"></path></svg>
             </div>
-            <div style="font-weight:800;font-size:30px;line-height:0.95;letter-spacing:-0.02em;text-transform:uppercase;color:#1e2733;margin-top:16px;">Adrià Carretero</div>
-            <div style="font-size:13px;color:#5c6572;margin-top:8px;">Creador &amp; artista visual · Barcelona</div>
-            <div style="position:absolute;bottom:22px;left:22px;right:22px;border-top:1px solid #ddd3ba;padding-top:12px;display:flex;flex-direction:column;gap:4px;">
-              <div style="font-size:11px;color:#8a7c5e;">Branding · editorial · motion · producto</div>
+            <div class="e166">Adrià Carretero</div>
+            <div class="e167">Creador &amp; artista visual · Barcelona</div>
+            <div class="e83">
+              <div class="e84">Branding · editorial · motion · producto</div>
             </div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#95696f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 6px;">QUIÉN SOY</div>
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0 0 16px;">Diseñador gráfico de Sabadell, Barcelona. Lo que más me gusta: imágenes corporativas, pósters, mezclar escenas 3D con 2D, motion graphics, webs y UI. Vengo del dibujo y eso se nota — pienso primero en papel. En septiembre empiezo el Grau en Arts i Disseny en la Massana.</p>
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 6px;">CÓMO TRABAJO</div>
-            <p style="font-size:11.5px;line-height:1.6;color:#3a4250;margin:0;">Rápido en explorar, lento en decidir: muchas versiones baratas antes de comprometerme con una. Cada proyecto de esta mesa tiene su porqué en las páginas interiores.</p>
+        <div class="page e36">
+          <div class="e168"></div>
+          <div class="e94">
+            <div class="e95">QUIÉN SOY</div>
+            <p class="e96">Diseñador gráfico de Sabadell, Barcelona. Lo que más me gusta: imágenes corporativas, pósters, mezclar escenas 3D con 2D, motion graphics, webs y UI. Vengo del dibujo y eso se nota — pienso primero en papel. En septiembre empiezo el Grau en Arts i Disseny en la Massana.</p>
+            <div class="e95">CÓMO TRABAJO</div>
+            <p class="e89">Rápido en explorar, lento en decidir: muchas versiones baratas antes de comprometerme con una. Cada proyecto de esta mesa tiene su porqué en las páginas interiores.</p>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#a3777d;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:22px;box-sizing:border-box;">
-              <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 14px;">HABILIDADES</div>
-              <div style="display:flex;flex-direction:column;gap:10px;">
-                <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="font-weight:600;color:#1e2733;">Identidad &amp; branding</span></div><div style="height:5px;background:#e6dcc3;border-radius:3px;"><div style="width:88%;height:100%;background:#a3777d;border-radius:3px;"></div></div></div>
-                <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="font-weight:600;color:#1e2733;">Cartel &amp; editorial</span></div><div style="height:5px;background:#e6dcc3;border-radius:3px;"><div style="width:82%;height:100%;background:#a3777d;border-radius:3px;"></div></div></div>
-                <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="font-weight:600;color:#1e2733;">Motion graphics</span></div><div style="height:5px;background:#e6dcc3;border-radius:3px;"><div style="width:70%;height:100%;background:#a3777d;border-radius:3px;"></div></div></div>
-                <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="font-weight:600;color:#1e2733;">Webs &amp; UI</span></div><div style="height:5px;background:#e6dcc3;border-radius:3px;"><div style="width:74%;height:100%;background:#a3777d;border-radius:3px;"></div></div></div>
-                <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="font-weight:600;color:#1e2733;">3D + 2D combinados</span></div><div style="height:5px;background:#e6dcc3;border-radius:3px;"><div style="width:64%;height:100%;background:#a3777d;border-radius:3px;"></div></div></div>
+        <div class="page e36">
+          <div class="e169"></div>
+          <div class="e50">
+            <div class="e170">
+              <div class="e171">HABILIDADES</div>
+              <div class="e172">
+                <div><div class="e173"><span class="e174">Identidad &amp; branding</span></div><div class="e175"><div class="e176"></div></div></div>
+                <div><div class="e173"><span class="e174">Cartel &amp; editorial</span></div><div class="e175"><div class="e177"></div></div></div>
+                <div><div class="e173"><span class="e174">Motion graphics</span></div><div class="e175"><div class="e178"></div></div></div>
+                <div><div class="e173"><span class="e174">Webs &amp; UI</span></div><div class="e175"><div class="e179"></div></div></div>
+                <div><div class="e173"><span class="e174">3D + 2D combinados</span></div><div class="e175"><div class="e180"></div></div></div>
               </div>
-              <div style="font-family:'Caveat',cursive;font-size:17px;color:#8a7c5e;margin-top:16px;">las barras son honestas, lo prometo</div>
+              <div class="e181">las barras son honestas, lo prometo</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">06 · 1/3</div>
+            <div class="e55">06 · 1/3</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#95696f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 12px;">FORMACIÓN</div>
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div><div style="display:flex;justify-content:space-between;font-size:12px;"><span style="font-weight:600;color:#1e2733;">Grau en Arts i Disseny</span><span style="color:#8a7c5e;font-size:10.5px;">sep 2026</span></div><div style="font-size:11px;color:#3a4250;margin-top:2px;">Escola Massana (UAB) · admitido</div></div>
-              <div><div style="display:flex;justify-content:space-between;font-size:12px;"><span style="font-weight:600;color:#1e2733;">Ed. Superior en Diseño Gráfico</span></div><div style="font-size:11px;color:#3a4250;margin-top:2px;">35mm Escuela de Diseño · Sabadell</div></div>
-              <div><div style="display:flex;justify-content:space-between;font-size:12px;"><span style="font-weight:600;color:#1e2733;">Bachillerato de Artes</span></div><div style="font-size:11px;color:#3a4250;margin-top:2px;">INS Ferran Casablancas</div></div>
-              <div><div style="display:flex;justify-content:space-between;font-size:12px;"><span style="font-weight:600;color:#1e2733;">Técnicas de café y barismo</span></div><div style="font-size:11px;color:#3a4250;margin-top:2px;">Autoformación · V60, prensa francesa</div></div>
+        <div class="page e36">
+          <div class="e168"></div>
+          <div class="e94">
+            <div class="e182">FORMACIÓN</div>
+            <div class="e183">
+              <div><div class="e184"><span class="e174">Grau en Arts i Disseny</span><span class="e185">sep 2026</span></div><div class="e186">Escola Massana (UAB) · admitido</div></div>
+              <div><div class="e184"><span class="e174">Ed. Superior en Diseño Gráfico</span></div><div class="e186">35mm Escuela de Diseño · Sabadell</div></div>
+              <div><div class="e184"><span class="e174">Bachillerato de Artes</span></div><div class="e186">INS Ferran Casablancas</div></div>
+              <div><div class="e184"><span class="e174">Técnicas de café y barismo</span></div><div class="e186">Autoformación · V60, prensa francesa</div></div>
             </div>
-            <div style="font-family:'Caveat',cursive;font-size:17px;color:#31435c;margin-top:14px;">Massana empieza en septiembre ✳</div>
+            <div class="e187">Massana empieza en septiembre ✳</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#a3777d;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:22px;box-sizing:border-box;">
-              <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 12px;">HERRAMIENTAS</div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">Photoshop</span>
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">Illustrator</span>
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">After Effects</span>
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">InDesign</span>
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">Figma</span>
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">Blender</span>
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">Procreate</span>
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">Office 365</span>
-                <span style="font-size:11px;padding:4px 10px;border:1px solid #cbbf9e;border-radius:20px;color:#3a4250;">IA generativa</span>
+        <div class="page e36">
+          <div class="e169"></div>
+          <div class="e50">
+            <div class="e170">
+              <div class="e182">HERRAMIENTAS</div>
+              <div class="e188">
+                <span class="e189">Photoshop</span>
+                <span class="e189">Illustrator</span>
+                <span class="e189">After Effects</span>
+                <span class="e189">InDesign</span>
+                <span class="e189">Figma</span>
+                <span class="e189">Blender</span>
+                <span class="e189">Procreate</span>
+                <span class="e189">Office 365</span>
+                <span class="e189">IA generativa</span>
               </div>
-              <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:18px 0 8px;">IDIOMAS</div>
-              <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:#3a4250;">
-                <div style="display:flex;justify-content:space-between;"><span>Catalán</span><span style="color:#8a7c5e;">C2 · nativo</span></div>
-                <div style="display:flex;justify-content:space-between;"><span>Castellano</span><span style="color:#8a7c5e;">nativo</span></div>
-                <div style="display:flex;justify-content:space-between;"><span>Inglés</span><span style="color:#8a7c5e;">B2</span></div>
+              <div class="e190">IDIOMAS</div>
+              <div class="e191">
+                <div class="e192"><span>Catalán</span><span class="e193">C2 · nativo</span></div>
+                <div class="e192"><span>Castellano</span><span class="e193">nativo</span></div>
+                <div class="e192"><span>Inglés</span><span class="e193">B2</span></div>
               </div>
-              <div style="font-family:'Caveat',cursive;font-size:17px;color:#8a7c5e;margin-top:14px;">el inglés está en ello, como el V60</div>
+              <div class="e194">el inglés está en ello, como el V60</div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">06 · 2/3</div>
+            <div class="e55">06 · 2/3</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#95696f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;box-shadow:inset -6px 0 10px -8px rgba(0,0,0,0.3);padding:22px;box-sizing:border-box;">
-            <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;margin:0 0 12px;">TRAYECTORIA</div>
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div><div style="display:flex;justify-content:space-between;font-size:12px;"><span style="font-weight:600;color:#1e2733;">Atención al cliente · retail</span><span style="color:#8a7c5e;font-size:10.5px;">2025 – hoy</span></div><div style="font-size:11px;line-height:1.5;color:#3a4250;margin-top:2px;">DRIM, Verdecora, Bon Àrea — trato directo con cliente, ritmo alto, trabajo en equipo por turnos.</div></div>
-              <div><div style="display:flex;justify-content:space-between;font-size:12px;"><span style="font-weight:600;color:#1e2733;">Diseño freelance</span><span style="color:#8a7c5e;font-size:10.5px;">en curso</span></div><div style="font-size:11px;line-height:1.5;color:#3a4250;margin-top:2px;">Los seis dosieres de esta mesa: branding, cartel, contenido, editorial e interfaz.</div></div>
+        <div class="page e36">
+          <div class="e168"></div>
+          <div class="e94">
+            <div class="e182">TRAYECTORIA</div>
+            <div class="e183">
+              <div><div class="e184"><span class="e174">Atención al cliente · retail</span><span class="e185">2025 – hoy</span></div><div class="e195">DRIM, Verdecora, Bon Àrea — trato directo con cliente, ritmo alto, trabajo en equipo por turnos.</div></div>
+              <div><div class="e184"><span class="e174">Diseño freelance</span><span class="e185">en curso</span></div><div class="e195">Los seis dosieres de esta mesa: branding, cartel, contenido, editorial e interfaz.</div></div>
             </div>
-            <div style="font-family:'Caveat',cursive;font-size:17px;color:#31435c;margin-top:16px;">años de mostrador: sé escuchar a un cliente</div>
+            <div class="e196">años de mostrador: sé escuchar a un cliente</div>
           </div>
         </div>
-        <div class="page" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#a3777d;border-radius:0 5px 5px 0;"></div>
-          <div style="position:absolute;inset:10px 10px 10px 6px;background:#f7f3e8;border-radius:2px;box-shadow:inset 6px 0 10px -8px rgba(0,0,0,0.35);overflow:hidden;">
-            <div style="height:100%;padding:22px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;">
-              <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;">DISPONIBILIDAD</div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div style="width:9px;height:9px;border-radius:50%;background:#5d9e6d;flex:none;"></div>
-                <div style="font-size:13px;font-weight:600;color:#1e2733;">Disponible para encargos</div>
+        <div class="page e36">
+          <div class="e169"></div>
+          <div class="e50">
+            <div class="e197">
+              <div class="e198">DISPONIBILIDAD</div>
+              <div class="e199">
+                <div class="e200"></div>
+                <div class="e201">Disponible para encargos</div>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:11.5px;border-top:1px solid #ddd3ba;padding-top:10px;"><span style="color:#8a7c5e;">Modalidad</span><span style="color:#1e2733;font-weight:600;">Presencial BCN · remoto&nbsp;</span></div>
-              <div style="border-top:1px solid #ddd3ba;padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-                <div style="font-family:ui-monospace,'SF Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#8a7c5e;">CONTACTO</div>
-                <a href="mailto:adria.carreteromunoz@gmail.com" style="font-size:12.5px;font-weight:600;color:#1e2733;text-decoration:none;">adria.carreteromunoz@gmail.com</a>
-                <a href="tel:+34660082358" style="font-size:12.5px;font-weight:600;color:#1e2733;text-decoration:none;">+34 660 082 358</a>
+              <div class="e202"><span class="e193">Modalidad</span><span class="e203">Presencial BCN · remoto&nbsp;</span></div>
+              <div class="e204">
+                <div class="e198">CONTACTO</div>
+                <a class="e205" href="mailto:adria.carreteromunoz@gmail.com">adria.carreteromunoz@gmail.com</a>
+                <a class="e205" href="tel:+34660082358">+34 660 082 358</a>
               </div>
             </div>
-            <div style="position:absolute;right:12px;bottom:12px;font-family:ui-monospace,'SF Mono',monospace;font-size:10px;color:#a89a78;">06 · 3/3</div>
+            <div class="e55">06 · 3/3</div>
           </div>
         </div>
-        <div class="page" data-density="hard" style="position:relative;">
-          <div style="position:absolute;inset:0;background:#95696f;border-radius:5px 0 0 5px;"></div>
-          <div style="position:absolute;inset:10px 6px 10px 10px;background:#f3eedf;border-radius:2px;display:flex;align-items:center;justify-content:center;"><div style="font-family:'Caveat',cursive;font-size:20px;color:#8a7c5e;">— fin del dosier —</div></div>
+        <div class="page e36" data-density="hard">
+          <div class="e168"></div>
+          <div class="e67"><div class="e99">— fin del dosier —</div></div>
         </div>
       </div>
     </div>
-    <div onPointerDown="{{ yo.prev }}" title="Página anterior" style="position:absolute;left:-338px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ yo.prevOp }};pointer-events:{{ yo.prevPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(-4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
-    <div onPointerDown="{{ yo.next }}" title="Pasar página" style="position:absolute;right:-38px;top:50%;margin-top:-45px;width:38px;height:90px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;opacity:{{ yo.nextOp }};pointer-events:{{ yo.nextPtr }};transition:opacity 0.3s, transform 0.2s;" style-hover="transform:translateX(4px);"><svg width="28" height="60" viewBox="0 0 28 60" style="display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55));pointer-events:none;"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e100 h17" title="Página anterior" data-on-pointerdown="yo.prev" data-style="opacity:{yo.prevOp};pointer-events:{yo.prevPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M20 6 L8 30 L20 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+    <div class="e101 h18" title="Pasar página" data-on-pointerdown="yo.next" data-style="opacity:{yo.nextOp};pointer-events:{yo.nextPtr}"><svg class="e70" width="28" height="60" viewBox="0 0 28 60"><path d="M8 6 L20 30 L8 54" fill="none" stroke="#f3eedf" stroke-opacity="0.8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
   </div>
 
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;messiness&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1.2,&quot;min&quot;:0,&quot;max&quot;:2,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Mesa&quot;},&quot;showHelp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mesa&quot;},&quot;startTidy&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mesa&quot;}}">
-class Component extends DCLogic {
-  videoRef = React.createRef();
-  pdfCanvasRef = React.createRef();
-  formNameRef = React.createRef();
-  formTypeRef = React.createRef();
-  formMsgRef = React.createRef();
-  pcPdfRefs = Array.from({ length: 29 }, () => React.createRef());
-  cfPdfRefs = Array.from({ length: 18 }, () => React.createRef());
-  cfManualDone = false;
-  revPdfRefs = Array.from({ length: 24 }, () => React.createRef());
-  revDoc = null;
-  revRendered = false;
-  async renderRev() {
-    if (this.revBusy) return;
-    this.revBusy = true;
-    try {
-      const doc = await this.ensureRevPdf();
-      for (let i = 1; i <= Math.min(24, doc.numPages); i++) {
-        const canvas = this.revPdfRefs[i - 1].current;
-        if (!canvas || canvas.dataset.rev === String(i)) continue;
-        const page = await doc.getPage(i);
-        const base = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: 1400 / base.width });
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-        canvas.dataset.rev = String(i);
-      }
-    } catch (e) { console.warn('revista render', e); } finally { this.revBusy = false; }
-  }
-  async ensureRevPdf() {
-    if (this.revDoc) return this.revDoc;
-    const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
-    pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
-    this.revDoc = await pdfjs.getDocument('uploads/revista/revista.pdf').promise;
-    return this.revDoc;
-  }
-  lbCanvasRef = React.createRef();
-  lbPage = 0;
-  lbZoom = 1;
-  lbSrc = 'pc';
-  lbImg = '';
-  pcDoc = null;
-  async renderCafeManual() {
-    if (this.cfManualDone) return;
-    this.cfManualDone = true;
-    try {
-      const doc = await this.ensurePdf();
-      for (let i = 1; i <= Math.min(18, doc.numPages); i++) {
-        const canvas = this.cfPdfRefs[i - 1].current;
-        if (!canvas) continue;
-        const page = await doc.getPage(i);
-        const base = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: 2000 / base.width });
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-      }
-    } catch (e) { console.warn('cafe manual render', e); this.cfManualDone = false; }
-  }
-  lbTotal() { return this.lbSrc === 'cafe' ? 18 : (this.lbSrc === 'rev' ? 24 : 29); }
-  lbDoc() { return this.lbSrc === 'cafe' ? this.pdfDoc : (this.lbSrc === 'rev' ? this.revDoc : this.pcDoc); }
-  openLightbox(n, src) {
-    this.lbSrc = src || 'pc';
-    this.lbPage = n;
-    this.lbZoom = 1;
-    this.forceUpdate();
-    setTimeout(() => this.drawLightbox(), 30);
-  }
-  stepLightbox(d) {
-    if (this.lbSrc === 'img') return;
-    const n = Math.max(1, Math.min(this.lbTotal(), this.lbPage + d));
-    if (n === this.lbPage) return;
-    this.lbPage = n;
-    this.forceUpdate();
-    this.drawLightbox();
-  }
-  async drawLightbox() {
-    try {
-      const canvas = this.lbCanvasRef.current;
-      if (canvas && (this.lbSrc === 'img' || (this.lbSrc === 'pc' && this.lbPage === 21))) {
-        const img = new Image();
-        img.src = this.lbSrc === 'img' ? this.lbImg : 'uploads/captura-estil-fotografic.png';
-        await img.decode();
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
-        canvas.getContext('2d').drawImage(img, 0, 0);
-        return;
-      }
-      const doc = this.lbDoc();
-      if (!canvas || !doc || !this.lbPage) return;
-      const page = await doc.getPage(this.lbPage);
-      const base = page.getViewport({ scale: 1 });
-      const viewport = page.getViewport({ scale: 2200 / base.width });
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-    } catch (e) { console.warn('lightbox render', e); }
-  }
-  pcManualDone = false;
-  async renderManual() {
-    if (this.pcManualDone) return;
-    this.pcManualDone = true;
-    try {
-      const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
-      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
-      const doc = await pdfjs.getDocument('uploads/pclub-manual.pdf').promise;
-      this.pcDoc = doc;
-      for (let i = 1; i <= Math.min(29, doc.numPages); i++) {
-        const canvas = this.pcPdfRefs[i - 1].current;
-        if (!canvas) continue;
-        const page = await doc.getPage(i);
-        const base = page.getViewport({ scale: 1 });
-        const viewport = page.getViewport({ scale: 2000 / base.width });
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-      }
-    } catch (e) { console.warn('manual render', e); this.pcManualDone = false; }
-  }
-  pdfDoc = null;
-  pdfPage = 1;
-  pdfTotal = 18;
-  books = {};
-  maxTurn = { pc: 18, sev: 2, mag: 3, cafe: 13, rev: 13, yo: 3 };
-  async ensurePdf() {
-    if (this.pdfDoc) return this.pdfDoc;
-    const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
-    pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
-    this.pdfDoc = await pdfjs.getDocument('uploads/manual-solell.pdf').promise;
-    this.pdfTotal = this.pdfDoc.numPages;
-    this.forceUpdate();
-    return this.pdfDoc;
-  }
-  async drawPdf() {
-    try {
-      const doc = await this.ensurePdf();
-      const canvas = this.pdfCanvasRef.current;
-      if (!canvas) return;
-      const page = await doc.getPage(this.pdfPage);
-      const viewport = page.getViewport({ scale: 1100 / page.getViewport({ scale: 1 }).width });
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-    } catch (e) { console.warn('pdf render', e); }
-  }
-  stepPdf(d) {
-    this.pdfPage = Math.max(1, Math.min(this.pdfTotal, this.pdfPage + d));
-    this.forceUpdate();
-    this.drawPdf();
-  }
-  ids = ['pc', 'sev', 'mag', 'cafe', 'rev', 'yo'];
-  scatter = {
-    pc:   { x: 60,  y: 110, r: -7 },
-    sev:  { x: 330, y: 260, r: 4.5 },
-    mag:  { x: 150, y: 470, r: 6 },
-    cafe: { x: 680, y: 70, r: 2 },
-    rev:  { x: 640, y: 400, r: -4 },
-    yo:   { x: 0, y: 0, r: -2 },
-    card: { x: 880, y: 640, r: 8 },
-  };
-  tidyPos = {
-    pc:   { x: 80,  y: 130, r: 0 },
-    sev:  { x: 420, y: 130, r: 0 },
-    mag:  { x: 760, y: 130, r: 0 },
-    cafe: { x: 1100, y: 130, r: 0 },
-    rev:  { x: 80,  y: 570, r: 0 },
-    yo:   { x: 420, y: 570, r: 0 },
-    card: { x: 760, y: 590, r: 0 },
-  };
-  constructor(props) {
-    super(props);
-    this.mobile = window.innerWidth < 760;
-    this.bookRefs = {};
-    this.ids.forEach((id) => { this.bookRefs[id] = React.createRef(); });
-    if (this.mobile) {
-      const cx = Math.max(8, (window.innerWidth - 300) / 2);
-      let y = 100;
-      this.ids.forEach((id, i) => {
-        const pos = { x: cx, y, r: i % 2 ? 1.5 : -1.5 };
-        this.scatter[id] = pos;
-        this.tidyPos[id] = { ...pos, r: 0 };
-        y += (id === 'card' ? 88 : this.dim(id).h) + 48;
-      });
-      this.deskH = y + 20;
-    } else {
-      this.scatter.yo = { x: (window.innerWidth - 300) / 2, y: Math.max(40, (window.innerHeight - 390) / 2), r: -2 };
-    }
-    const items = {};
-    this.ids.forEach((id, i) => { items[id] = { ...this.scatter[id], z: id === 'yo' ? this.ids.length + 1 : i + 1, turned: 0 }; });
-    this.state = { items, topZ: this.ids.length, tidy: false, dragging: null, maximized: null };
-    this.drag = null;
-  }
-  initBooks = () => {
-    if (!(window.St && window.St.PageFlip)) { this.bookTimer = setTimeout(this.initBooks, 120); return; }
-    this.ids.forEach((id) => {
-      const el = this.bookRefs[id] && this.bookRefs[id].current;
-      if (!el || this.books[id]) return;
-      try {
-        const pf = new window.St.PageFlip(el, {
-          width: this.dim(id).w, height: this.dim(id).h, size: 'fixed',
-          showCover: true, usePortrait: false,
-          flippingTime: 700, maxShadowOpacity: 0.45,
-          useMouseEvents: false, mobileScrollSupport: false,
-          autoSize: false, showPageCorners: false, drawShadow: true,
-        });
-        pf.loadFromHTML(el.querySelectorAll('.page'));
-        this.books[id] = pf;
-        const turned = (this.state.items[id] || {}).turned || 0;
-        if (turned > 0) pf.turnToPage(Math.min(turned * 2, pf.getPageCount() - 1));
-      } catch (e) { console.warn('pageflip init', id, e); }
-    });
-  };
-  componentDidMount() {
-    this.renderManual();
-    this.renderCafeManual();
-    if (this.props.startTidy && !this.state.tidy && !this.mobile) this.toggleTidy();
-    this.setState((s) => {
-      const items = { ...s.items };
-      this.ids.forEach((id, i) => { if (!items[id]) items[id] = { ...this.scatter[id], z: i + 1, turned: 0 }; });
-      return { items };
-    });
-    window.addEventListener('pointermove', this.onMove);
-    window.addEventListener('pointerup', this.onUp);
-    window.addEventListener('keydown', this.onKey);
-    const v = this.videoRef.current;
-    if (v) { v.muted = true; v.play().catch(() => {}); }
-    this.drawPdf();
-    this.initBooks();
-  }
-  componentDidUpdate() {
-    const r = this.state.items && this.state.items.rev;
-    if (r && r.turned > 0) this.renderRev();
-  }
-  componentWillUnmount() {
-    clearTimeout(this.bookTimer);
-    Object.values(this.books).forEach((pf) => { try { pf.destroy(); } catch (e) {} });
-    this.books = {};
-    window.removeEventListener('pointermove', this.onMove);
-    window.removeEventListener('pointerup', this.onUp);
-    window.removeEventListener('keydown', this.onKey);
-  }
-  onKey = (e) => {
-    if (this.lbPage) {
-      if (e.key === 'Escape') { this.lbPage = 0; this.forceUpdate(); return; }
-      if (e.key === 'ArrowRight') { this.stepLightbox(1); return; }
-      if (e.key === 'ArrowLeft') { this.stepLightbox(-1); return; }
-      return;
-    }
-    if (e.key === 'Escape') this.closeMax();
-  };
-  fill(items) {
-    const out = { ...items };
-    this.ids.forEach((id, i) => {
-      const base = { ...this.scatter[id], z: i + 1, turned: 0 };
-      out[id] = out[id] ? { ...base, ...out[id] } : base;
-    });
-    return out;
-  }
-  dim(id) { return (id === 'pc' || id === 'cafe') ? { w: 356, h: 211 } : (id === 'rev' ? { w: 276, h: 390 } : { w: 300, h: 390 }); }
-  rect(items, id) {
-    const it = items[id];
-    if (id === 'card') return { x: it.x, y: it.y, w: 210, h: 88 };
-    const d = this.dim(id);
-    const open = it.turned > 0;
-    return { x: open ? it.x - d.w : it.x, y: it.y, w: open ? d.w * 2 : d.w, h: d.h };
-  }
-  shoveOthers(items, id) {
-    const W = window.innerWidth, H = window.innerHeight, M = 16;
-    const a = this.rect(items, id);
-    const out = { ...items };
-    const hit = (p, q) => Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x) > 0 && Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y) > 0;
-    const placedRects = [a];
-    const overlaps = (r) => placedRects.some((p) => hit(p, r));
-    this.ids.forEach((oid) => {
-      if (oid === id || oid === this.state.maximized) return;
-      const b = this.rect(out, oid);
-      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
-      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-      if (ox <= 0 || oy <= 0) return;
-      const it = { ...out[oid] };
-      const bcx = b.x + b.w / 2, acx = a.x + a.w / 2;
-      const bcy = b.y + b.h / 2, acy = a.y + a.h / 2;
-      const dOid = this.dim(oid);
-      const openOid = b.w === dOid.w * 2;
-      const clampX = (nx) => Math.max(8 + (openOid ? dOid.w : 0), Math.min(nx, W - (openOid ? dOid.w : b.w) - 8));
-      const clampY = (ny) => Math.max(8, Math.min(ny, H - b.h - 8));
-      const cands = [];
-      const dirX = bcx >= acx ? 1 : -1, dirY = bcy >= acy ? 1 : -1;
-      const candX = (d) => ({ x: d > 0 ? a.x + a.w + M : a.x - b.w - M, y: b.y });
-      const candY = (d) => ({ x: b.x, y: d > 0 ? a.y + a.h + M : a.y - b.h - M });
-      if (ox < oy) cands.push(candX(dirX), candX(-dirX), candY(dirY), candY(-dirY));
-      else cands.push(candY(dirY), candY(-dirY), candX(dirX), candX(-dirX));
-      let placed = false;
-      for (const c of cands) {
-        const nx = clampX(c.x), ny = clampY(c.y);
-        const r = { x: nx, y: ny, w: b.w, h: b.h };
-        if (!overlaps(r)) {
-          it.x = nx + (openOid ? dOid.w : 0);
-          it.y = ny;
-          placedRects.push(r);
-          placed = true;
-          break;
-        }
-      }
-      if (!placed) { it.z = Math.min(it.z, out[id].z - 1); placedRects.push(b); }
-      out[oid] = it;
-    });
-    const maxZ = Math.max(...this.ids.filter((i) => i !== id).map((i) => out[i].z));
-    if (out[id].z <= maxZ) out[id] = { ...out[id], z: maxZ + 1 };
-    return out;
-  }
-  makeDown = (id) => (e) => {
-    this.tap = (this.state.maximized !== id && !(e.target.closest && e.target.closest('a,button,input,textarea,select,canvas,video'))) ? { id, x: e.clientX, y: e.clientY } : null;
-    if (this.mobile) return;
-    if (this.state.maximized === id) return;
-    const filled = this.fill(this.state.items);
-    const it = filled[id];
-    this.drag = { id, dx: e.clientX - it.x, dy: e.clientY - it.y };
-    const a = this.rect(filled, id);
-    const covered = this.ids.some((oid) => {
-      if (oid === id) return false;
-      const o = filled[oid];
-      if (o.z <= it.z) return false;
-      const b = this.rect(filled, oid);
-      return Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 0 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 0;
-    });
-    this.setState((s) => {
-      const items = this.fill(s.items);
-      if (covered) return { dragging: id, items: this.shoveOthers(items, id) };
-      const maxZ = Math.max(...this.ids.map((i) => items[i].z));
-      return { dragging: id, items: { ...items, [id]: { ...items[id], z: maxZ + 1 } } };
-    });
-  };
-  onMove = (e) => {
-    if (!this.drag) return;
-    const { id, dx, dy } = this.drag;
-    this.setState((s) => { const items = this.fill(s.items); return { items: { ...items, [id]: { ...items[id], x: e.clientX - dx, y: e.clientY - dy } } }; });
-  };
-  onUp = (e) => {
-    const tap = this.tap;
-    this.tap = null;
-    if (tap && this.ids.includes(tap.id) && this.state.maximized !== tap.id && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 5) {
-      this.drag = null;
-      this.setState({ dragging: null, maximized: tap.id });
-      return;
-    }
-    this.drag = null;
-    if (this.state.dragging) this.setState({ dragging: null });
-  };
-  makeTurn = (id, dir) => (e) => {
-    e.stopPropagation();
-    if (id === 'rev') this.renderRev();
-    const cur = this.fill(this.state.items)[id].turned;
-    const turned = Math.max(0, Math.min(this.maxTurn[id], cur + dir));
-    if (turned === cur) return;
-    const pf = this.books[id];
-    if (pf) { if (dir > 0) pf.flipNext('bottom'); else pf.flipPrev('bottom'); }
-    this.setState((s) => {
-      const filled = this.fill(s.items);
-      const it = filled[id];
-      if (this.mobile) return { items: { ...filled, [id]: { ...it, turned } } };
-      let x = it.x;
-      if (turned > 0 && s.maximized !== id) x = Math.max(x, 315);
-      const items = { ...filled, [id]: { ...it, turned, x } };
-      return { items: this.shoveOthers(items, id) };
-    });
-  };
-  closeBook = (id) => {
-    const pf = this.books[id];
-    if (pf) { try { pf.flip(0, 'bottom'); } catch (err) { try { pf.turnToPage(0); } catch (e2) {} } }
-    this.setState((s) => {
-      const filled = this.fill(s.items);
-      return { items: { ...filled, [id]: { ...filled[id], turned: 0 } } };
-    });
-  };
-  makeMax = (id) => (e) => {
-    e.stopPropagation();
-    if (this.state.maximized === id) { this.closeBook(id); this.setState({ maximized: null }); return; }
-    this.setState({ maximized: id });
-  };
-  closeMax = () => {
-    const id = this.state.maximized;
-    if (!id) return;
-    this.closeBook(id);
-    this.setState({ maximized: null });
-  };
-  toggleTidy = () => {
-    this.setState((s) => {
-      const tidy = !s.tidy;
-      const src = tidy ? this.tidyPos : this.scatter;
-      const filled = this.fill(s.items);
-      const items = {};
-      this.ids.forEach((id) => { items[id] = { ...filled[id], ...src[id], turned: 0 }; });
-      return { tidy, items };
-    });
-    this.ids.forEach((id) => { const pf = this.books[id]; if (pf) { try { pf.turnToPage(0); } catch (e) {} } });
-  };
-  renderVals() {
-    const out = {
-      videoRef: this.videoRef,
-      ...Object.fromEntries(this.pcPdfRefs.map((r, i) => ['pcp' + (i + 1), r])),
-      ...Object.fromEntries(this.pcPdfRefs.map((r, i) => ['openM' + (i + 1), (e) => { e.stopPropagation(); this.openLightbox(i + 1, 'pc'); }])),
-      ...Object.fromEntries(this.cfPdfRefs.map((r, i) => ['cfp' + (i + 1), r])),
-      ...Object.fromEntries(this.cfPdfRefs.map((r, i) => ['openC' + (i + 1), (e) => { e.stopPropagation(); this.openLightbox(i + 1, 'cafe'); }])),
-      ...Object.fromEntries(this.revPdfRefs.map((r, i) => ['rvp' + (i + 1), r])),
-      ...Object.fromEntries(this.revPdfRefs.map((r, i) => ['openR' + (i + 1), (e) => { e.stopPropagation(); this.openLightbox(i + 1, 'rev'); }])),
-      lbCanvasRef: this.lbCanvasRef,
-      lbDisplay: this.lbPage ? 'block' : 'none',
-      openImgNew: (e) => { e.stopPropagation(); this.lbImg = 'uploads/captura-variants.png'; this.openLightbox(1, 'img'); },
-      lbTitle: this.lbSrc === 'cafe' ? 'SOLELL CAFÉ · MANUAL DE IDENTIDAD' : (this.lbSrc === 'rev' ? 'REVISTA · PART DE LA LLAR' : 'P.CLUB ✶ MANUAL DE MARCA'),
-      lbLabel: this.lbSrc === 'img' ? 'variants de logo' : (this.lbPage || 1) + ' / ' + this.lbTotal(),
-      lbWidth: Math.round(this.lbZoom * 100) + '%',
-      lbZoomLabel: Math.round(this.lbZoom * 100) + '%',
-      lbClose: (e) => { e.stopPropagation(); this.lbPage = 0; this.forceUpdate(); },
-      lbPrev: (e) => { e.stopPropagation(); this.stepLightbox(-1); },
-      lbNext: (e) => { e.stopPropagation(); this.stepLightbox(1); },
-      lbZoomIn: (e) => { e.stopPropagation(); this.lbZoom = Math.min(4, this.lbZoom + 0.25); this.forceUpdate(); },
-      lbZoomOut: (e) => { e.stopPropagation(); this.lbZoom = Math.max(0.5, this.lbZoom - 0.25); this.forceUpdate(); },
-      pdfCanvasRef: this.pdfCanvasRef,
-      pdfPageLabel: this.pdfPage + ' / ' + this.pdfTotal,
-      pdfStop: (e) => e.stopPropagation(),
-      formStop: (e) => e.stopPropagation(),
-      pdfPrev: (e) => { e.stopPropagation(); this.stepPdf(-1); },
-      pdfNext: (e) => { e.stopPropagation(); this.stepPdf(1); },
-      downloadCv: async (e) => {
-        e.stopPropagation();
-        try {
-          const res = await fetch('uploads/cv-adria-carretero.pdf');
-          const blob = await res.blob();
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'CV Adria Carretero.pdf';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
-        } catch (err) { window.open('uploads/cv-adria-carretero.pdf', '_blank'); }
-      },
-      toggleTidy: this.toggleTidy,
-      tidyLabel: this.state.tidy ? 'Esparcir' : 'Ordenar',
-      closeMax: this.closeMax,
-      scrimOpacity: this.state.maximized ? 1 : 0,
-      scrimPointer: this.state.maximized ? 'auto' : 'none',
-    };
-    const W = window.innerWidth, H = window.innerHeight;
-    out.deskH = this.mobile ? this.deskH + 'px' : '100vh';
-    out.deskOverflow = this.mobile ? 'visible' : 'hidden';
-    out.deskTouch = this.mobile ? 'pan-y' : 'none';
-    out.helpDisplay = (this.mobile || this.props.showHelp === false) ? 'none' : 'block';
-    out.tidyDisplay = this.mobile ? 'none' : 'block';
-    const filledItems = this.fill(this.state.items);
-    this.ids.forEach((id) => {
-      const it = filledItems[id];
-      const isMax = this.state.maximized === id;
-      const open = it.turned > 0;
-      const dragging = this.state.dragging === id;
-      const dm = this.dim(id);
-      let sc = isMax ? Math.min((W * 0.92) / (open ? dm.w * 2 : dm.w), (H * 0.92) / dm.h) : 1;
-      let x = isMax ? W / 2 - dm.w / 2 + (open ? (dm.w / 2) * sc : 0) : it.x;
-      let y = isMax ? (H - dm.h) / 2 + (this.mobile ? window.scrollY : 0) : it.y;
-      if (!isMax && this.mobile && open && id !== 'card') { sc = Math.min(1, (W - 24) / (dm.w * 2 + 20)); x = W / 2 - dm.w / 2 + (dm.w / 2) * sc; }
-      if (!isMax && dragging) sc = 1.03;
-      out[id] = {
-        x, y,
-        r: isMax ? 0 : it.r * (this.props.messiness ?? 1),
-        z: isMax ? 9999 : it.z,
-        s: sc,
-        cursor: this.mobile ? 'default' : (dragging ? 'grabbing' : 'grab'),
-        book: this.bookRefs[id],
-        openOp: it.turned > 0 ? 1 : 0,
-        nextOp: isMax && it.turned < this.maxTurn[id] ? 1 : 0,
-        nextPtr: isMax && it.turned < this.maxTurn[id] ? 'auto' : 'none',
-        prevOp: isMax && it.turned > 0 ? 1 : 0,
-        prevPtr: isMax && it.turned > 0 ? 'auto' : 'none',
-        move: this.state.dragging === id ? 'none' : 'left 0.65s cubic-bezier(0.34,1.3,0.64,1), top 0.65s cubic-bezier(0.34,1.3,0.64,1), transform 0.65s cubic-bezier(0.34,1.3,0.64,1)',
-        down: this.makeDown(id),
-        next: this.makeTurn(id, 1),
-        prev: this.makeTurn(id, -1),
-        max: this.makeMax(id),
-      };
-    });
-    return out;
-  }
-}
-</script>
+</div>
 </body>
 </html>
