@@ -7,16 +7,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{background:#f6f2e8;min-height:100lvh;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;color:#1e2733;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,sans-serif;background:#f6f2e8}
 ::selection{background:oklch(65% 0.13 75);color:#fff}
 a{color:#31435c}
 .top{padding:12% 6% 4%;text-align:center}
 .top .n{font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;color:#31435c;font-weight:700}
 .top .s{font-family:'Caveat',cursive;font-size:1.5rem;color:#6f5f40;margin-top:1%}
-nav{position:sticky;top:0;z-index:20;display:flex;gap:6%;overflow-x:auto;padding:3% 6%;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6%;overflow-x:auto;padding:calc(3% + env(safe-area-inset-top,0px)) 6% 3%;scrollbar-width:none}
 .pb{position:fixed;left:0;width:100%;pointer-events:none;z-index:15}
-.pb.t{top:0;height:17%}.pb.b{bottom:0;height:17%}
+.pb.t{top:calc(0px - env(safe-area-inset-top,0px));height:calc(17% + env(safe-area-inset-top,0px))}.pb.b{bottom:calc(0px - env(safe-area-inset-bottom,0px));height:calc(17% + env(safe-area-inset-bottom,0px))}
 .pb i{position:absolute;inset:0;display:block}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:600;color:#31435c;padding:1% 0;white-space:nowrap}
