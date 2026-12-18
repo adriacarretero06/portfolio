@@ -337,8 +337,8 @@
 <script>
 (function(){
   var fr=document.createElement('div');fr.className='fr';
-  [[.6,10],[1.5,8],[3,6],[6,4],[10,2.5]].forEach(function(l){
-    var i=document.createElement('i'),m='linear-gradient(to bottom,#000 0%,transparent '+l[1]+'%,transparent '+(100-l[1])+'%,#000 100%)';
+  [[.6,20,40],[1.5,16,32],[3,12,24],[6,8,16],[10,5,10]].forEach(function(l){
+    var i=document.createElement('i'),m='linear-gradient(to bottom,#000 0%,transparent '+l[1]+'%,transparent '+(100-l[2])+'%,#000 100%)';
     i.style.cssText='-webkit-backdrop-filter:blur('+l[0]+'px);backdrop-filter:blur('+l[0]+'px);-webkit-mask-image:'+m+';mask-image:'+m;
     fr.appendChild(i);
   });
