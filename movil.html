@@ -125,8 +125,10 @@
   .duo.big figure.orig img{width:52%;margin:0 auto;display:block;padding-top:10px}
   .duo.big figure.orig figcaption{text-align:center}
   /* Safari iOS 26 pinta las barras con el color de los elementos fijos pegados al borde: sin capas fijas, el contenido llega hasta arriba y abajo */
-  /* sin desenfoque fijo: en Safari iOS pinta bloques de color en las barras */
+  /* marco a pantalla completa (100vh) con desenfoque progresivo en el 10% superior e inferior */
   .pb{display:none!important}
+  .fr{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:15;pointer-events:none}
+  .fr i{position:absolute;inset:0}
 </style>
 </head>
 <body>
@@ -333,6 +335,15 @@
 
 </div>
 <script>
+(function(){
+  var fr=document.createElement('div');fr.className='fr';
+  [[.6,10],[1.5,8],[3,6],[6,4],[10,2.5]].forEach(function(l){
+    var i=document.createElement('i'),m='linear-gradient(to bottom,#000 0%,transparent '+l[1]+'%,transparent '+(100-l[1])+'%,#000 100%)';
+    i.style.cssText='-webkit-backdrop-filter:blur('+l[0]+'px);backdrop-filter:blur('+l[0]+'px);-webkit-mask-image:'+m+';mask-image:'+m;
+    fr.appendChild(i);
+  });
+  document.body.appendChild(fr);
+})();
 (function(){
   var bot=document.querySelector('.pb.bot'),root=document.documentElement;
   function f(){var rest=root.scrollHeight-window.innerHeight-window.scrollY;bot.style.opacity=rest>140?1:Math.max(0,rest/140)}
