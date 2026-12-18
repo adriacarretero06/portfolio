@@ -110,7 +110,9 @@ header + h3 + p,.foto + h3 + p{font-size:1.2rem;font-weight:500;line-height:1.35
 #mn[aria-expanded=true] i{background:#f1f0ec}
 #mn[aria-expanded=true] i:nth-child(1){transform:translateY(.22rem) rotate(45deg)}
 #mn[aria-expanded=true] i:nth-child(2){width:1.6rem;transform:translateY(-.22rem) rotate(-45deg)}
-.bar:has(#mn[aria-expanded=true]){background:transparent;border-color:transparent}
+.bar.mo{z-index:60;background:transparent;border-color:transparent}
+.bar.mo .brand{color:#f1f0ec}
+.bar.mo #mn i{background:#f1f0ec}
 .bar:has(#mn[aria-expanded=true]) .brand{color:#f1f0ec;position:relative;z-index:60}
 footer{padding:8% 6% 14%;border-top:1px solid var(--track);margin-top:12%}
 .fbig{font-family:var(--cond);font-stretch:62%;font-weight:800;font-size:19.5vw;line-height:.84;color:var(--ink)}
@@ -206,7 +208,7 @@ els.forEach(function(e){io.observe(e)});
 <script>
 (function(){
 var mn=document.getElementById('mn'),mu=document.getElementById('menu');
-function set(o){mu.classList.toggle('open',o);mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mu.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';var h=document.documentElement,m=document.getElementById('tc');if(o){h.style.backgroundColor='#0b0b0b';document.body.style.backgroundColor='#0b0b0b';if(!m){m=document.createElement('meta');m.id='tc';m.name='theme-color';document.head.appendChild(m)}m.content='#0b0b0b'}else{h.style.backgroundColor='';document.body.style.backgroundColor='';if(m)m.remove()}}
+function set(o){mu.classList.toggle('open',o);document.querySelector('.bar').classList.toggle('mo',o);mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mu.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';var h=document.documentElement,m=document.getElementById('tc');if(o){h.style.backgroundColor='#0b0b0b';document.body.style.backgroundColor='#0b0b0b';if(!m){m=document.createElement('meta');m.id='tc';m.name='theme-color';document.head.appendChild(m)}m.content='#0b0b0b'}else{h.style.backgroundColor='';document.body.style.backgroundColor='';if(m)m.remove()}}
 mn.addEventListener('click',function(){set(!mu.classList.contains('open'))});
 mu.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mu.classList.contains('open')){set(false);mn.focus()}});
