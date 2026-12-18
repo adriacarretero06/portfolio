@@ -75,6 +75,12 @@ footer{font-size:.9rem;font-weight:500;color:var(--muted);padding:16% 6% 18%}foo
 a:active,button:active{opacity:.6}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.rv{opacity:0;transform:translate3d(0,1.6rem,0);transition:opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
+.rv.num{transform:translate3d(0,1rem,0) scale(.94);transform-origin:left bottom}
+.rv.solo,.rv.strip,.rv.foto{transform:translate3d(0,2rem,0) scale(.97)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <div class="top"><div class="n">Adrià Carretero</div><div class="s">mesa de trabajo</div></div>
 <nav aria-label="Dosieres"><a href="#d1">01 · Priority Club</a><a href="#d2">02 · Severance</a><a href="#d4">04 · Octane</a><a href="#d7">07 · Solell Café</a><a href="#d8">08 · Part de la llar</a><a href="#d6">06 · Ficha</a></nav>
@@ -158,4 +164,17 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('section').forEach(function(s){io.observe(s)});
 var vids=document.querySelectorAll('video');if(matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(function(v){v.pause();v.removeAttribute('autoplay');v.controls=true})}else if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()})});vids.forEach(function(v){vo.observe(v)})}
 })();
-</script></body></html>
+</script><script>
+(function(){
+if(!('IntersectionObserver' in window))return;
+var q='section .num,section .kick,section h2,section .sub,section .meta,section h3,section p,section figure.solo,section .strip,section .count,section .row,section .sk,section .tags,section .avail,section .contact,section .foto,footer';
+var els=[].slice.call(document.querySelectorAll(q));
+els.forEach(function(e){e.classList.add('rv')});
+var io=new IntersectionObserver(function(es){
+  var vis=es.filter(function(e){return e.isIntersecting}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left});
+  vis.forEach(function(e,i){e.target.style.setProperty('--d',Math.min(i*70,280)+'ms');e.target.classList.add('in');io.unobserve(e.target)});
+},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body></html>
