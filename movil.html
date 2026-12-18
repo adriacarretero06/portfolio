@@ -94,22 +94,22 @@
   .pdf .hint{position:absolute;left:10px;bottom:10px;background:rgba(30,39,51,.82);color:#f7f3e8;font:600 11px -apple-system,sans-serif;padding:4px 10px;border-radius:20px;pointer-events:none;transition:opacity .4s}
   /* progressive blur */
   .pb{position:fixed;left:50%;width:min(100%,560px);transform:translateX(-50%);z-index:15;pointer-events:none}
-  .pb.top{top:0;height:calc(92px + env(safe-area-inset-top))}
-  .pb.bot{bottom:0;height:calc(96px + env(safe-area-inset-bottom))}
+  .pb.top{top:0;height:calc(64px + env(safe-area-inset-top))}
+  .pb.bot{bottom:0;height:calc(70px + env(safe-area-inset-bottom))}
   .pb i{position:absolute;inset:0}
   .pb.top i:nth-child(1){backdrop-filter:blur(.6px);-webkit-backdrop-filter:blur(.6px);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
   .pb.top i:nth-child(2){backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 80%);mask-image:linear-gradient(to bottom,#000 40%,transparent 80%)}
-  .pb.top i:nth-child(3){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to bottom,#000 28%,transparent 62%);mask-image:linear-gradient(to bottom,#000 28%,transparent 62%)}
-  .pb.top i:nth-child(4){backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to bottom,#000 15%,transparent 45%);mask-image:linear-gradient(to bottom,#000 15%,transparent 45%)}
-  .pb.top i:nth-child(5){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 28%);mask-image:linear-gradient(to bottom,#000 0%,transparent 28%)}
+  .pb.top i:nth-child(3){backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to bottom,#000 28%,transparent 62%);mask-image:linear-gradient(to bottom,#000 28%,transparent 62%)}
+  .pb.top i:nth-child(4){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to bottom,#000 15%,transparent 45%);mask-image:linear-gradient(to bottom,#000 15%,transparent 45%)}
+  .pb.top i:nth-child(5){backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 28%);mask-image:linear-gradient(to bottom,#000 0%,transparent 28%)}
   .pb.bot i:nth-child(1){backdrop-filter:blur(.6px);-webkit-backdrop-filter:blur(.6px);-webkit-mask-image:linear-gradient(to top,#000 55%,transparent 100%);mask-image:linear-gradient(to top,#000 55%,transparent 100%)}
   .pb.bot i:nth-child(2){backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(to top,#000 40%,transparent 80%);mask-image:linear-gradient(to top,#000 40%,transparent 80%)}
   .pb.bot i:nth-child(3){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to top,#000 28%,transparent 62%);mask-image:linear-gradient(to top,#000 28%,transparent 62%)}
-  .pb.bot i:nth-child(4){backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to top,#000 15%,transparent 45%);mask-image:linear-gradient(to top,#000 15%,transparent 45%)}
-  .pb.bot i:nth-child(5){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 28%);mask-image:linear-gradient(to top,#000 0%,transparent 28%)}
+  .pb.bot i:nth-child(4){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to top,#000 15%,transparent 45%);mask-image:linear-gradient(to top,#000 15%,transparent 45%)}
+  .pb.bot i:nth-child(5){backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 28%);mask-image:linear-gradient(to top,#000 0%,transparent 28%)}
   .pb::after{content:"";position:absolute;inset:0}
-  .pb.top::after{background:linear-gradient(to bottom,rgba(247,243,232,.7),rgba(247,243,232,0))}
-  .pb.bot::after{background:linear-gradient(to top,rgba(247,243,232,.6),rgba(247,243,232,0))}
+  .pb.top::after{background:linear-gradient(to bottom,rgba(247,243,232,.18),rgba(247,243,232,0))}
+  .pb.bot::after{background:linear-gradient(to top,rgba(247,243,232,.14),rgba(247,243,232,0))}
   /* sin bordes en iPhone: el fondo llena toda la pantalla, también bajo el notch y la barra inferior */
   html{background:linear-gradient(to bottom,var(--paper2) 50%,var(--navy) 50%);min-height:100%}
   @media (max-width:1000px){
