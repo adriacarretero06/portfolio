@@ -77,7 +77,7 @@
   .tl .t small{font-weight:400;color:var(--mute);font-size:12px;white-space:nowrap}
   .tl p{font-size:13px!important;margin-top:2px!important}
 
-  footer{margin-top:34px;padding:34px 18px calc(36px + env(safe-area-inset-bottom));background:var(--navy);color:#e9e3d0}
+  footer{margin-top:34px;padding:34px 18px calc(130px + env(safe-area-inset-bottom));background:var(--navy);color:#e9e3d0}
   footer h2{margin:0 0 6px;font-size:30px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;font-weight:800;color:#f7f3e8}
   footer p{margin:0 0 20px;font-size:14px;color:#b9c2cf}
   footer a.big{display:block;font-size:17px;font-weight:600;color:#f7f3e8;text-decoration:none;padding:13px 0;border-top:1px solid rgba(255,255,255,.16)}
@@ -318,6 +318,11 @@
 
 </div>
 <script>
+(function(){
+  var bot=document.querySelector('.pb.bot'),root=document.documentElement;
+  function f(){var rest=root.scrollHeight-window.innerHeight-window.scrollY;bot.style.opacity=rest>140?1:Math.max(0,rest/140)}
+  window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f();
+})();
 (function(){
   function build(el){
     var dir=el.dataset.dir,n=+el.dataset.n,ratio=el.dataset.ratio.split('/'),alt=el.dataset.alt||'';
