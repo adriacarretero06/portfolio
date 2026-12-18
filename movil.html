@@ -103,16 +103,21 @@
   .duo.big figcaption{padding:8px 14px 12px;font-size:12px}
   .duo.big figure.orig img{width:52%;margin:0 auto;display:block;padding-top:10px}
   .duo.big figure.orig figcaption{text-align:center}
-  /* desenfoque progresivo: 5 capas de 100vh, cada una más fuerte y más pegada a los bordes */
-  .blur{position:fixed;inset:0 0 auto;height:100vh;z-index:15;pointer-events:none}
-  .blur i{position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));
-    -webkit-mask-image:linear-gradient(#000,transparent var(--h),transparent calc(100% - var(--h)),#000);
-            mask-image:linear-gradient(#000,transparent var(--h),transparent calc(100% - var(--h)),#000)}
+  /* desenfoque progresivo: 8 capas en un marco de 100vh; --z = alto de la zona desenfocada arriba y abajo */
+  .blur{position:fixed;inset:0 0 auto;height:100vh;z-index:15;pointer-events:none;--z:16%}
+  .blur i{position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));-webkit-mask-image:var(--m);mask-image:var(--m)}
 </style>
 </head>
 <body>
 <div class="blur" aria-hidden="true">
-  <i style="--b:.6px;--h:10%"></i><i style="--b:1.5px;--h:8%"></i><i style="--b:3px;--h:6%"></i><i style="--b:6px;--h:4%"></i><i style="--b:10px;--h:2.5%"></i>
+  <i style="--b:0.11px;--m:linear-gradient(transparent calc(var(--z)*0.625),#000 calc(var(--z)*0.75),#000 calc(var(--z)*0.875),transparent calc(var(--z)*1),transparent calc(var(--z)*1),transparent calc(100% - var(--z)*1),transparent calc(100% - var(--z)*1),#000 calc(100% - var(--z)*0.875),#000 calc(100% - var(--z)*0.75),transparent calc(100% - var(--z)*0.625))"></i>
+  <i style="--b:0.22px;--m:linear-gradient(transparent calc(var(--z)*0.5),#000 calc(var(--z)*0.625),#000 calc(var(--z)*0.75),transparent calc(var(--z)*0.875),transparent calc(var(--z)*1),transparent calc(100% - var(--z)*1),transparent calc(100% - var(--z)*0.875),#000 calc(100% - var(--z)*0.75),#000 calc(100% - var(--z)*0.625),transparent calc(100% - var(--z)*0.5))"></i>
+  <i style="--b:0.44px;--m:linear-gradient(transparent calc(var(--z)*0.375),#000 calc(var(--z)*0.5),#000 calc(var(--z)*0.625),transparent calc(var(--z)*0.75),transparent calc(var(--z)*1),transparent calc(100% - var(--z)*1),transparent calc(100% - var(--z)*0.75),#000 calc(100% - var(--z)*0.625),#000 calc(100% - var(--z)*0.5),transparent calc(100% - var(--z)*0.375))"></i>
+  <i style="--b:0.88px;--m:linear-gradient(transparent calc(var(--z)*0.25),#000 calc(var(--z)*0.375),#000 calc(var(--z)*0.5),transparent calc(var(--z)*0.625),transparent calc(var(--z)*1),transparent calc(100% - var(--z)*1),transparent calc(100% - var(--z)*0.625),#000 calc(100% - var(--z)*0.5),#000 calc(100% - var(--z)*0.375),transparent calc(100% - var(--z)*0.25))"></i>
+  <i style="--b:1.75px;--m:linear-gradient(transparent calc(var(--z)*0.125),#000 calc(var(--z)*0.25),#000 calc(var(--z)*0.375),transparent calc(var(--z)*0.5),transparent calc(var(--z)*1),transparent calc(100% - var(--z)*1),transparent calc(100% - var(--z)*0.5),#000 calc(100% - var(--z)*0.375),#000 calc(100% - var(--z)*0.25),transparent calc(100% - var(--z)*0.125))"></i>
+  <i style="--b:3.5px;--m:linear-gradient(transparent calc(var(--z)*0),#000 calc(var(--z)*0.125),#000 calc(var(--z)*0.25),transparent calc(var(--z)*0.375),transparent calc(var(--z)*1),transparent calc(100% - var(--z)*1),transparent calc(100% - var(--z)*0.375),#000 calc(100% - var(--z)*0.25),#000 calc(100% - var(--z)*0.125),transparent calc(100% - var(--z)*0))"></i>
+  <i style="--b:7px;--m:linear-gradient(#000 calc(var(--z)*0),#000 calc(var(--z)*0.125),transparent calc(var(--z)*0.25),transparent calc(var(--z)*1),transparent calc(100% - var(--z)*1),transparent calc(100% - var(--z)*0.25),#000 calc(100% - var(--z)*0.125),#000 calc(100% - var(--z)*0))"></i>
+  <i style="--b:14px;--m:linear-gradient(#000 calc(var(--z)*0),transparent calc(var(--z)*0.125),transparent calc(var(--z)*1),transparent calc(100% - var(--z)*1),transparent calc(100% - var(--z)*0.125),#000 calc(100% - var(--z)*0))"></i>
 </div>
 <div class="wrap">
 
