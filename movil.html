@@ -206,7 +206,7 @@ els.forEach(function(e){io.observe(e)});
 <script>
 (function(){
 var mn=document.getElementById('mn'),mu=document.getElementById('menu');
-function set(o){mu.classList.toggle('open',o);mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mu.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''}
+function set(o){mu.classList.toggle('open',o);mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');mu.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';var h=document.documentElement,m=document.getElementById('tc');if(o){h.style.backgroundColor='#0b0b0b';document.body.style.backgroundColor='#0b0b0b';if(!m){m=document.createElement('meta');m.id='tc';m.name='theme-color';document.head.appendChild(m)}m.content='#0b0b0b'}else{h.style.backgroundColor='';document.body.style.backgroundColor='';if(m)m.remove()}}
 mn.addEventListener('click',function(){set(!mu.classList.contains('open'))});
 mu.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mu.classList.contains('open')){set(false);mn.focus()}});
