@@ -17,7 +17,7 @@ a{color:var(--accent)}
 .top{padding:calc(12% + env(safe-area-inset-top,0px)) 6% 4%;text-align:center}
 .top .n{font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700}
 .top .s{font-family:'Caveat',cursive;font-size:1.5rem;color:var(--muted);margin-top:1%}
-nav{position:sticky;top:0;z-index:20;display:flex;gap:6%;overflow-x:auto;padding:env(safe-area-inset-top,0px) 6% 0;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6%;overflow-x:auto;padding:env(safe-area-inset-top,0px) 6% 0;background:var(--bg);border-bottom:1px solid rgba(128,128,128,.2);scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;display:flex;align-items:center;min-height:2.75rem;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-weight:600;color:var(--accent);white-space:nowrap;border-bottom:2px solid transparent}
 nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
@@ -70,18 +70,12 @@ footer{text-align:center;font-family:'Caveat',cursive;font-size:1.3rem;color:var
 #lb.z #lbw{width:220%}
 #lb .nv{display:flex;justify-content:space-between;padding:3% 5% max(3%,env(safe-area-inset-bottom))}
 
-.edge{position:fixed;left:0;width:100%;pointer-events:none;z-index:15}
-.edge.t{top:0;height:15%}.edge.t i{position:absolute;inset:0;display:block}
-.edge.t::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(var(--bg-rgb),.85),rgba(var(--bg-rgb),0))}
-.edge.b{bottom:0;height:10%;background:linear-gradient(to top,rgba(var(--bg-rgb),.9),rgba(var(--bg-rgb),0))}
-@media (prefers-reduced-transparency:reduce){.edge.t i{display:none}}
 a:active,button:active{opacity:.6}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="top"><div class="n">Adrià Carretero</div><div class="s">mesa de trabajo</div></div>
 <nav aria-label="Dosieres"><a href="#d1">01 · Priority Club</a><a href="#d2">02 · Severance</a><a href="#d4">04 · Octane</a><a href="#d7">07 · Solell Café</a><a href="#d8">08 · Part de la llar</a><a href="#d6">06 · Ficha</a></nav>
-<div class="edge t" aria-hidden="true"><i style="-webkit-backdrop-filter:blur(0.11px);backdrop-filter:blur(0.11px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 12.5%,rgba(0,0,0,1) 25%,rgba(0,0,0,0) 37.5%);mask-image:linear-gradient(to top,rgba(0,0,0,0) 0%,rgba(0,0,0,1) 12.5%,rgba(0,0,0,1) 25%,rgba(0,0,0,0) 37.5%)"></i><i style="-webkit-backdrop-filter:blur(0.22px);backdrop-filter:blur(0.22px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 12.5%,rgba(0,0,0,1) 25.0%,rgba(0,0,0,1) 37.5%,rgba(0,0,0,0) 50.0%);mask-image:linear-gradient(to top,rgba(0,0,0,0) 12.5%,rgba(0,0,0,1) 25.0%,rgba(0,0,0,1) 37.5%,rgba(0,0,0,0) 50.0%)"></i><i style="-webkit-backdrop-filter:blur(0.44px);backdrop-filter:blur(0.44px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 25.0%,rgba(0,0,0,1) 37.5%,rgba(0,0,0,1) 50.0%,rgba(0,0,0,0) 62.5%);mask-image:linear-gradient(to top,rgba(0,0,0,0) 25.0%,rgba(0,0,0,1) 37.5%,rgba(0,0,0,1) 50.0%,rgba(0,0,0,0) 62.5%)"></i><i style="-webkit-backdrop-filter:blur(0.88px);backdrop-filter:blur(0.88px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 37.5%,rgba(0,0,0,1) 50.0%,rgba(0,0,0,1) 62.5%,rgba(0,0,0,0) 75.0%);mask-image:linear-gradient(to top,rgba(0,0,0,0) 37.5%,rgba(0,0,0,1) 50.0%,rgba(0,0,0,1) 62.5%,rgba(0,0,0,0) 75.0%)"></i><i style="-webkit-backdrop-filter:blur(1.75px);backdrop-filter:blur(1.75px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 50.0%,rgba(0,0,0,1) 62.5%,rgba(0,0,0,1) 75.0%,rgba(0,0,0,0) 87.5%);mask-image:linear-gradient(to top,rgba(0,0,0,0) 50.0%,rgba(0,0,0,1) 62.5%,rgba(0,0,0,1) 75.0%,rgba(0,0,0,0) 87.5%)"></i><i style="-webkit-backdrop-filter:blur(3.5px);backdrop-filter:blur(3.5px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 62.5%,rgba(0,0,0,1) 75.0%,rgba(0,0,0,1) 87.5%,rgba(0,0,0,0) 100.0%);mask-image:linear-gradient(to top,rgba(0,0,0,0) 62.5%,rgba(0,0,0,1) 75.0%,rgba(0,0,0,1) 87.5%,rgba(0,0,0,0) 100.0%)"></i><i style="-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 75%,rgba(0,0,0,1) 87.5%,rgba(0,0,0,1) 100%);mask-image:linear-gradient(to top,rgba(0,0,0,0) 75%,rgba(0,0,0,1) 87.5%,rgba(0,0,0,1) 100%)"></i><i style="-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 87.5%,rgba(0,0,0,1) 100%);mask-image:linear-gradient(to top,rgba(0,0,0,0) 87.5%,rgba(0,0,0,1) 100%)"></i></div><div class="edge b" aria-hidden="true"></div>
 <section id="d1"><header><div class="kick">DOSIER 01 — BRANDING</div><h2>Priority Club</h2><div class="sub">Streetwear · estética Y2K</div><div class="meta">Logo + identidad de marca · Photoshop · After Effects · Illustrator</div></header>
 <h3>EL ENCARGO</h3><p>Identidad completa para una marca de streetwear con estética Y2K: logotipo, versión animada y un sistema gráfico que sobreviva tanto en prenda como en redes.</p>
 <h3>LA DECISIÓN</h3><p>Una estrella fugaz como símbolo. La estela comunica velocidad y ambición — una comunidad que corre por delante — y deja un trazo natural para animar la construcción del logo en After Effects.</p>
