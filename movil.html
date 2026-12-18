@@ -17,7 +17,7 @@
   a{color:inherit}
   .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 
-  header.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:rgba(247,243,232,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:transparent}
   header.top b{font-size:14px;letter-spacing:-.01em}
   header.top nav{display:flex;gap:16px;font-size:12.5px}
   header.top nav a{text-decoration:none;color:var(--ink2)}
@@ -90,9 +90,29 @@
   .pdf .sl img{width:100%;height:auto;background:#fff}
   .pdf .ct{position:absolute;right:10px;bottom:10px;background:rgba(30,39,51,.82);color:#f7f3e8;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:4px 9px;border-radius:20px;pointer-events:none}
   .pdf .hint{position:absolute;left:10px;bottom:10px;background:rgba(30,39,51,.82);color:#f7f3e8;font:600 11px -apple-system,sans-serif;padding:4px 10px;border-radius:20px;pointer-events:none;transition:opacity .4s}
+  /* progressive blur */
+  .pb{position:fixed;left:50%;width:min(100%,560px);transform:translateX(-50%);z-index:15;pointer-events:none}
+  .pb.top{top:0;height:calc(92px + env(safe-area-inset-top))}
+  .pb.bot{bottom:0;height:calc(96px + env(safe-area-inset-bottom))}
+  .pb i{position:absolute;inset:0}
+  .pb.top i:nth-child(1){backdrop-filter:blur(.6px);-webkit-backdrop-filter:blur(.6px);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+  .pb.top i:nth-child(2){backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 80%);mask-image:linear-gradient(to bottom,#000 40%,transparent 80%)}
+  .pb.top i:nth-child(3){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to bottom,#000 28%,transparent 62%);mask-image:linear-gradient(to bottom,#000 28%,transparent 62%)}
+  .pb.top i:nth-child(4){backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to bottom,#000 15%,transparent 45%);mask-image:linear-gradient(to bottom,#000 15%,transparent 45%)}
+  .pb.top i:nth-child(5){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 28%);mask-image:linear-gradient(to bottom,#000 0%,transparent 28%)}
+  .pb.bot i:nth-child(1){backdrop-filter:blur(.6px);-webkit-backdrop-filter:blur(.6px);-webkit-mask-image:linear-gradient(to top,#000 55%,transparent 100%);mask-image:linear-gradient(to top,#000 55%,transparent 100%)}
+  .pb.bot i:nth-child(2){backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(to top,#000 40%,transparent 80%);mask-image:linear-gradient(to top,#000 40%,transparent 80%)}
+  .pb.bot i:nth-child(3){backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(to top,#000 28%,transparent 62%);mask-image:linear-gradient(to top,#000 28%,transparent 62%)}
+  .pb.bot i:nth-child(4){backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to top,#000 15%,transparent 45%);mask-image:linear-gradient(to top,#000 15%,transparent 45%)}
+  .pb.bot i:nth-child(5){backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 28%);mask-image:linear-gradient(to top,#000 0%,transparent 28%)}
+  .pb::after{content:"";position:absolute;inset:0}
+  .pb.top::after{background:linear-gradient(to bottom,rgba(247,243,232,.7),rgba(247,243,232,0))}
+  .pb.bot::after{background:linear-gradient(to top,rgba(247,243,232,.6),rgba(247,243,232,0))}
 </style>
 </head>
 <body>
+<div class="pb top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="pb bot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
 
 <header class="top">
