@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f2e8">
+<title>Adrià Carretero — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:#1e2733;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,sans-serif;background:#f6f2e8}
+::selection{background:oklch(65% 0.13 75);color:#fff}
+a{color:#31435c}
+.top{padding:12% 6% 4%;text-align:center}
+.top .n{font-size:.85rem;letter-spacing:.26em;text-transform:uppercase;color:#31435c;font-weight:700}
+.top .s{font-family:'Caveat',cursive;font-size:1.5rem;color:#6f5f40;margin-top:1%}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6%;overflow-x:auto;padding:3% 6%;background:rgba(246,242,232,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);scrollbar-width:none;border-bottom:1px solid rgba(49,67,92,.14)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:600;color:#31435c;padding:1% 0;white-space:nowrap}
+nav a.on{color:#1e2733;border-bottom:2px solid #31435c}
+section{padding:14% 0 6%;scroll-margin-top:12%}
+section>*:not(.strip):not(.count):not(.solo){margin-left:6%;margin-right:6%}
+header{margin-bottom:8%}
+.kick,.meta{line-height:1.6;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.62rem;letter-spacing:.16em;color:#6f5f40}
+h2{font-size:2.3rem;line-height:1.05;margin:3% 0 2%;color:#1e2733;letter-spacing:-.01em}
+.sub{font-family:'Caveat',cursive;font-size:1.45rem;color:#31435c;line-height:1.2;margin-bottom:3%}
+h3{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.64rem;letter-spacing:.16em;color:#6f5f40;font-weight:600;margin-top:9%;margin-bottom:2%;margin-left:6%;margin-right:6%}
+p{font-size:1rem;line-height:1.6;color:#2a3340;margin-top:0;margin-bottom:3%}
+em{font-style:italic}
+figure{margin:0}
+img,video{display:block;max-width:100%}
+.solo{margin:7% 0 3%}
+.solo img,.solo video{width:100%;height:auto;box-shadow:0 2px 6px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.16)}
+.solo.small img{width:50%;margin:0 auto 0 6%}
+.solo.sq video{width:88%;margin:0 auto}
+.solo.mono img{width:46%;margin:0 auto;box-shadow:none}
+.solo figcaption,.cap{font-family:'Caveat',cursive;font-size:1.2rem;color:#6f5f40;text-align:center;margin-top:3%}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4%;padding:2% 7% 3%;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-top:5%}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;width:86%;scroll-snap-align:center}
+.strip.tall figure{width:78%}
+.strip img{width:100%;height:auto;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.16);cursor:zoom-in}
+.count{text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.14em;color:#6f5f40;margin-top:2%}
+.count::after{content:'  ← desliza · toca para ampliar'}
+.rep{display:flex;flex-direction:column;align-items:center;margin-top:7%;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.35rem;color:#1e2733}
+.rep span:nth-child(2){opacity:.55}.rep span:nth-child(3){opacity:.25}
+.foto{width:46%;height:auto;margin:0 0 4% 6%;border-radius:50%;aspect-ratio:1;object-fit:cover;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.sk{margin-bottom:4%}.sk span{display:block;font-size:.85rem;font-weight:600;margin-bottom:1.5%}
+.sk i{display:block;height:6px;background:#e6dcc3;border-radius:3px}.sk b{display:block;height:100%;background:#a3777d;border-radius:3px}
+.row{margin-bottom:4%}.row b{display:flex;justify-content:space-between;gap:4%;font-size:.95rem}.row b em{font-style:normal;font-weight:400;color:#6f5f40;font-size:.78rem;white-space:nowrap}
+.row span{display:block;font-size:.85rem;line-height:1.45;color:#3a4250;margin-top:.5%}
+.row.inl{display:flex;justify-content:space-between;margin-bottom:2%}.row.inl span{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:2% 3%}.tags span{font-size:.82rem;font-weight:600;color:#31435c;border-bottom:1.5px solid rgba(49,67,92,.45);padding-bottom:1%}
+.avail{display:flex;align-items:center;gap:3%;font-weight:700;margin-bottom:3%}.avail i{width:10px;height:10px;border-radius:50%;background:#5d9e6d;flex:none}
+.contact{display:flex;flex-direction:column;gap:3%;margin-top:6%;font-size:1.02rem}.contact a{padding:2% 0;font-weight:600}
+footer{text-align:center;font-family:'Caveat',cursive;font-size:1.3rem;color:#6f5f40;padding:14% 6% 18%}footer a{display:block;margin-top:3%;font-family:-apple-system,sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(20,12,4,.98);display:none;flex-direction:column}
+#lb.open{display:flex}
+#lb .bar{display:flex;justify-content:space-between;align-items:center;padding:3% 5%;color:#e9e0cc;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.14em}
+#lb button{background:none;border:1px solid rgba(233,224,204,.45);color:#e9e0cc;font-size:1rem;width:2.4rem;height:2.4rem}
+#lb .view{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y pinch-zoom}
+#lb img{margin:auto;width:100%;height:auto;max-width:none;background:#fff}
+#lb.z img{width:220%}
+#lb .nv{display:flex;justify-content:space-between;padding:3% 5%}
+</style></head><body>
+<div class="top"><div class="n">Adrià Carretero</div><div class="s">mesa de trabajo</div></div>
+<nav><a href="#d1">01 · Priority Club</a><a href="#d2">02 · Severance</a><a href="#d4">04 · Octane</a><a href="#d7">07 · Solell Café</a><a href="#d8">08 · Part de la llar</a><a href="#d6">06 · Ficha</a></nav>
+<section id="d1"><header><div class="kick">DOSIER 01 — BRANDING</div><h2>Priority Club</h2><div class="sub">Streetwear · estética Y2K</div><div class="meta">Logo + identidad de marca · Photoshop · After Effects · Illustrator</div></header>
+<h3>EL ENCARGO</h3><p>Identidad completa para una marca de streetwear con estética Y2K: logotipo, versión animada y un sistema gráfico que sobreviva tanto en prenda como en redes.</p>
+<h3>LA DECISIÓN</h3><p>Una estrella fugaz como símbolo. La estela comunica velocidad y ambición — una comunidad que corre por delante — y deja un trazo natural para animar la construcción del logo en After Effects.</p>
+<figure class="solo sq"><video src="uploads/logo-assembly.mp4" autoplay loop muted playsinline preload="metadata"></video><figcaption>logo animado</figcaption></figure>
+<h3>EL RESULTADO</h3><p>Un logotipo que funciona igual bordado en la etiqueta de una prenda que en movimiento en un reel: reconocible incluso a 32 píxeles, con una estela que da juego para animar cada lanzamiento.</p>
+<h3>EL SISTEMA</h3><p>Mayúsculas condensadas, contraste duro blanco/negro y la estrella como único ornamento. Nada decorativo: todo lo que aparece se puede bordar, serigrafiar o animar.</p>
+<div class="rep"><span>Priority Club</span><span>Priority Club</span><span>Priority Club</span></div><div class="cap">la marca aguanta la repetición — test de etiqueta</div>
+<h3>EL MANUAL · 30 PÁGINAS</h3><div class="strip wide" data-n="30"><figure><img loading="lazy" src="uploads/movil/pc-01.webp" alt="Manual página 1"></figure><figure><img loading="lazy" src="uploads/movil/pc-02.webp" alt="Manual página 2"></figure><figure><img loading="lazy" src="uploads/movil/pc-03.webp" alt="Manual página 3"></figure><figure><img loading="lazy" src="uploads/movil/pc-04.webp" alt="Manual página 4"></figure><figure><img loading="lazy" src="uploads/movil/pc-05.webp" alt="Manual página 5"></figure><figure><img loading="lazy" src="uploads/movil/pc-06.webp" alt="Manual página 6"></figure><figure><img loading="lazy" src="uploads/movil/pc-07.webp" alt="Manual página 7"></figure><figure><img loading="lazy" src="uploads/movil/pc-08.webp" alt="Manual página 8"></figure><figure><img loading="lazy" src="uploads/movil/pc-09.webp" alt="Manual página 9"></figure><figure><img loading="lazy" src="uploads/movil/pc-10.webp" alt="Manual página 10"></figure><figure><img loading="lazy" src="uploads/movil/pc-11.webp" alt="Manual página 11"></figure><figure><img loading="lazy" src="uploads/movil/pc-12.webp" alt="Manual página 12"></figure><figure><img loading="lazy" src="uploads/movil/pc-13.webp" alt="Manual página 13"></figure><figure><img loading="lazy" src="uploads/movil/pc-14.webp" alt="Manual página 14"></figure><figure><img loading="lazy" src="uploads/movil/pc-15.webp" alt="Manual página 15"></figure><figure><img loading="lazy" src="uploads/movil/pc-16.webp" alt="Manual página 16"></figure><figure><img loading="lazy" src="uploads/movil/cap-variants.webp" alt="Variants de logo"></figure><figure><img loading="lazy" src="uploads/movil/pc-17.webp" alt="Manual página 17"></figure><figure><img loading="lazy" src="uploads/movil/pc-18.webp" alt="Manual página 18"></figure><figure><img loading="lazy" src="uploads/movil/pc-19.webp" alt="Manual página 19"></figure><figure><img loading="lazy" src="uploads/movil/pc-20.webp" alt="Manual página 20"></figure><figure><img loading="lazy" src="uploads/movil/cap-estil.webp" alt="Estil fotogràfic"></figure><figure><img loading="lazy" src="uploads/movil/pc-22.webp" alt="Manual página 22"></figure><figure><img loading="lazy" src="uploads/movil/pc-23.webp" alt="Manual página 23"></figure><figure><img loading="lazy" src="uploads/movil/pc-24.webp" alt="Manual página 24"></figure><figure><img loading="lazy" src="uploads/movil/pc-25.webp" alt="Manual página 25"></figure><figure><img loading="lazy" src="uploads/movil/pc-26.webp" alt="Manual página 26"></figure><figure><img loading="lazy" src="uploads/movil/pc-27.webp" alt="Manual página 27"></figure><figure><img loading="lazy" src="uploads/movil/pc-28.webp" alt="Manual página 28"></figure><figure><img loading="lazy" src="uploads/movil/pc-29.webp" alt="Manual página 29"></figure></div><div class="count">1 / 30</div></section><section id="d2"><header><div class="kick">DOSIER 02 — CARTEL</div><h2>Severance</h2><div class="sub">Rediseño — Estilo Tipográfico Internacional</div><div class="meta">Dirección tipográfica · Adobe Illustrator</div></header>
+<h3>EL PUNTO DE PARTIDA</h3><figure class="solo small"><img loading="lazy" src="uploads/small/vinilo-713.jpg" alt="Cartel original"></figure>
+<p>El cartel original vende misterio de prestigio: oscuridad, rostro dividido, serifa elegante. Comunica «drama premium», pero no dice nada del mundo de la serie.</p>
+<h3>EL GIRO</h3><p>En lugar de vender la serie desde fuera, el rediseño la cuenta desde dentro de Lumon: retícula estricta, mayúsculas, un único acento de color. El cartel como documento corporativo — el horror está en el orden.</p>
+<figure class="solo"><img loading="lazy" src="uploads/movil/severance.webp" alt="Rediseño Severance"><figcaption>el rediseño — como lo vería Lumon</figcaption></figure>
+<h3>POR QUÉ FUNCIONA</h3><p>El Estilo Tipográfico Internacional nació para transmitir neutralidad y eficiencia: exactamente lo que Lumon finge ser. La forma es el mensaje.</p></section><section id="d4"><header><div class="kick">DOSIER 04 — REVISTA</div><h2>Octane Redesign</h2><div class="sub">De editorial clásico a brutalista</div><div class="meta">Duración: 1–7 días · Photoshop · Blender · Procreate</div></header>
+<h3>EL ENCARGO</h3><p>Rediseñar la revista OCTANE como ejercicio intensivo de una semana: llevarla del editorial clásico al brutalismo sin perder la identidad de la cabecera.</p>
+<h3>EL LÍMITE</h3><p>Entre 1 y 7 días de plazo. La restricción de tiempo obligó a decidir rápido y a defender cada decisión: no hay una sola página «segura».</p>
+<div class="strip tall" data-n="2"><figure><img loading="lazy" src="uploads/movil/octane-portada.webp" alt="Portada OCTANE"></figure><figure><img loading="lazy" src="uploads/movil/octane-interior.webp" alt="Pliego interior OCTANE"></figure></div><div class="count">1 / 2</div>
+<h3>LA DECISIÓN</h3><p>Tratar la tipografía como imagen: cuerpos enormes, una retícula que se rompe con intención y aperturas de sección modeladas en 3D con Blender.</p>
+<h3>EL RESULTADO</h3><p>Cada pliego alterna orden y ruptura, manteniendo la esencia de la cabecera original. Una revista que pide ser hojeada, no solo leída.</p></section><section id="d7"><header><div class="kick">DOSIER 07 — BRANDING</div><h2>Solell Café</h2><div class="sub">Cafetería de barrio · Barcelona</div><div class="meta">Identidad + packaging + uniforme · Illustrator · Photoshop · Blender</div></header>
+<h3>EL ENCARGO</h3><p>Identidad para la cafetería hermana de Solell Jewelry: mismo espíritu mediterráneo, otro ritual. Tenía que sentirse artesanal y de barrio, pero aguantar al lado de las cadenas de especialidad.</p>
+<h3>LA DECISIÓN</h3><p>Barcelona ya tenía la textura: el trencadís. Azul cobalto sobre blanco roto, un monograma con carácter tipográfico propio, y dejar que el patrón haga el trabajo duro en cada superficie.</p>
+<h3>EL PORQUÉ</h3><figure class="solo mono"><img loading="lazy" src="uploads/monograma-solell.svg" alt="Monograma Solell Café"><figcaption>todo lo demás sale de aquí</figcaption></figure>
+<p>Dos gotas que se encuentran: la de café que cae y el sol que sale — <em>solell</em> significa «soleado» en catalán. El monograma condensa el ritual de cada mañana: algo oscuro, algo luminoso, y el instante en que se tocan.</p>
+<h3>EL NOMBRE</h3><p>Solell comparte apellido con la joyería: la misma familia, dos rituales distintos. El nombre ya traía consigo el sol, el Mediterráneo y el barrio — solo había que servirlo en taza.</p>
+<h3>LA VOZ</h3><p>Cercana y en catalán primero. La marca no grita: saluda como se saluda al camarero que ya sabe qué vas a pedir.</p>
+<figure class="solo"><img loading="lazy" src="uploads/coffee-cup.jpg" alt="Vasos Solell Café"><figcaption>el trencadís envuelve el vaso</figcaption></figure>
+<h3>EL SISTEMA</h3><p>Dos piezas lo hacen todo: el monograma S — dos gotas que se encuentran, tipografía serif afilada — y el patrón de trencadís azul, herencia directa del mosaico de Gaudí. Juntas visten vaso, bolsa, delantal y fachada sin repetirse nunca igual.</p>
+<figure class="solo"><img loading="lazy" src="uploads/coffee-mockup.jpg" alt="Bolsa Solell Café"></figure><figure class="solo"><img loading="lazy" src="uploads/delantal.jpg" alt="Delantal Solell Café"><figcaption>bolsa + delantal — la marca vestida</figcaption></figure>
+<h3>EL DETALLE</h3><p>Las bolsas hablan catalán — «feliços de fer el teu dia especial» — porque la marca es de barrio antes que de franquicia.</p>
+<h3>EL TAGLINE</h3><p>«On el cafè troba la llum.» Un lugar donde vive el sol.</p></section><section id="d8"><header><div class="kick">DOSIER 08 — REVISTA</div><h2>Part de la llar</h2><div class="sub">Cómo hacer que tu gato sienta que la casa también es suya</div><div class="meta">2026 · Escola Massana · 24 páginas · Affinity</div></header>
+<h3>EL ENCARGO</h3><p>Una revista que acompaña el póster de <em>Els altres</em> (P2): el póster muestra la necesidad de contacto que tenemos; la revista explica qué hacer para que ese contacto llegue de verdad al gato.</p>
+<h3>EL CONTENIDO</h3><p>Cómo entender a un gato, de cachorro a adulto: razas, lenguaje, sonidos, vacunas, visión, la casa, plantas seguras y señales de alerta. Cierra con un souvenir de hierba gatera.</p>
+<h3>LA DECISIÓN</h3><p>Titulares pixelados de gran cuerpo, texto de lectura sobrio, azul eléctrico como único color y siluetas de gato en píxeles. Un prototipo que se hojea: bloques cortos, «¿Lo sabías?», tablas y pasos ilustrados.</p>
+<div class="strip tall" data-n="24"><figure><img loading="lazy" src="uploads/movil/rv-01.webp" alt="Revista página 1"></figure><figure><img loading="lazy" src="uploads/movil/rv-02.webp" alt="Revista página 2"></figure><figure><img loading="lazy" src="uploads/movil/rv-03.webp" alt="Revista página 3"></figure><figure><img loading="lazy" src="uploads/movil/rv-04.webp" alt="Revista página 4"></figure><figure><img loading="lazy" src="uploads/movil/rv-05.webp" alt="Revista página 5"></figure><figure><img loading="lazy" src="uploads/movil/rv-06.webp" alt="Revista página 6"></figure><figure><img loading="lazy" src="uploads/movil/rv-07.webp" alt="Revista página 7"></figure><figure><img loading="lazy" src="uploads/movil/rv-08.webp" alt="Revista página 8"></figure><figure><img loading="lazy" src="uploads/movil/rv-09.webp" alt="Revista página 9"></figure><figure><img loading="lazy" src="uploads/movil/rv-10.webp" alt="Revista página 10"></figure><figure><img loading="lazy" src="uploads/movil/rv-11.webp" alt="Revista página 11"></figure><figure><img loading="lazy" src="uploads/movil/rv-12.webp" alt="Revista página 12"></figure><figure><img loading="lazy" src="uploads/movil/rv-13.webp" alt="Revista página 13"></figure><figure><img loading="lazy" src="uploads/movil/rv-14.webp" alt="Revista página 14"></figure><figure><img loading="lazy" src="uploads/movil/rv-15.webp" alt="Revista página 15"></figure><figure><img loading="lazy" src="uploads/movil/rv-16.webp" alt="Revista página 16"></figure><figure><img loading="lazy" src="uploads/movil/rv-17.webp" alt="Revista página 17"></figure><figure><img loading="lazy" src="uploads/movil/rv-18.webp" alt="Revista página 18"></figure><figure><img loading="lazy" src="uploads/movil/rv-19.webp" alt="Revista página 19"></figure><figure><img loading="lazy" src="uploads/movil/rv-20.webp" alt="Revista página 20"></figure><figure><img loading="lazy" src="uploads/movil/rv-21.webp" alt="Revista página 21"></figure><figure><img loading="lazy" src="uploads/movil/rv-22.webp" alt="Revista página 22"></figure><figure><img loading="lazy" src="uploads/movil/rv-23.webp" alt="Revista página 23"></figure><figure><img loading="lazy" src="uploads/movil/rv-24.webp" alt="Revista página 24"></figure></div><div class="count">1 / 24</div></section><section id="d6" class="ficha"><header><div class="kick">DOSIER 06 — FICHA PERSONAL</div><h2>Adrià Carretero</h2><div class="sub">Creador &amp; artista visual · Barcelona</div><div class="meta">Branding · editorial · motion · producto</div></header>
+<img class="foto" loading="lazy" src="uploads/movil/ficha.webp" alt="Adrià Carretero">
+<h3>QUIÉN SOY</h3><p>Diseñador gráfico de Sabadell, Barcelona. Lo que más me gusta: imágenes corporativas, pósters, mezclar escenas 3D con 2D, motion graphics, webs y UI. Vengo del dibujo y eso se nota — pienso primero en papel. En septiembre empiezo el Grau en Arts i Disseny en la Massana.</p>
+<h3>CÓMO TRABAJO</h3><p>Rápido en explorar, lento en decidir: muchas versiones baratas antes de comprometerme con una. Cada proyecto de esta mesa tiene su porqué en las páginas interiores.</p>
+<h3>HABILIDADES</h3><div class="sk"><span>Identidad &amp; branding</span><i><b style="width:88%"></b></i></div><div class="sk"><span>Cartel &amp; editorial</span><i><b style="width:82%"></b></i></div><div class="sk"><span>Motion graphics</span><i><b style="width:70%"></b></i></div><div class="sk"><span>Webs &amp; UI</span><i><b style="width:74%"></b></i></div><div class="sk"><span>3D + 2D combinados</span><i><b style="width:64%"></b></i></div><div class="cap">las barras son honestas, lo prometo</div>
+<h3>FORMACIÓN</h3>
+<div class="row"><b>Grau en Arts i Disseny <em>sep 2026</em></b><span>Escola Massana (UAB) · admitido</span></div>
+<div class="row"><b>Ed. Superior en Diseño Gráfico</b><span>35mm Escuela de Diseño · Sabadell</span></div>
+<div class="row"><b>Bachillerato de Artes</b><span>INS Ferran Casablancas</span></div>
+<div class="row"><b>Técnicas de café y barismo</b><span>Autoformación · V60, prensa francesa</span></div>
+<h3>HERRAMIENTAS</h3><div class="tags"><span>Photoshop</span><span>Illustrator</span><span>After Effects</span><span>InDesign</span><span>Figma</span><span>Blender</span><span>Procreate</span><span>Office 365</span><span>IA generativa</span></div>
+<h3>IDIOMAS</h3>
+<div class="row inl"><b>Catalán</b><span>C2 · nativo</span></div><div class="row inl"><b>Castellano</b><span>nativo</span></div><div class="row inl"><b>Inglés</b><span>B2</span></div>
+<h3>TRAYECTORIA</h3>
+<div class="row"><b>Atención al cliente · retail <em>2025 – hoy</em></b><span>DRIM, Verdecora, Bon Àrea — trato directo con cliente, ritmo alto, trabajo en equipo por turnos.</span></div>
+<div class="row"><b>Diseño freelance <em>en curso</em></b><span>Los seis dosieres de esta mesa: branding, cartel, contenido, editorial e interfaz.</span></div>
+<h3>DISPONIBILIDAD</h3><div class="avail"><i></i>Disponible para encargos</div><div class="row inl"><b>Modalidad</b><span>Presencial BCN · remoto</span></div>
+<div class="contact"><a href="mailto:adria.carreteromunoz@gmail.com">adria.carreteromunoz@gmail.com</a><a href="tel:+34660082358">+34 660 082 358</a><a href="uploads/cv-adria-carretero.pdf" download="CV Adria Carretero.pdf">Descargar CV (PDF) ↓</a></div></section>
+<footer>gracias por pasar por mi mesa<a href="index.html?escritorio">ver versión de escritorio</a></footer>
+<div id="lb"><div class="bar"><span id="lbc"></span><button id="lbx" aria-label="Cerrar">✕</button></div><div class="view" id="lbv"><img id="lbi" alt=""></div><div class="nv"><button id="lbp" aria-label="Anterior">◀</button><button id="lbz" aria-label="Zoom">＋</button><button id="lbn" aria-label="Siguiente">▶</button></div></div>
+<script>
+(function(){
+var strips=[].slice.call(document.querySelectorAll('.strip'));
+strips.forEach(function(s){
+  var c=s.nextElementSibling,n=+s.dataset.n,t=0;
+  s.addEventListener('scroll',function(){if(t)return;t=requestAnimationFrame(function(){t=0;var f=s.children[0];var w=f.getBoundingClientRect().width+parseFloat(getComputedStyle(s).columnGap||0);var i=Math.round(s.scrollLeft/w)+1;c.firstChild.nodeValue=Math.min(n,Math.max(1,i))+' / '+n;})},{passive:true});
+  s.addEventListener('click',function(e){var img=e.target.closest('img');if(img)open(s,[].indexOf.call(s.querySelectorAll('img'),img))});
+});
+var lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc'),lv=document.getElementById('lbv'),cur=null,idx=0;
+function show(){var im=cur.querySelectorAll('img');li.src=im[idx].src;lc.textContent=(idx+1)+' / '+im.length;lb.classList.remove('z');lv.scrollTo(0,0)}
+function open(s,i){cur=s;idx=i;lb.classList.add('open');document.body.style.overflow='hidden';show()}
+function close(){lb.classList.remove('open');document.body.style.overflow='';if(cur){var f=cur.children[idx];cur.scrollTo({left:f.offsetLeft-(cur.clientWidth-f.clientWidth)/2,behavior:'instant'})}}
+function step(d){var n=cur.querySelectorAll('img').length;idx=(idx+d+n)%n;show()}
+document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=function(){step(-1)};document.getElementById('lbn').onclick=function(){step(1)};
+document.getElementById('lbz').onclick=function(){lb.classList.toggle('z')};
+var x0=null;lv.addEventListener('touchstart',function(e){x0=e.touches.length==1&&!lb.classList.contains('z')?e.touches[0].clientX:null},{passive:true});
+lv.addEventListener('touchend',function(e){if(x0==null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)step(d<0?1:-1);x0=null},{passive:true});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+var links=[].slice.call(document.querySelectorAll('nav a'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})})}})},{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+var vids=document.querySelectorAll('video');if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()})});vids.forEach(function(v){vo.observe(v)})}
+})();
+</script></body></html>
