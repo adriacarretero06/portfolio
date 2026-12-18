@@ -125,11 +125,8 @@
   .duo.big figure.orig img{width:52%;margin:0 auto;display:block;padding-top:10px}
   .duo.big figure.orig figcaption{text-align:center}
   /* Safari iOS 26 pinta las barras con el color de los elementos fijos pegados al borde: sin capas fijas, el contenido llega hasta arriba y abajo */
-  /* desenfoque suave en la zona segura (reloj / barra inferior) + 40px de degradado */
-  .pb{left:0;right:0;width:auto;transform:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:transparent}
-  .pb i,.pb::after{display:none!important}
-  .pb.top{top:0;height:calc(env(safe-area-inset-top) + 40px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 env(safe-area-inset-top),transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 env(safe-area-inset-top),transparent 100%)}
-  .pb.bot{bottom:0;height:calc(env(safe-area-inset-bottom) + 40px);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 env(safe-area-inset-bottom),transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 env(safe-area-inset-bottom),transparent 100%)}
+  /* sin desenfoque fijo: en Safari iOS pinta bloques de color en las barras */
+  .pb{display:none!important}
 </style>
 </head>
 <body>
