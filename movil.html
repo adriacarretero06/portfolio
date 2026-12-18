@@ -79,10 +79,15 @@ body{font-feature-settings:"ss01","tnum" 0}
 #mn i{display:block;height:2px;background:var(--ink);width:1.6rem;transition:transform .3s,width .3s}
 #mn i:nth-child(2){width:1.1rem}
 .hero{padding:14% 6% 4%}
-.lab{display:flex;align-items:center;gap:3.5%;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:0 6% 7%}
-.hero .lab{margin:0 0 9%}
+.lab{display:flex;align-items:center;gap:4%;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:0 6% 7%}
+.hero .lab{margin:0 0 9%}.hero .lab::before{display:none}
 .lab b{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
-.lab i{flex:0 0 22%;height:1px;background:var(--ink);display:block}
+.lab i,.lab::before{flex:1;height:1px;background:var(--ink);display:block}.lab::before{content:''}
+header .lab,header h2,header .sub,header .meta{margin-left:0;margin-right:0}
+header .lab{margin-bottom:7%}
+header h2{margin-bottom:4%}
+header .lab,h3{justify-content:center}
+h3::before{content:'';flex:1;height:1px;background:var(--track)}
 h1,h2{font-family:var(--cond);font-stretch:62%;font-weight:800;text-transform:uppercase;color:var(--ink);margin:0}
 h1{font-size:19.5vw;line-height:.84;letter-spacing:-.01em}
 h2{font-size:16.5vw;line-height:.86;letter-spacing:-.005em;margin:0 6% 4%}
