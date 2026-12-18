@@ -83,6 +83,21 @@
   footer a.big{display:block;font-size:17px;font-weight:600;color:#f7f3e8;text-decoration:none;padding:13px 0;border-top:1px solid rgba(255,255,255,.16)}
   footer a.big:last-of-type{border-bottom:1px solid rgba(255,255,255,.16)}
   footer small{display:block;margin-top:22px;font-size:11px;color:#8e9bb0}
+  .pdf{position:relative;background:#e9e2cd}
+  .pdf .sc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
+  .pdf .sc::-webkit-scrollbar{display:none}
+  .pdf .sl{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:block;cursor:zoom-in}
+  .pdf .sl img{width:100%;height:auto;background:#fff}
+  .pdf .ct{position:absolute;right:10px;bottom:10px;background:rgba(30,39,51,.82);color:#f7f3e8;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:4px 9px;border-radius:20px;pointer-events:none}
+  .pdf .hint{position:absolute;left:10px;bottom:10px;background:rgba(30,39,51,.82);color:#f7f3e8;font:600 11px -apple-system,sans-serif;padding:4px 10px;border-radius:20px;pointer-events:none;transition:opacity .4s}
+  .lb{position:fixed;inset:0;z-index:100;background:#111;display:none}
+  .lb.on{display:block}
+  .lb .sc{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lb .sc::-webkit-scrollbar{display:none}
+  .lb .sl{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+  .lb .sl img{max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;background:#fff}
+  .lb .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1}
+  .lb .ct{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));color:#fff;font:600 12px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:20px}
 </style>
 </head>
 <body>
@@ -132,6 +147,9 @@
       <p>Un logotipo que funciona igual bordado en la etiqueta de una prenda que en movimiento en un reel: reconocible incluso a 32 píxeles, con una estela que da juego para animar cada lanzamiento.</p>
       <h4>El sistema</h4>
       <p>Mayúsculas condensadas, contraste duro blanco/negro y la estrella como único ornamento. Nada decorativo: todo lo que aparece se puede bordar, serigrafiar o animar.</p>
+    </div>
+    <div class="pdf" data-dir="uploads/pclub" data-n="29" data-ratio="1400/787" data-alt="Manual de marca Priority Club"></div>
+    <div class="body" style="padding-top:6px">
       <div class="links"><a href="uploads/pclub-manual.pdf" target="_blank" rel="noopener">Manual de marca (PDF)</a></div>
     </div>
   </article>
@@ -229,13 +247,7 @@
       <p class="sub">Cómo hacer que tu gato sienta que la casa también es suya</p>
       <div class="chips"><span>Revista · 24 páginas</span><span>Affinity</span></div>
     </div>
-    <div class="strip">
-      <img loading="lazy" src="uploads/revista/pg1.jpg" alt="Portada">
-      <img loading="lazy" src="uploads/revista/pg4.jpg" alt="Els vuit caps">
-      <img loading="lazy" src="uploads/revista/pg8.jpg" alt="Verd a casa, sense riscos">
-      <img loading="lazy" src="uploads/revista/pg13.jpg" alt="Vacunes">
-      <img loading="lazy" src="uploads/revista/pg18.jpg" alt="La banda sonora del gat">
-    </div>
+    <div class="pdf" data-dir="uploads/rev" data-n="24" data-ratio="1000/1414" data-alt="Part de la llar"></div>
     <div class="body">
       <h4>El encargo</h4>
       <p>Una revista que acompaña el póster de <i>Els altres</i> (P2): el póster muestra la necesidad de contacto que tenemos; la revista explica qué hacer para que ese contacto llegue de verdad al gato.</p>
@@ -293,5 +305,49 @@
 </footer>
 
 </div>
+<div class="lb" id="lb" aria-hidden="true"><button class="x" aria-label="Cerrar">×</button><div class="sc"></div><div class="ct"></div></div>
+<script>
+(function(){
+  function build(el){
+    var dir=el.dataset.dir,n=+el.dataset.n,ratio=el.dataset.ratio.split('/'),alt=el.dataset.alt||'';
+    var sc=document.createElement('div');sc.className='sc';
+    for(var i=1;i<=n;i++){
+      var s=document.createElement('a');s.className='sl';s.dataset.i=i-1;
+      var im=new Image();im.src=dir+'/p-'+(i<10?'0':'')+i+'.jpg';im.alt=alt+' — página '+i;
+      im.width=+ratio[0];im.height=+ratio[1];if(i>2)im.loading='lazy';
+      s.appendChild(im);sc.appendChild(s);
+    }
+    var ct=document.createElement('div');ct.className='ct';ct.textContent='1 / '+n;
+    var hint=document.createElement('div');hint.className='hint';hint.textContent='Desliza →';
+    el.appendChild(sc);el.appendChild(hint);el.appendChild(ct);
+    sc.addEventListener('scroll',function(){
+      var k=Math.round(sc.scrollLeft/sc.clientWidth);ct.textContent=(k+1)+' / '+n;
+      hint.style.opacity=k>0?0:1;
+    },{passive:true});
+    sc.addEventListener('click',function(e){var a=e.target.closest('.sl');if(a)open(dir,n,alt,+a.dataset.i)});
+  }
+  var lb=document.getElementById('lb'),lsc=lb.querySelector('.sc'),lct=lb.querySelector('.ct');
+  function open(dir,n,alt,start){
+    lsc.innerHTML='';
+    for(var i=1;i<=n;i++){
+      var s=document.createElement('div');s.className='sl';
+      var im=new Image();im.src=dir+'/p-'+(i<10?'0':'')+i+'.jpg';im.alt=alt+' — página '+i;
+      if(Math.abs(i-1-start)>1)im.loading='lazy';
+      s.appendChild(im);lsc.appendChild(s);
+    }
+    lct.textContent=(start+1)+' / '+n;lb.classList.add('on');lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    lsc.scrollLeft=start*lsc.clientWidth;
+    lsc.onscroll=function(){lct.textContent=(Math.round(lsc.scrollLeft/lsc.clientWidth)+1)+' / '+n};
+  }
+  function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';lsc.innerHTML=''}
+  lb.querySelector('.x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowRight')lsc.scrollBy({left:lsc.clientWidth,behavior:'smooth'});
+    if(e.key==='ArrowLeft')lsc.scrollBy({left:-lsc.clientWidth,behavior:'smooth'});});
+  document.querySelectorAll('.pdf').forEach(build);
+})();
+</script>
 </body>
 </html>
