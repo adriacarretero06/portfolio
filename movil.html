@@ -78,7 +78,7 @@ body{font-feature-settings:"ss01","tnum" 0}
 #mn{background:none;border:0;width:2.75rem;height:2.75rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:.38rem;padding:0;color:var(--ink);cursor:pointer}
 #mn i{display:block;height:2px;background:var(--ink);width:1.6rem;transition:transform .3s,width .3s}
 #mn i:nth-child(2){width:1.1rem}
-.hero{padding:12% 6% 4%}
+.hero{min-height:calc(100vh - 3.5rem);min-height:calc(100svh - 3.5rem - env(safe-area-inset-top,0px));display:flex;flex-direction:column;justify-content:center;padding:6%}
 .lab{display:flex;align-items:center;gap:4%;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:0 6% 7%}
 .hero .lab{margin:0 0 9%}.hero .lab::before{display:none}
 .lab b{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
@@ -123,11 +123,13 @@ footer{padding:8% 6% 14%;border-top:1px solid var(--track);margin-top:12%}
 
 section p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 figure.open{margin:0 0 0}figure.open img{display:block;width:100%;height:auto}
-figure.open{margin-top:8%}.ctx .lab{margin:0 6%}.ctx h3{margin:7% 6% 3.5%}.ctx p{margin:0 6%;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+figure.open{margin-top:8%}.ctx .lab{margin:0 6%}.ctx{padding-top:14%}.ctx h3{margin:7% 6% 3.5%}.ctx p{margin:0 6%;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 figure.mark{margin:0 6% 4%}figure.mark img{display:block;width:100%;height:auto}
+.rv.slow{transform:translate3d(0,2.6rem,0);transition-duration:1.4s}.rv.slow.in{transform:none}
+@media (prefers-reduced-motion:reduce){.rv.slow{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
-<div class="hero" id="top"><h1>ADRIÀ<br>CARRETERO</h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · producto</p></div>
+<div class="hero" id="top"><h1>ADRIÀ<br>CARRETERO</h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
 <div class="ctx"><div class="lab"><span>Render 3D · Blender · 2025</span><i></i></div><h3>Vanitas</h3><p>Una calavera suspendida sobre una mano abierta que se deshace en un campo de luces. Nació como un experimento con Blender: ver hasta dónde la luz y la profundidad de campo pueden disolver una forma sólida. Una vanitas contemporánea, en la que lo último que queda es la luz.</p></div>
 <figure class="open"><img src="uploads/movil/calavera-full.webp" alt="Una mano ofrece una calavera que se deshace en luz rosa y amarilla" width="1800" height="753" decoding="async"></figure>
 <nav class="menu" id="menu" aria-label="Dosieres" aria-hidden="true"><a href="#d1"><b>01</b>Priority Club</a><a href="#d2"><b>02</b>Severance</a><a href="#d4"><b>03</b>Octane</a><a href="#d7"><b>04</b>Solell Café</a><a href="#d8"><b>05</b>Part de la llar</a><a href="#d6"><b>06</b>Ficha</a><div class="mfoot"><a href="mailto:adria.carreteromunoz@gmail.com">adria.carreteromunoz@gmail.com</a><a href="tel:+34660082358">+34 660 082 358</a></div></nav>
@@ -203,9 +205,9 @@ var vids=document.querySelectorAll('video');if(matchMedia('(prefers-reduced-moti
 </script><script>
 (function(){
 if(!('IntersectionObserver' in window))return;
-var q='section .lab,section h2,section .sub,section .meta,section h3,section p,section figure.solo,section .strip,section .count,section .row,section .sk,section .tags,section .avail,section .contact,section .foto,footer,.hero > *';
+var q='section .lab,section h2,section .sub,section .meta,section h3,section p,section figure.solo,section .strip,section .count,section .row,section .sk,section .tags,section .avail,section .contact,section .foto,footer,.hero > *,figure.open,.ctx>*,section figure.mark';
 var els=[].slice.call(document.querySelectorAll(q));
-els.forEach(function(e){e.classList.add('rv')});
+els.forEach(function(e){e.classList.add('rv')});[].slice.call(document.querySelectorAll('.ctx>*,figure.open')).forEach(function(e){e.classList.add('slow')});
 var io=new IntersectionObserver(function(es){
   var vis=es.filter(function(e){return e.isIntersecting}).sort(function(a,b){return a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left});
   vis.forEach(function(e,i){e.target.style.setProperty('--d',Math.min(i*70,280)+'ms');e.target.classList.add('in');io.unobserve(e.target)});
