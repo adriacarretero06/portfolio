@@ -111,7 +111,7 @@ header + h3 + p,.foto + h3 + p{font-size:1.2rem;font-weight:500;line-height:1.35
 #mn[aria-expanded=true] i:nth-child(1){transform:translateY(.22rem) rotate(45deg)}
 #mn[aria-expanded=true] i:nth-child(2){width:1.6rem;transform:translateY(-.22rem) rotate(-45deg)}
 .bar.in,.bar.mo{transform:none}
-.bar.mo{z-index:60;background:transparent;border-color:transparent}
+.bar.mo{z-index:60;background:#0b0b0b;border-color:transparent}
 .bar.mo .brand{color:#f1f0ec}
 .bar.mo #mn i{background:#f1f0ec}
 .bar:has(#mn[aria-expanded=true]) .brand{color:#f1f0ec;position:relative;z-index:60}
@@ -124,18 +124,18 @@ footer{padding:8% 6% 14%;border-top:1px solid var(--track);margin-top:12%}
 
 section p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 figure.open{margin:0 0 0}figure.open img{display:block;width:100%;height:auto}
-figure.open{margin-top:8%}.ctx .lab{margin:0 6%;gap:3%;font-size:.6rem;letter-spacing:.05em}.ctx .lab span{white-space:nowrap}.ctx .lab i,.ctx .lab::before{min-width:.8rem}.ctx{padding-top:14%}.ctx h3{margin:7% 6% 3.5%}.ctx p{margin:0 6%;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+figure.open{margin-top:8%}.ctx .lab{margin:0 6%;gap:3%;font-size:.6rem;letter-spacing:.05em}.ctx .lab span{white-space:nowrap}.ctx .lab i,.ctx .lab::before{min-width:.8rem}.ctx{padding-top:14%;scroll-margin-top:4%}.ctx h3{margin:7% 6% 3.5%}.ctx p{margin:0 6%;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 figure.mark{margin:0 6% 4%}figure.mark img{display:block;width:100%;height:auto}
 .rv.slow{transform:translate3d(0,2.6rem,0);transition-duration:1.4s}.rv.slow.in{transform:none}
 @media (prefers-reduced-motion:reduce){.rv.slow{opacity:1;transform:none;transition:none}}
 .fitxa{margin:6% 7% 0;padding:0;font-size:.9rem}.fitxa div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem;padding:.8rem 0;border-top:1px solid var(--track)}.fitxa dt{flex:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding-top:.15rem}.fitxa dd{margin:0}header .fitxa{margin:5% 6% 0}header .fitxa div{align-items:flex-start;text-align:left}</style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1>ADRIÀ<br>CARRETERO</h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
-<div class="ctx"><div class="lab"><span>Render 3D</span><i></i></div><h3>Vanitas</h3><dl class="fitxa"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Técnica</dt><dd>Render 3D</dd></div><div><dt>Programa</dt><dd>Blender</dd></div></dl></div>
+<div class="ctx" id="vanitas"><div class="lab"><span>Render 3D</span><i></i></div><h3>Vanitas</h3><dl class="fitxa"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Técnica</dt><dd>Render 3D</dd></div><div><dt>Programa</dt><dd>Blender</dd></div></dl></div>
 <figure class="open"><img src="uploads/movil/calavera-full.webp" alt="Una mano ofrece una calavera que se deshace en luz rosa y amarilla" width="1800" height="753" decoding="async"></figure>
-<div class="ctx"><div class="lab"><span>Cartel reivindicativo · Escola Massana · 2026</span><i></i></div><h3>La vivenda és un dret, no un luxe</h3><dl class="fitxa"><div><dt>Año</dt><dd>2026</dd></div><div><dt>Técnica</dt><dd>Collage de papel y cuerda</dd></div><div><dt>Encargo</dt><dd>Trabajo de cartel reivindicativo</dd></div><div><dt>Centro</dt><dd>Escola Massana</dd></div></dl></div>
+<div class="ctx" id="cartel"><div class="lab"><span>Cartel reivindicativo · Escola Massana · 2026</span><i></i></div><h3>La vivenda és un dret, no un luxe</h3><dl class="fitxa"><div><dt>Año</dt><dd>2026</dd></div><div><dt>Técnica</dt><dd>Collage de papel y cuerda</dd></div><div><dt>Encargo</dt><dd>Trabajo de cartel reivindicativo</dd></div><div><dt>Centro</dt><dd>Escola Massana</dd></div></dl></div>
 <figure class="open"><img src="uploads/movil/cartell-habitatge.webp" alt="Cartel: un gigante negro de ojos rojos maneja edificios atados con cuerda" width="1800" height="1259" loading="lazy" decoding="async"></figure>
-<nav class="menu" id="menu" aria-label="Dosieres" aria-hidden="true"><a href="#d1"><b>01</b>Priority Club</a><a href="#d2"><b>02</b>Severance</a><a href="#d4"><b>03</b>Octane</a><a href="#d7"><b>04</b>Solell Café</a><a href="#d8"><b>05</b>Part de la llar</a><a href="#d6"><b>06</b>Ficha</a><div class="mfoot"><a href="mailto:adria.carreteromunoz@gmail.com">adria.carreteromunoz@gmail.com</a><a href="tel:+34660082358">+34 660 082 358</a></div></nav>
+<nav class="menu" id="menu" aria-label="Dosieres" aria-hidden="true"><a href="#vanitas">Vanitas</a><a href="#cartel">Cartel</a><a href="#d1">Priority Club</a><a href="#d2">Severance</a><a href="#d4">Octane</a><a href="#d7">Solell Café</a><a href="#d8">Part de la llar</a><a href="#d6">Ficha</a><div class="mfoot"><a href="mailto:adria.carreteromunoz@gmail.com">adria.carreteromunoz@gmail.com</a><a href="tel:+34660082358">+34 660 082 358</a></div></nav>
 <section id="d1"><header><div class="lab"><span>BRANDING</span><i></i></div><h2>Priority Club</h2><div class="sub">Streetwear · estética Y2K</div><dl class="fitxa"><div><dt>Encargo</dt><dd>Logo + identidad de marca</dd></div><div><dt>Programas</dt><dd>Photoshop · After Effects · Illustrator</dd></div></dl></header>
 <figure class="mark"><img src="uploads/movil/pclub-logo.webp" alt="Logo de Priority Club" width="640" height="483" decoding="async"></figure>
 <h3>Brief</h3><p>Identidad completa para una marca de streetwear con estética Y2K: logotipo, versión animada y un sistema gráfico que sobreviva tanto en prenda como en redes.</p>
@@ -202,7 +202,7 @@ lv.addEventListener('touchend',function(e){if(x0==null)return;var d=e.changedTou
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 var links=[].slice.call(document.querySelectorAll('nav a'));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})})}})},{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+document.querySelectorAll('section,.ctx[id]').forEach(function(s){io.observe(s)});
 var vids=document.querySelectorAll('video');if(matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(function(v){v.pause();v.removeAttribute('autoplay');v.controls=true})}else if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()})});vids.forEach(function(v){vo.observe(v)})}
 })();
 </script><script>
