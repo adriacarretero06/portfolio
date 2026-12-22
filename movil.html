@@ -167,7 +167,24 @@ html{background:var(--bg)}body{background:none}
 :root{--bgink:#0c0c0c}
 @media (prefers-color-scheme:dark){:root{--bgink:#ff5348}}
 section{background:color-mix(in srgb,var(--sbg,transparent) 88%,transparent)}
-</style></head><body><div id="bgfix" aria-hidden="true"></div>
+
+.flor{position:fixed;right:0;bottom:0;z-index:5;margin:0;padding:0 2% 1% 0;pointer-events:none;font-family:var(--mono);font-size:2.35vw;line-height:1.05;white-space:pre;color:transparent;text-align:left;
+text-shadow:-1px -1px 0 rgba(255,255,255,.85),1px 1px 0 rgba(0,0,0,.38)}
+@media (prefers-color-scheme:dark){.flor{text-shadow:-1px -1px 0 rgba(255,255,255,.16),1px 1px 0 rgba(0,0,0,.85)}}
+</style></head><body><div id="bgfix" aria-hidden="true"></div><pre class="flor" id="flor" aria-hidden="true">          .--.                
+     .--.( () ).--.           
+    ( () )&#x27;-..-&#x27;( () )   .-.  
+     &#x27;--&#x27;   ||   &#x27;--&#x27;  .( @ ).
+   .-.   \  ||  /   .-. &#x27;-|-&#x27; 
+  ( @ )   \ || /   ( o )  |   
+   &#x27;-.-.   \||/   .-&#x27;-&#x27;   |/  
+      \ \   ||   / /      /|  
+  ,.   \ \  ||  / /  ,.  / |  
+  \\\   \_\ || /_/   \\\/  |  
+   \\\____\\||//____//\\\   | 
+    &#x27;-.__..\\||//..__.-&#x27;.__|  
+           /_||_\             
+          &#x27;--||--&#x27;            </pre>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><div class="stkw"><span class="stk">Portfolio 2026</span></div><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">CARRETERO</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p><pre class="asc" id="donut" aria-hidden="true"></pre><p class="term" id="term" aria-label="Hola, soy Adrià. Hago marcas, revistas y cosas en 3D."></p><div class="tick" aria-hidden="true"><div><span>BRANDING // EDITORIAL // MOTION // 3D // PRODUCTO // BARCELONA // </span><span>BRANDING // EDITORIAL // MOTION // 3D // PRODUCTO // BARCELONA // </span></div></div></div>
 <div class="ctx" id="vanitas"><div class="lab"><span>Render 3D</span><i></i></div><h3>Vanitas</h3><dl class="fitxa"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Técnica</dt><dd>Render 3D</dd></div><div><dt>Programa</dt><dd>Blender</dd></div></dl></div>
@@ -303,7 +320,7 @@ document.querySelectorAll('.path').forEach(function(p){var e=p.querySelector('.l
 var box=document.getElementById('bgfix');if(!box)return;
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(BG_VIDEO){var v=document.createElement('video');v.src=BG_VIDEO;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.setAttribute('playsinline','');v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';box.appendChild(v);if(rm){v.pause();v.removeAttribute('autoplay')}else v.play().catch(function(){});return}
-var c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';box.appendChild(c);var x=c.getContext('2d');
+return;var c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';box.appendChild(c);var x=c.getContext('2d');
 var FS=14,cols,drops,w,h,chars='01<>/\\|+-=*#%&@$ABCDEFXYZ';
 function size(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.ceil(w/FS);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*h/FS}
 size();addEventListener('resize',size);
@@ -313,5 +330,10 @@ for(var i=0;i<cols;i++){var y=drops[i]*FS;x.globalAlpha=.9;x.fillText(chars[Math
 if(!rm){drops[i]+=.45;if(y>h&&Math.random()>.975)drops[i]=0}}}
 draw();if(rm)return;var last=0,run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden});
 function loop(t){requestAnimationFrame(loop);if(!run||t-last<66)return;last=t;draw()}requestAnimationFrame(loop)})();
+
+(function(){var f=document.getElementById('flor');if(!f)return;var L=f.textContent.split('\n'),n=L.length;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var i=0;f.textContent=L.map(function(){return ''}).join('\n');
+setTimeout(function(){var iv=setInterval(function(){i++;f.textContent=L.map(function(l,k){return k>=n-i?l:''}).join('\n');if(i>=n)clearInterval(iv)},170)},2200)})();
 </script>
 </body></html>
