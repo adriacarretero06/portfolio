@@ -1644,7 +1644,7 @@ var r='';for(var k=0;k<W*H;k++){r+=(k%W?o[k]:'\n'+o[k])}pre.textContent=r.slice(
 function loop(t){requestAnimationFrame(loop);if(t-last<50)return;last=t;A+=.045;B+=.025;frame()}
 frame();if(!rm)requestAnimationFrame(loop);
 var tx='> hola. soy adri\u00e0. arrastra los dosieres y abre el que quieras.';
-if(rm){tp.textContent=tx}else{var n=0;setTimeout(function(){var iv=setInterval(function(){tp.textContent=tx.slice(0,++n);if(n>=tx.length)clearInterval(iv)},40)},900)}
+if(rm){tp.textContent=tx}else{var CY='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&$@*+=<>/\\|',t0=0,L=tx.length;setTimeout(function(){t0=performance.now();(function st(now){var p=Math.min(1,(now-t0)/1800),r='';for(var i=0;i<L;i++){var c=tx[i];r+=(c===' '||p>=1||i/L<p*1.15-.15)?c:CY[0|Math.random()*CY.length]}tp.textContent=r;if(p<1)requestAnimationFrame(st)})(t0)},900)}
 })();
 </script>
 
