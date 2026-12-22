@@ -1665,5 +1665,18 @@ if(!rm){drops[i]+=.45;if(y>h&&Math.random()>.975)drops[i]=0}}}
 draw();if(rm)return;var last=0,run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden});
 function loop(t){requestAnimationFrame(loop);if(!run||t-last<66)return;last=t;draw()}requestAnimationFrame(loop)})();
 </script>
+<style>
+#chips98{position:fixed;right:44px;top:178px;justify-content:flex-end;z-index:0;display:flex;flex-wrap:wrap;gap:6px;max-width:310px;pointer-events:none}
+#chips98 i{font-style:normal;display:inline-block;padding:6px 11px 5px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;background:#ffd23f;color:#0c0c0c;transform:rotate(-2deg);clip-path:polygon(0 0,100% 0,98% 28%,100% 55%,97% 100%,0 100%,2% 70%,0 40%)}
+#chips98 i:nth-child(even){background:#d3241b;color:#f1f0ec;transform:rotate(1.6deg)}
+#chips98 i:nth-child(3){transform:rotate(-.8deg)}#chips98 i:nth-child(5){transform:rotate(2.2deg)}
+#chips98 b{display:inline-block;margin-top:4px;padding:5px 9px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;background:#fff1a8;color:#17140a;transform:rotate(-1.5deg);box-shadow:2px 3px 0 rgba(0,0,0,.25)}
+#chips98 b+b{background:#d3241b;color:#f1f0ec;transform:rotate(1.4deg)}
+.tape98{position:absolute;z-index:6;width:58px;height:19px;top:30px;left:-26px;background:rgba(255,210,63,.85);box-shadow:0 1px 3px rgba(0,0,0,.25);transform:rotate(-38deg);clip-path:polygon(0 0,100% 0,97% 30%,100% 60%,96% 100%,0 100%,3% 70%,0 40%);pointer-events:none}
+.tape98.r{left:auto;right:-26px;top:78px;transform:rotate(38deg);background:rgba(211,36,27,.82)}
+@media (max-width:1100px){#chips98{display:none}}
+</style>
+<div id="chips98" aria-hidden="true"><i>Branding</i><i>Editorial</i><i>Motion</i><i>3D</i><i>Producto</i><b>hecho en Barcelona</b><b>abierto a proyectos</b></div>
+<script>(function(){function go(){document.querySelectorAll('.cv98').forEach(function(c,i){if(c.querySelector('.tape98'))return;var a=document.createElement('i');a.className='tape98'+(i%2?' r':'');c.appendChild(a)})}go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})})()</script>
 </body>
 </html>
