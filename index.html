@@ -1600,5 +1600,32 @@ class Component extends DCLogic {
   }
 }
 </script>
+
+<style>
+#term98{position:fixed;top:78px;right:44px;width:310px;z-index:0;transform:rotate(2deg);background:#0b0b0b;color:#f1f0ec;border:2px solid #0b0b0b;box-shadow:7px 7px 0 rgba(12,12,12,.85);font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;pointer-events:none}
+#term98 .tb{display:flex;justify-content:space-between;background:#f1f0ec;color:#0b0b0b;font-size:10px;font-weight:700;letter-spacing:.06em;padding:4px 8px;border-bottom:2px solid #0b0b0b}
+#term98 pre{margin:0;font-size:9px;line-height:1;color:#ff5348;padding:10px 8px 4px;white-space:pre;height:150px;overflow:hidden}
+#term98 p{margin:0;padding:2px 10px 12px;font-size:11px;line-height:1.4;min-height:3.2em}
+#term98 p::after{content:'\2588';color:#ff5348;animation:b98 1s steps(1) infinite;margin-left:2px}
+@keyframes b98{50%{opacity:0}}
+#stk98{position:fixed;top:14px;left:calc(50% + 150px);z-index:0;transform:rotate(5deg);background:#d3241b;color:#f1f0ec;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:15px;padding:8px 16px 7px;clip-path:polygon(0 8%,6% 0,15% 6%,28% 0,42% 5%,57% 0,71% 6%,86% 0,94% 5%,100% 2%,99% 40%,100% 70%,97% 100%,84% 94%,70% 100%,55% 95%,40% 100%,26% 94%,12% 100%,4% 95%,0 90%,1.5% 50%);pointer-events:none}
+@media (max-width:1200px){#term98{display:none}}
+</style>
+<div id="stk98">Portfolio 2026</div>
+<div id="term98" aria-hidden="true"><div class="tb"><span>C:\MESA_DE_TRABAJO.EXE</span><span>_ &#9633; X</span></div><pre id="dn98"></pre><p id="tp98"></p></div>
+<script>
+(function(){var pre=document.getElementById('dn98'),tp=document.getElementById('tp98');if(!pre)return;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,W=44,H=18,A=0,B=0,ch='.,-~:;=!*#$@',last=0;
+function frame(){var o=new Array(W*H).fill(' '),z=new Array(W*H).fill(0),cA=Math.cos(A),sA=Math.sin(A),cB=Math.cos(B),sB=Math.sin(B);
+for(var j=0;j<6.28;j+=.09){var ct=Math.cos(j),st=Math.sin(j);for(var i=0;i<6.28;i+=.03){var sp=Math.sin(i),cp=Math.cos(i),h=ct+2,D=1/(sp*h*sA+st*cA+5),t=sp*h*cA-st*sA;
+var x=0|(W/2+27.5*D*(cp*h*cB-t*sB)),y=0|(H/2+27.5*D*(cp*h*sB+t*cB)*.5),N=0|(8*((st*sA-sp*ct*cA)*cB-sp*ct*sA-st*cA-cp*ct*sB)),p=x+W*y;
+if(y>=0&&y<H&&x>=0&&x<W&&D>z[p]){z[p]=D;o[p]=ch[N>0?N:0]}}}
+var r='';for(var k=0;k<W*H;k++){r+=(k%W?o[k]:'\n'+o[k])}pre.textContent=r.slice(1)}
+function loop(t){requestAnimationFrame(loop);if(t-last<50)return;last=t;A+=.045;B+=.025;frame()}
+frame();if(!rm)requestAnimationFrame(loop);
+var tx='> hola. soy adri\u00e0. arrastra los dosieres y abre el que quieras.';
+if(rm){tp.textContent=tx}else{var n=0;setTimeout(function(){var iv=setInterval(function(){tp.textContent=tx.slice(0,++n);if(n>=tx.length)clearInterval(iv)},40)},900)}
+})();
+</script>
 </body>
 </html>
