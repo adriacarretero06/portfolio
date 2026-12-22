@@ -1624,7 +1624,7 @@ class Component extends DCLogic {
 <style>
 #term98{position:fixed;top:78px;right:44px;width:310px;z-index:0;background:#0b0b0b;color:#f1f0ec;border:2px solid #0a4fd0;border-radius:8px 8px 0 0;overflow:hidden;box-shadow:5px 6px 0 rgba(0,20,80,.3);font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;pointer-events:none}
 #term98 .tb{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#3b8bff 0%,#0a5be8 10%,#0054e3 45%,#0a62f0 88%,#0646c8 100%);color:#fff;font-family:Tahoma,'Segoe UI',Verdana,sans-serif;text-shadow:1px 1px #0a1f7a;font-size:11px;font-weight:700;padding:4px 4px 4px 8px}
-#term98 pre{margin:0;font-size:9px;line-height:1;color:#ff5348;padding:10px 8px 4px;white-space:pre;height:150px;overflow:hidden}
+#term98 pre{display:none!important;margin:0;font-size:9px;line-height:1;color:#ff5348;padding:10px 8px 4px;white-space:pre;height:150px;overflow:hidden}
 #term98 p{margin:0;padding:2px 10px 12px;font-size:11px;line-height:1.4;min-height:3.2em}
 #term98 p::after{content:'\2588';color:#ff5348;animation:b98 1s steps(1) infinite;margin-left:2px}
 @keyframes b98{50%{opacity:0}}
@@ -1632,7 +1632,7 @@ class Component extends DCLogic {
 @media (max-width:1200px){#term98{display:none}}
 </style>
 <div id="stk98">Portfolio 2026</div>
-<div id="term98" aria-hidden="true"><div class="tb"><span>C:\MESA_DE_TRABAJO.EXE</span><span style="display:flex;gap:2px;"><i class="xpb">_</i><i class="xpb">&#9633;</i><i class="xpb xx">&#215;</i></span></div><pre id="dn98"></pre><p id="tp98"></p></div>
+<div id="term98" aria-hidden="true"><div class="tb"><span>C:\MESA_DE_TRABAJO.EXE</span><span style="display:flex;gap:2px;"><i class="xpb">_</i><i class="xpb">&#9633;</i><i class="xpb xx">&#215;</i></span></div><pre id="dn98" style="display:none"></pre><p id="tp98"></p></div>
 <script>
 (function(){var pre=document.getElementById('dn98'),tp=document.getElementById('tp98');if(!pre)return;
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,W=44,H=18,A=0,B=0,ch='.,-~:;=!*#$@',last=0;
