@@ -1601,6 +1601,7 @@ class Component extends DCLogic {
 }
 </script>
 
+<style>#bgfix{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16}:root{--bgink:#4a3a20}</style><div id="bgfix" aria-hidden="true"></div>
 <style>
 #term98{position:fixed;top:78px;right:44px;width:310px;z-index:0;transform:rotate(2deg);background:#0b0b0b;color:#f1f0ec;border:2px solid #0b0b0b;box-shadow:7px 7px 0 rgba(12,12,12,.85);font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;pointer-events:none}
 #term98 .tb{display:flex;justify-content:space-between;background:#f1f0ec;color:#0b0b0b;font-size:10px;font-weight:700;letter-spacing:.06em;padding:4px 8px;border-bottom:2px solid #0b0b0b}
@@ -1626,6 +1627,24 @@ frame();if(!rm)requestAnimationFrame(loop);
 var tx='> hola. soy adri\u00e0. arrastra los dosieres y abre el que quieras.';
 if(rm){tp.textContent=tx}else{var n=0;setTimeout(function(){var iv=setInterval(function(){tp.textContent=tx.slice(0,++n);if(n>=tx.length)clearInterval(iv)},40)},900)}
 })();
+</script>
+
+<script>
+/* Fondo fijo animado. Cuando haya vídeo: BG_VIDEO='uploads/fondo.mp4' */
+(function(){var BG_VIDEO='';
+var box=document.getElementById('bgfix');if(!box)return;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(BG_VIDEO){var v=document.createElement('video');v.src=BG_VIDEO;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.setAttribute('playsinline','');v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';box.appendChild(v);if(rm){v.pause();v.removeAttribute('autoplay')}else v.play().catch(function(){});return}
+var c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';box.appendChild(c);var x=c.getContext('2d');
+var FS=14,cols,drops,w,h,chars='01<>/\\|+-=*#%&@$ABCDEFXYZ';
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.ceil(w/FS);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*h/FS}
+size();addEventListener('resize',size);
+var col=getComputedStyle(document.documentElement).getPropertyValue('--bgink').trim()||'#000';
+function draw(){x.clearRect(0,0,w,h);x.font=FS+'px ui-monospace,Menlo,Consolas,monospace';x.fillStyle=col;
+for(var i=0;i<cols;i++){var y=drops[i]*FS;x.globalAlpha=.9;x.fillText(chars[Math.random()*chars.length|0],i*FS,y);x.globalAlpha=.35;x.fillText(chars[Math.random()*chars.length|0],i*FS,y-FS);x.globalAlpha=.15;x.fillText(chars[Math.random()*chars.length|0],i*FS,y-2*FS);
+if(!rm){drops[i]+=.45;if(y>h&&Math.random()>.975)drops[i]=0}}}
+draw();if(rm)return;var last=0,run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden});
+function loop(t){requestAnimationFrame(loop);if(!run||t-last<66)return;last=t;draw()}requestAnimationFrame(loop)})();
 </script>
 </body>
 </html>

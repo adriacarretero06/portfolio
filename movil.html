@@ -161,7 +161,13 @@ section{border-top:2px solid var(--ink)}
 .menu>a.on::before{content:'> ';color:#ff5348;font-family:var(--mono)}
 @media (prefers-reduced-motion:reduce){.tick div,.cur,.term::after{animation:none}}
 @media (prefers-color-scheme:light){#d1{--sbg:#d8d4ff}#d2{--sbg:#cfe9d0}#d4{--sbg:#ffe98a}#d7{--sbg:#bfe1ff}#d8{--sbg:#ffd2bb}}
-</style></head><body>
+
+html{background:var(--bg)}body{background:none}
+#bgfix{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.14}
+:root{--bgink:#0c0c0c}
+@media (prefers-color-scheme:dark){:root{--bgink:#ff5348}}
+section{background:color-mix(in srgb,var(--sbg,transparent) 88%,transparent)}
+</style></head><body><div id="bgfix" aria-hidden="true"></div>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><div class="stkw"><span class="stk">Portfolio 2026</span></div><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">CARRETERO</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p><pre class="asc" id="donut" aria-hidden="true"></pre><p class="term" id="term" aria-label="Hola, soy Adrià. Hago marcas, revistas y cosas en 3D."></p><div class="tick" aria-hidden="true"><div><span>BRANDING // EDITORIAL // MOTION // 3D // PRODUCTO // BARCELONA // </span><span>BRANDING // EDITORIAL // MOTION // 3D // PRODUCTO // BARCELONA // </span></div></div></div>
 <div class="ctx" id="vanitas"><div class="lab"><span>Render 3D</span><i></i></div><h3>Vanitas</h3><dl class="fitxa"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Técnica</dt><dd>Render 3D</dd></div><div><dt>Programa</dt><dd>Blender</dd></div></dl></div>
@@ -289,5 +295,23 @@ function setLd(e,p){var f=Math.round(p/10);e.textContent='['+'█'.repeat(f)+'�
 var lio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;lio.unobserve(en.target);var e=en.target.querySelector('.ld');if(!e)return;if(rm){setLd(e,100);return}var p=0,iv=setInterval(function(){p=Math.min(100,p+4);setLd(e,p);if(p>=100)clearInterval(iv)},40)})},{threshold:.6});
 document.querySelectorAll('.path').forEach(function(p){var e=p.querySelector('.ld');if(rm)setLd(e,100);lio.observe(p)});
 })();
+</script>
+
+<script>
+/* Fondo fijo animado. Cuando haya vídeo: BG_VIDEO='uploads/fondo.mp4' */
+(function(){var BG_VIDEO='';
+var box=document.getElementById('bgfix');if(!box)return;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(BG_VIDEO){var v=document.createElement('video');v.src=BG_VIDEO;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.setAttribute('playsinline','');v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';box.appendChild(v);if(rm){v.pause();v.removeAttribute('autoplay')}else v.play().catch(function(){});return}
+var c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';box.appendChild(c);var x=c.getContext('2d');
+var FS=14,cols,drops,w,h,chars='01<>/\\|+-=*#%&@$ABCDEFXYZ';
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.ceil(w/FS);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*h/FS}
+size();addEventListener('resize',size);
+var col=getComputedStyle(document.documentElement).getPropertyValue('--bgink').trim()||'#000';
+function draw(){x.clearRect(0,0,w,h);x.font=FS+'px ui-monospace,Menlo,Consolas,monospace';x.fillStyle=col;
+for(var i=0;i<cols;i++){var y=drops[i]*FS;x.globalAlpha=.9;x.fillText(chars[Math.random()*chars.length|0],i*FS,y);x.globalAlpha=.35;x.fillText(chars[Math.random()*chars.length|0],i*FS,y-FS);x.globalAlpha=.15;x.fillText(chars[Math.random()*chars.length|0],i*FS,y-2*FS);
+if(!rm){drops[i]+=.45;if(y>h&&Math.random()>.975)drops[i]=0}}}
+draw();if(rm)return;var last=0,run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden});
+function loop(t){requestAnimationFrame(loop);if(!run||t-last<66)return;last=t;draw()}requestAnimationFrame(loop)})();
 </script>
 </body></html>
