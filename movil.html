@@ -169,6 +169,31 @@ text-shadow:-1px -1px 0 rgba(255,255,255,.85),1px 1px 0 rgba(0,0,0,.38)}
 @media (prefers-color-scheme:dark){.flor{text-shadow:-1px -1px 0 rgba(255,255,255,.16),1px 1px 0 rgba(0,0,0,.85)}}
 #lbx{background:none;border:2px solid #e9e0cc;color:#e9e0cc;width:2.6rem;height:2.6rem;font-size:1.1rem;cursor:pointer;font-family:var(--mono)}
 @media (prefers-color-scheme:dark){.mono img{filter:invert(1)}figcaption,.mono figcaption{color:var(--body)}.flor{opacity:.55}}
+
+/* ===== scrapbook: cinta, papel rasgado, etiquetas (rojo + amarillo) ===== */
+:root{--yel:#ffd23f;--paper:#fff1a8;--tape:rgba(255,210,63,.82)}
+.tear{clip-path:polygon(0 0,100% 0,98.5% 22%,100% 48%,98% 74%,100% 100%,0 100%,1.8% 76%,0 50%,1.5% 24%)}
+.strip{padding-top:1.5rem}.strip.wide{padding-top:1.5rem}
+.strip figure,figure.solo,figure.open,figure.mark{position:relative}
+.strip figure::before,figure.solo::before,figure.open::before,figure.mark::before{content:'';position:absolute;z-index:3;top:-.8rem;left:36%;width:26%;height:1.6rem;background:var(--tape);box-shadow:0 1px 3px rgba(0,0,0,.18);transform:rotate(-3deg);clip-path:polygon(0 0,100% 0,97% 30%,100% 60%,96% 100%,0 100%,3% 70%,0 40%);pointer-events:none}
+.strip figure:nth-child(even)::before{left:14%;transform:rotate(2.5deg);background:rgba(211,36,27,.78)}
+figure.open::before,figure.solo.mono::before{display:none}
+figure.solo::before{left:auto;right:12%}
+.fitxa{position:relative;background:var(--paper);color:#17140a;padding:1.5rem 7% 1.7rem;transform:rotate(-.8deg);box-shadow:0 8px 18px rgba(0,0,0,.2);clip-path:polygon(0 0,100% 0,100% 94%,97% 100%,93% 95%,89% 100%,84% 96%,79% 100%,73% 95%,68% 100%,62% 96%,56% 100%,50% 95%,44% 100%,38% 96%,32% 100%,26% 95%,20% 100%,14% 96%,8% 100%,3% 96%,0 100%)}
+.fitxa::before{content:'';position:absolute;top:0;left:38%;width:24%;height:1.3rem;background:var(--tape);transform:rotate(2deg);clip-path:polygon(0 0,100% 0,97% 40%,100% 100%,0 100%,3% 60%)}
+.fitxa div{border-top:1px dashed rgba(23,20,10,.3)!important}.fitxa dt{opacity:.7;color:#5b4b05}
+.fitxa{margin-bottom:6%}
+.hero h1 .ln:nth-child(2) i{display:inline-block;background:var(--yel);color:#0c0c0c;padding:.02em .1em 0;margin-left:-.06em;transform:translateY(108%) rotate(-1.2deg);clip-path:polygon(0 8%,1.5% 0,100% 4%,98.8% 35%,100% 62%,98.6% 100%,1.2% 96%,0 62%,1.4% 34%)}
+@keyframes lnup2{to{transform:translateY(0) rotate(-1.2deg)}}
+.hero h1 .ln:nth-child(2) i{animation-name:lnup2}
+@media (prefers-reduced-motion:reduce){.hero h1 .ln:nth-child(2) i{transform:rotate(-1.2deg)}}
+.skills{display:flex;flex-wrap:wrap;gap:.45rem .5rem;align-items:center;color:inherit;letter-spacing:.04em}
+.chip{display:inline-block;padding:.4rem .75rem .35rem;font-family:var(--cond);font-stretch:62%;font-weight:800;font-size:1.02rem;letter-spacing:.04em;text-transform:uppercase;background:var(--yel);color:#0c0c0c;transform:rotate(-2deg);clip-path:polygon(0 0,100% 0,98% 28%,100% 55%,97% 100%,0 100%,2% 70%,0 40%)}
+.chip:nth-child(even){background:var(--accent);color:#f1f0ec;transform:rotate(1.6deg)}
+.chip:nth-child(3){transform:rotate(-.8deg)}.chip:nth-child(5){transform:rotate(2.2deg)}
+.phr{display:block;width:100%;margin-top:.6rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;text-transform:none;font-weight:700}
+.phr b{display:inline-block;background:var(--paper);color:#17140a;padding:.3rem .6rem;margin:0 .5rem .45rem 0;transform:rotate(-1.5deg);box-shadow:2px 3px 0 rgba(0,0,0,.25);font-weight:700}
+.phr b+b{background:var(--accent);color:#f1f0ec;transform:rotate(1.4deg)}
 </style></head><body><div id="bgfix" aria-hidden="true"></div><pre class="flor" id="flor" aria-hidden="true">          .--.                
      .--.( () ).--.           
     ( () )&#x27;-..-&#x27;( () )   .-.  
@@ -184,7 +209,7 @@ text-shadow:-1px -1px 0 rgba(255,255,255,.85),1px 1px 0 rgba(0,0,0,.38)}
            /_||_\             
           &#x27;--||--&#x27;            </pre>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
-<div class="hero" id="top"><div class="stkw"><span class="stk">Portfolio 2026</span></div><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">CARRETERO</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p><p class="term" id="term" aria-label="Hola, soy Adrià. Hago marcas, revistas y cosas en 3D."></p><div class="tick" aria-hidden="true"><div><span>BRANDING // EDITORIAL // MOTION // 3D // PRODUCTO // BARCELONA // </span><span>BRANDING // EDITORIAL // MOTION // 3D // PRODUCTO // BARCELONA // </span></div></div></div>
+<div class="hero" id="top"><div class="stkw"><span class="stk">Portfolio 2026</span></div><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">CARRETERO</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills" aria-label="Branding, editorial, motion, 3D, producto"><span class="chip">Branding</span><span class="chip">Editorial</span><span class="chip">Motion</span><span class="chip">3D</span><span class="chip">Producto</span><span class="phr"><b>hecho en Barcelona</b><b>abierto a proyectos</b></span></p><p class="term" id="term" aria-label="Hola, soy Adrià. Hago marcas, revistas y cosas en 3D."></p><div class="tick" aria-hidden="true"><div><span>BRANDING // EDITORIAL // MOTION // 3D // PRODUCTO // BARCELONA // </span><span>BRANDING // EDITORIAL // MOTION // 3D // PRODUCTO // BARCELONA // </span></div></div></div>
 <div class="ctx" id="vanitas"><div class="lab"><span>Render 3D</span><i></i></div><h3>Vanitas</h3><dl class="fitxa"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Técnica</dt><dd>Render 3D</dd></div><div><dt>Programa</dt><dd>Blender</dd></div></dl></div>
 <figure class="open"><img src="uploads/movil/calavera-full.webp" alt="Una mano ofrece una calavera que se deshace en luz rosa y amarilla" width="1800" height="753" decoding="async"></figure>
 <div class="ctx" id="cartel"><div class="lab"><span>Cartel reivindicativo · Escola Massana · 2026</span><i></i></div><h3>La vivenda és un dret, no un luxe</h3><dl class="fitxa"><div><dt>Año</dt><dd>2026</dd></div><div><dt>Técnica</dt><dd>Collage de papel y cuerda</dd></div><div><dt>Encargo</dt><dd>Trabajo de cartel reivindicativo</dd></div><div><dt>Centro</dt><dd>Escola Massana</dd></div></dl></div>
