@@ -33,20 +33,18 @@
   <div style="position:absolute;right:12%;bottom:9%;width:96px;height:96px;border-radius:50%;border:11px solid rgba(92,58,28,0.2);pointer-events:none;z-index:0;filter:blur(0.6px);"></div>
   <div style="position:absolute;right:calc(12% - 10px);bottom:calc(9% + 22px);width:96px;height:96px;border-radius:50%;border:5px solid rgba(92,58,28,0.12);pointer-events:none;z-index:0;filter:blur(0.8px);"></div>
 
-  <div style="position:absolute;left:50%;top:22px;transform:translateX(-50%) rotate(-1deg);background:#f7f3e8;padding:10px 26px;box-shadow:0 2px 6px rgba(0,0,0,0.22), 0 10px 24px rgba(0,0,0,0.34);z-index:8;">
-    <div style="position:absolute;left:-18px;top:-8px;width:52px;height:18px;background:rgba(255,255,255,0.45);transform:rotate(-38deg);box-shadow:0 1px 2px rgba(0,0,0,0.1);"></div>
-    <div style="position:absolute;right:-18px;top:-8px;width:52px;height:18px;background:rgba(255,255,255,0.45);transform:rotate(38deg);box-shadow:0 1px 2px rgba(0,0,0,0.1);"></div>
-    <div style="font-size:13px;letter-spacing:0.26em;text-transform:uppercase;color:#31435c;font-weight:700;">Adrià Carretero</div>
-    <div style="font-size:12px;color:#8a7c5e;text-align:center;margin-top:3px;letter-spacing:0.06em;">mesa de trabajo</div>
+  <div style="position:absolute;left:50%;top:22px;transform:translateX(-50%);width:250px;z-index:8;border:1px solid #0831d9;border-radius:8px 8px 0 0;background:#ece9d8;box-shadow:4px 5px 0 rgba(0,20,80,0.3);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;overflow:hidden;">
+    <div style="background:linear-gradient(#3b8bff 0%,#0a5be8 10%,#0054e3 45%,#0a62f0 88%,#0646c8 100%);color:#fff;font-weight:700;font-size:12px;text-shadow:1px 1px #0a1f7a;padding:4px 4px 4px 8px;display:flex;align-items:center;justify-content:space-between;"><span>Adrià Carretero</span><span style="display:flex;gap:2px;"><i class="xpb">_</i><i class="xpb">&#9633;</i><i class="xpb xx">&#215;</i></span></div>
+    <div style="padding:8px 12px 9px;font-size:12px;color:#000;"><b style="font-size:13px;">Mesa de trabajo</b><div style="color:#555;margin-top:2px;">Creador &amp; artista visual</div></div>
   </div>
 
-  <div style="display:{{ helpDisplay }};position:absolute;left:28px;top:24px;transform:rotate(-3deg);background:#fbf7ea;padding:14px 18px 12px;max-width:225px;box-shadow:0 2px 6px rgba(0,0,0,0.22), 0 12px 28px rgba(0,0,0,0.34);z-index:8;">
-    <div style="position:absolute;left:50%;top:-9px;transform:translateX(-50%) rotate(2deg);width:64px;height:18px;background:rgba(255,255,255,0.5);box-shadow:0 1px 2px rgba(0,0,0,0.1);"></div>
-    <div style="font-family:'Caveat',cursive;font-size:20px;line-height:1.25;color:#31435c;">Arrastra los dosieres. Clic en uno para abrirlo · dentro, flechas para pasar página.</div>
+  <div style="display:{{ helpDisplay }};position:absolute;left:28px;top:24px;background:#ffffe1;padding:10px 14px 11px 40px;max-width:230px;border:1px solid #000;border-radius:9px;box-shadow:3px 4px 0 rgba(0,20,80,0.28);z-index:8;font-family:Tahoma,'Segoe UI',Verdana,sans-serif;font-size:12px;line-height:1.4;color:#000;">
+    <span style="position:absolute;left:11px;top:10px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ec5ff,#0a5be8);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:1px solid #003c9c;">i</span>
+    <b>Consejo</b><br>Arrastra los dosieres. Clic en uno para abrirlo; dentro, flechas para pasar página.
   </div>
 
-  <div onClick="{{ toggleTidy }}" style="display:{{ tidyDisplay }};position:absolute;right:28px;top:28px;transform:rotate(2deg);background:rgba(250,244,225,0.92);padding:8px 16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,0.3);z-index:8;border:1px dashed #b3a582;" style-hover="background:#ffffff;">
-    <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#31435c;font-weight:700;">{{ tidyLabel }}</div>
+  <div id="tidy98" onClick="{{ toggleTidy }}" style="display:{{ tidyDisplay }};position:absolute;right:28px;top:28px;background:linear-gradient(#fff,#ece9d8 85%,#d6d0c0);padding:5px 18px;cursor:pointer;box-shadow:2px 3px 0 rgba(0,20,80,0.3);z-index:8;border:1px solid #003c74;border-radius:4px;" style-hover="background:linear-gradient(#fff,#fff6d2 85%,#ffd37a);border-color:#e5a22b;">
+    <div style="font-family:Tahoma,'Segoe UI',Verdana,sans-serif;font-size:12px;color:#000;">{{ tidyLabel }}</div>
   </div>
 
   <div onClick="{{ closeMax }}" style="position:absolute;inset:0;background:rgba(6,16,30,0.55);z-index:9998;opacity:{{ scrimOpacity }};pointer-events:{{ scrimPointer }};transition:opacity 0.3s;"></div>
@@ -1601,10 +1599,28 @@ class Component extends DCLogic {
 }
 </script>
 
-<style>#bgfix{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.16}:root{--bgink:#4a3a20}</style><div id="bgfix" aria-hidden="true"></div>
+<style>#bgfix{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.28}:root{--bgink:#ffffff}</style><div id="bgfix" aria-hidden="true"></div>
 <style>
-#term98{position:fixed;top:78px;right:44px;width:310px;z-index:0;transform:rotate(2deg);background:#0b0b0b;color:#f1f0ec;border:2px solid #0b0b0b;box-shadow:7px 7px 0 rgba(12,12,12,.85);font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;pointer-events:none}
-#term98 .tb{display:flex;justify-content:space-between;background:#f1f0ec;color:#0b0b0b;font-size:10px;font-weight:700;letter-spacing:.06em;padding:4px 8px;border-bottom:2px solid #0b0b0b}
+.xpb{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #fff;border-radius:3px;background:linear-gradient(#5a9bff,#2a6ef0 60%,#1a52d0);color:#fff;font:700 11px Tahoma,sans-serif;font-style:normal;text-shadow:none;line-height:1}
+.xpb.xx{background:linear-gradient(#f59b82,#e0502a 60%,#c23a14)}
+[style*="#c9ae87"],[style*="201, 174, 135"]{background:radial-gradient(ellipse 60% 14% at 18% 22%,rgba(255,255,255,.75),transparent 70%),radial-gradient(ellipse 45% 10% at 70% 14%,rgba(255,255,255,.65),transparent 70%),radial-gradient(ellipse 120% 38% at 25% 100%,#7ccb4f 0%,#58a932 55%,transparent 56%),radial-gradient(ellipse 120% 34% at 90% 100%,#69b83e 0%,#3f9a22 60%,transparent 61%),linear-gradient(#1f64d6 0%,#5a9ff0 40%,#b9dcfb 62%,#d7ecfc 72%) !important}
+[style*="rgba(86,58,30,0.26)"],[style*="rgba(86, 58, 30, 0.26)"]{background:none !important}
+[style*="rgba(92,58,28"],[style*="rgba(92, 58, 28"]{display:none !important}
+[style*="top:-15px"],[style*="top: -15px"]{border-radius:7px 7px 0 0 !important;background-image:linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.05) 55%,rgba(0,0,0,.14)) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+[style*="top:-15px"] span,[style*="top: -15px"] span{color:#fff !important;text-shadow:1px 1px rgba(0,0,0,.45);font-family:Tahoma,'Segoe UI',Verdana,sans-serif;letter-spacing:.06em !important}
+[style*="top:-15px"]::after,[style*="top: -15px"]::after{content:'\00d7';margin-left:auto;width:11px;height:11px;line-height:10px;text-align:center;font:700 10px Tahoma,sans-serif;color:#fff;border:1px solid #fff;border-radius:2px;background:#d6532d}
+#xpbar{position:fixed;left:0;right:0;bottom:0;height:32px;z-index:9990;display:flex;align-items:stretch;justify-content:space-between;background:linear-gradient(#3168d5 0%,#245edb 10%,#245edb 85%,#1941a5 100%);border-top:1px solid #5b8ff0;font-family:Tahoma,'Segoe UI',Verdana,sans-serif}
+#xpstart{display:flex;align-items:center;gap:6px;padding:0 22px 0 12px;border:0;border-radius:0 14px 14px 0;background:linear-gradient(#5cc65c,#3aa13a 15%,#2f8d2f 80%,#1f6f1f);color:#fff;font:italic 700 15px Tahoma,sans-serif;text-shadow:1px 1px 2px rgba(0,0,0,.5);cursor:pointer;box-shadow:inset -2px 0 3px rgba(0,0,0,.25)}
+#xpstart:hover{filter:brightness(1.1)}
+#xpstart b{display:inline-block;width:16px;height:16px;background:conic-gradient(#f25022 0 25%,#7fba00 0 50%,#00a4ef 0 75%,#ffb900 0);border-radius:3px;transform:skewX(-6deg)}
+#xptray{display:flex;align-items:center;gap:10px;padding:0 14px;background:linear-gradient(#1290e8,#0f7bd9 20%,#0b6bc7);border-left:1px solid #0a4a9a;color:#fff;font-size:12px}
+@media (max-width:900px){#xpbar{display:none}}
+</style>
+<div id="xpbar"><button id="xpstart" type="button"><b></b>inicio</button><div id="xptray"><span>ES</span><span id="xpclock">--:--</span></div></div>
+<script>(function(){var c=document.getElementById('xpclock'),s=document.getElementById('xpstart');function t(){var n=new Date();c.textContent=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)}t();setInterval(t,10000);s.addEventListener('click',function(){var b=document.getElementById('tidy98');if(b)b.click()})})();</script>
+<style>
+#term98{position:fixed;top:78px;right:44px;width:310px;z-index:0;background:#0b0b0b;color:#f1f0ec;border:2px solid #0a4fd0;border-radius:8px 8px 0 0;overflow:hidden;box-shadow:5px 6px 0 rgba(0,20,80,.3);font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Courier New',monospace;pointer-events:none}
+#term98 .tb{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#3b8bff 0%,#0a5be8 10%,#0054e3 45%,#0a62f0 88%,#0646c8 100%);color:#fff;font-family:Tahoma,'Segoe UI',Verdana,sans-serif;text-shadow:1px 1px #0a1f7a;font-size:11px;font-weight:700;padding:4px 4px 4px 8px}
 #term98 pre{margin:0;font-size:9px;line-height:1;color:#ff5348;padding:10px 8px 4px;white-space:pre;height:150px;overflow:hidden}
 #term98 p{margin:0;padding:2px 10px 12px;font-size:11px;line-height:1.4;min-height:3.2em}
 #term98 p::after{content:'\2588';color:#ff5348;animation:b98 1s steps(1) infinite;margin-left:2px}
@@ -1613,7 +1629,7 @@ class Component extends DCLogic {
 @media (max-width:1200px){#term98{display:none}}
 </style>
 <div id="stk98">Portfolio 2026</div>
-<div id="term98" aria-hidden="true"><div class="tb"><span>C:\MESA_DE_TRABAJO.EXE</span><span>_ &#9633; X</span></div><pre id="dn98"></pre><p id="tp98"></p></div>
+<div id="term98" aria-hidden="true"><div class="tb"><span>C:\MESA_DE_TRABAJO.EXE</span><span style="display:flex;gap:2px;"><i class="xpb">_</i><i class="xpb">&#9633;</i><i class="xpb xx">&#215;</i></span></div><pre id="dn98"></pre><p id="tp98"></p></div>
 <script>
 (function(){var pre=document.getElementById('dn98'),tp=document.getElementById('tp98');if(!pre)return;
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,W=44,H=18,A=0,B=0,ch='.,-~:;=!*#$@',last=0;
