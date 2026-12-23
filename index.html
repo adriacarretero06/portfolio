@@ -176,6 +176,13 @@ figure.solo,figure.mark,figure.open{max-width:56rem;margin-left:auto;margin-righ
 }
 .ln{padding-top:.24em;margin-top:-.24em}.ln i{padding-right:.05em}
 @media (min-width:900px){.hero h1{font-size:min(34vw,26svh)}}
+
+/* móvil: scroll libre que se asienta suavemente sobre bloques de contenido */
+@media (max-width:899px){
+html{scroll-snap-type:y proximity;scroll-padding-top:3.6rem}
+.hero,section>header,section>h3,section>figure,section>.strip,.ctx,.ctx>h3,.ctx>figure,footer{scroll-snap-align:start;scroll-snap-stop:normal}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
