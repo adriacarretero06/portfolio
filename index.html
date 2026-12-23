@@ -177,12 +177,7 @@ figure.solo,figure.mark,figure.open{max-width:56rem;margin-left:auto;margin-righ
 .ln{padding-top:.24em;margin-top:-.24em}.ln i{padding-right:.05em}
 @media (min-width:900px){.hero h1{font-size:min(34vw,26svh)}}
 
-/* móvil: scroll libre que se asienta suavemente sobre bloques de contenido */
-@media (max-width:899px){
-html{scroll-snap-type:y proximity;scroll-padding-top:3.6rem}
-.hero,section>header,section>h3,section>figure,section>.strip,.ctx,.ctx>h3,.ctx>figure,footer{scroll-snap-align:start;scroll-snap-stop:normal}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+
 
 /* ===== escritorio: bento box de trabajos ===== */
 .bento{display:none}
@@ -318,5 +313,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mu.classLis
 document.querySelectorAll('.strip').forEach(function(t){t.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)||t.scrollWidth<=t.clientWidth)return;var m=t.scrollWidth-t.clientWidth,l=t.scrollLeft;if((e.deltaY<0&&l<=0)||(e.deltaY>0&&l>=m-1))return;e.preventDefault();t.scrollLeft+=e.deltaY},{passive:false})});
 
 document.querySelectorAll('.bt').forEach(function(t){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){t.classList.add('in');o.disconnect()}},{threshold:.15}).observe(t)});
+
+/* móvil: scroll libre; al parar, la vista se asienta con delicadeza en el bloque más cercano (sin saltos) */
+(function(){var mq=matchMedia('(max-width:899px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');if(rm.matches)return;
+var SEL='.hero,section>header,section>h3,section>figure,section>.strip,.ctx,.ctx>h3,.ctx>figure,footer';
+var de=document.documentElement,t=null,anim=0,touching=false,mine=false;
+function pad(){return parseFloat(getComputedStyle(de).fontSize)*3.6}
+function stop(){if(anim){cancelAnimationFrame(anim);anim=0;de.style.scrollBehavior=''}}
+function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
+function settle(){if(!mq.matches||touching)return;var y=scrollY,vh=innerHeight,p=pad(),best=null,bd=1e9,els=document.querySelectorAll(SEL);
+for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect(),top=r.top+y-p,h=r.height;
+if(h>vh*1.15&&r.top<p-4&&r.bottom>vh+4)return;/* en mitad de un bloque largo: no tocar */
+var d=top-y;if(Math.abs(d)<Math.abs(bd)){bd=d;best=top}}
+if(best===null||Math.abs(bd)<3||Math.abs(bd)>vh*.32)return;
+var max=de.scrollHeight-vh;best=Math.max(0,Math.min(best,max));var from=y,dist=best-from,dur=Math.min(950,520+Math.abs(dist)*1.1),t0=performance.now();
+de.style.scrollBehavior='auto';mine=true;
+(function step(now){var k=Math.min(1,(now-t0)/dur);scrollTo(0,from+dist*ease(k));if(k<1)anim=requestAnimationFrame(step);else{anim=0;de.style.scrollBehavior='';setTimeout(function(){mine=false},60)}})(t0)}
+addEventListener('scroll',function(){if(mine)return;clearTimeout(t);t=setTimeout(settle,170)},{passive:true});
+['touchstart','pointerdown','wheel','keydown'].forEach(function(n){addEventListener(n,function(){stop();mine=false;if(n==='touchstart')touching=true},{passive:true})});
+['touchend','touchcancel'].forEach(function(n){addEventListener(n,function(){touching=false;clearTimeout(t);t=setTimeout(settle,260)},{passive:true})});
+})();
 </script>
 </body></html>
