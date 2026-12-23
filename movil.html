@@ -156,9 +156,14 @@ h2.rv{transform:translate3d(0,1.2rem,0);transition-duration:1.1s}
 @media (prefers-reduced-motion:reduce){.hero h1::after{animation:none;transform:none}.rv img{clip-path:none!important;transform:none!important;transition:none}}
 .rv.solo,.rv.foto,figure.rv{overflow:hidden}
 h1{font-size:20.2vw}
+.ln{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
+.ln i{display:block;font-style:normal;transform:translateY(108%);animation:lnup 1.3s cubic-bezier(.16,.8,.2,1) .15s forwards}
+@keyframes lnup{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.ln i{animation:none;transform:none}}
+.hero h1{text-align:right;font-size:34vw;line-height:.8}.hero h1 .ln{margin-top:-.02em}.hero h1 .ln+.ln{margin-top:.02em}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
-<div class="hero" id="top"><h1>ADRIÀ<br>CARRETERO</h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
+<div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
 <div class="ctx" id="vanitas"><div class="lab"><span>Render 3D</span><i></i></div><h3>Vanitas</h3><dl class="fitxa"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Técnica</dt><dd>Render 3D</dd></div><div><dt>Programa</dt><dd>Blender</dd></div></dl></div>
 <figure class="open"><img src="uploads/movil/calavera-full.webp" alt="Una mano ofrece una calavera que se deshace en luz rosa y amarilla" width="1800" height="753" decoding="async"></figure>
 <div class="ctx" id="cartel"><div class="lab"><span>Cartel reivindicativo · Escola Massana · 2026</span><i></i></div><h3>La vivenda és un dret, no un luxe</h3><dl class="fitxa"><div><dt>Año</dt><dd>2026</dd></div><div><dt>Técnica</dt><dd>Collage de papel y cuerda</dd></div><div><dt>Encargo</dt><dd>Trabajo de cartel reivindicativo</dd></div><div><dt>Centro</dt><dd>Escola Massana</dd></div></dl></div>
