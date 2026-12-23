@@ -208,6 +208,10 @@ h1{font-size:20.2vw}
 <footer><div class="flinks"><a href="mailto:adria.carreteromunoz@gmail.com">Email</a><a href="tel:+34660082358">Teléfono</a><a href="index.html?escritorio">Versión de escritorio</a></div><div class="copy">© 2026 Adrià Carretero</div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visor de páginas"><div class="bar"><span id="lbc"></span><button id="lbx" aria-label="Cerrar">✕</button></div><div class="view" id="lbv"><div id="lbw"><img id="lbi" alt=""></div></div><div class="nv"><button id="lbp" aria-label="Anterior">◀</button><button id="lbr" aria-label="Girar">⟳</button><button id="lbz" aria-label="Zoom">＋</button><button id="lbn" aria-label="Siguiente">▶</button></div></div>
 <script>
+/* al abrir, siempre empieza arriba */
+try{history.scrollRestoration='manual'}catch(e){}
+(function(){var top=function(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0)};top();addEventListener('pageshow',top);addEventListener('load',function(){top();setTimeout(top,120)})})();
+
 (function(){
 var strips=[].slice.call(document.querySelectorAll('.strip'));
 strips.forEach(function(s){
