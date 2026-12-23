@@ -204,10 +204,72 @@ figure.solo,figure.mark,figure.open{max-width:56rem;margin-left:auto;margin-righ
 }
 @media (prefers-reduced-motion:reduce){.bt{opacity:1;transform:none;transition:none}.bt img{transition:none}}
 @media (min-width:900px){.bt.t-bur img{filter:invert(1) sepia(.25)}.bt[href='#cartel'] .bn{font-size:clamp(1.2rem,1.8vw,2rem)}.bento{padding-left:0;padding-right:0;margin:0 6%}}
+
+/* ===== escritorio: cada proyecto como bento (baldosas con su propio espacio) ===== */
+@media (min-width:900px){
+section,.ctx{display:grid;grid-template-columns:repeat(12,1fr);gap:1.2rem;padding:5% 6% 3%;align-items:stretch}
+section>header,.ctx>.lab{grid-column:1/-1}
+section>header{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:3rem;background:var(--bur);color:var(--cream);border-radius:1.8rem;padding:3rem 3.2rem 2.6rem;margin-bottom:.2rem}
+section>header .lab{grid-column:1/-1;margin:0 0 1.2rem;color:var(--cream)}
+section>header .lab span,section>header .lab i{color:var(--cream);border-color:var(--cream);background-color:transparent}
+section>header h2{color:var(--cream);margin:0;text-align:left;font-size:min(13vw,19rem)}
+section>header .sub{grid-column:1;color:var(--cream);opacity:.85;text-align:left;margin:1rem 0 0;font-size:1.2rem}
+section>header .fitxa{grid-column:2;grid-row:2/4;align-self:end;margin:0;background:var(--paper,#f2e9da);color:#17140a;border-radius:1rem;padding:1.2rem 1.6rem;min-width:18rem;max-width:22rem}
+.bx{border-radius:1.8rem;padding:2.4rem 2.6rem;grid-column:span 6;display:flex;flex-direction:column;gap:1.2rem;overflow:hidden}
+.bx[data-sp="7"]{grid-column:span 7}.bx[data-sp="5"]{grid-column:span 5}.bx[data-sp="4"]{grid-column:span 4}.bx[data-sp="8"]{grid-column:span 8}
+.bx.b0{background:var(--track)}.bx.b1{background:var(--bur);color:var(--cream)}.bx.b2{background:var(--cream);box-shadow:inset 0 0 0 1px var(--track)}
+.bx h3{margin:0;text-align:left;max-width:none;font-size:clamp(1.8rem,3vw,3.4rem);color:inherit}
+.bx.b1 h3,.bx.b1 p{color:var(--cream)}
+.bx p{margin:0;max-width:none;text-align:left;hyphens:auto;font-size:1.08rem;line-height:1.6;color:inherit}
+.bx figure{margin:0;max-width:none;border-radius:1.1rem;overflow:hidden}
+.bx figure img{width:100%;height:auto;display:block}
+.bx.hasfig{grid-column:span 6}
+section>figure.mark,section>figure.solo,section>figure.open,.ctx>figure.open{grid-column:span 6;margin:0;max-width:none;border-radius:1.8rem;overflow:hidden;background:var(--track);display:flex;align-items:center;justify-content:center;padding:0}
+section>figure.mark{background:var(--cream);box-shadow:inset 0 0 0 1px var(--track);padding:2.4rem}
+section>figure img,.ctx>figure img{width:100%;height:100%;object-fit:cover;display:block}
+section>figure.mark img{object-fit:contain;height:auto}
+.ctx>.bx.ctxt{grid-column:span 5}.ctx>figure.open{grid-column:span 7}
+.ctx>.bx .fitxa{margin:0;max-width:none;background:var(--paper,#f2e9da);color:#17140a;border-radius:1rem;padding:1rem 1.4rem}
+section>.strip,section>.strip.wide{grid-column:1/-1;max-width:none;margin:0;background:var(--track);border-radius:1.8rem;padding:2rem 2rem 2.2rem}
+.ctx>.lab{margin:0 0 .4rem}
+}
+
+@media (min-width:900px){
+section{grid-auto-flow:dense}
+.vw{display:grid;grid-template-columns:repeat(12,1fr);gap:1.2rem;padding:5% 6% 3%;align-items:stretch}
+.vw>.ctx{display:contents}
+.vw>.ctx>.lab{grid-column:1/-1}
+.vw>.ctx>.bx.ctxt{grid-column:span 5}
+.vw>figure.open{grid-column:span 7;margin:0;max-width:none;border-radius:1.8rem;overflow:hidden;background:var(--track)}
+.vw>figure.open img{width:100%;height:100%;object-fit:cover;display:block}
+section>header{margin:0 0 .2rem!important}
+section>header h2{font-size:min(9vw,10rem)!important}
+section>header>*{min-width:0}
+section>header .fitxa{min-width:16rem;max-width:20rem}
+.bx figure{margin:auto;flex:1;display:flex;align-items:center;justify-content:center;max-width:100%}
+.bx figure img{max-height:34rem;width:auto;max-width:100%;object-fit:contain}
+}
+
+/* a sangre: sin redondeos, sin márgenes, baldosas pegadas */
+@media (min-width:900px){
+section,.vw{padding:0!important;gap:0!important}
+.vw{padding:0!important}
+section>header,.bx,.bx figure,section>figure,section>figure.mark,section>figure.solo,section>figure.open,.vw>figure.open,section>.strip,.fitxa,header .fitxa,.vw>.ctx>.bx .fitxa,.ctx>.bx .fitxa{border-radius:0!important}
+.bx,.bx figure,section>figure{margin:0!important}
+section>header{margin:0!important;padding:3.4rem 6% 3rem}
+section>header .fitxa{border-radius:0}
+.bx{padding:3rem 6% 3.2rem;box-shadow:none!important}
+.vw>.ctx>.lab{padding:3rem 6% 0;margin:0}
+.vw>.ctx>.lab{background:var(--bur);color:var(--cream)}
+.vw>.ctx>.lab span,.vw>.ctx>.lab i{color:var(--cream);border-color:var(--cream)}
+.vw>.ctx>.bx.ctxt{padding-top:2rem}
+section>.strip,section>.strip.wide{padding:2.4rem 6% 2.6rem!important}
+section>figure.mark{padding:3rem}
+.bx figure{border-radius:0}
+}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
-<section id="trabajos" class="bento" aria-label="Trabajos"><div class="bgrid"><a class="bt t-cream" style="grid-area:a;--d:0ms" href="#d1"><img src="uploads/movil/pclub-logo.webp" alt="" loading="lazy" style="object-fit:contain"><span class="bc">Branding</span><b class="bn">Priority Club</b><i class="ba">↗</i></a><a class="bt " style="grid-area:b;--d:70ms" href="#d2"><img src="uploads/movil/severance-lumon.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Editorial</span><b class="bn">Severance</b><i class="ba">↗</i></a><a class="bt " style="grid-area:c;--d:140ms" href="#d4"><img src="uploads/movil/octane-portada.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Revista</span><b class="bn">Octane Redesign</b><i class="ba">↗</i></a><a class="bt " style="grid-area:d;--d:210ms" href="#vanitas"><img src="uploads/movil/calavera-full.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Render 3D</span><b class="bn">Vanitas</b><i class="ba">↗</i></a><a class="bt t-bur" style="grid-area:e;--d:280ms" href="#d7"><img src="uploads/monograma-solell.svg" alt="" loading="lazy" style="object-fit:contain"><span class="bc">Branding</span><b class="bn">Solell Café</b><i class="ba">↗</i></a><a class="bt " style="grid-area:f;--d:350ms" href="#d8"><img src="uploads/movil/rv-01.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Revista</span><b class="bn">Part de la llar</b><i class="ba">↗</i></a><a class="bt " style="grid-area:g;--d:420ms" href="#cartel"><img src="uploads/movil/cartell-habitatge.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Cartel</span><b class="bn">La vivenda és un dret</b><i class="ba">↗</i></a><a class="bt t-bur2" style="grid-area:h;--d:490ms" href="#d6"><span class="bc">Ficha</span><b class="bn">Quién soy</b><i class="ba">↗</i></a><a class="bt t-cream" style="grid-area:i;--d:560ms" href="mailto:adria.carreteromunoz@gmail.com"><span class="bc">Abierto a proyectos</span><b class="bn">Escríbeme</b><i class="ba">↗</i></a></div></section>
 <div class="ctx" id="vanitas"><div class="lab"><span>Render 3D</span><i></i></div><h3>Vanitas</h3><dl class="fitxa"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Técnica</dt><dd>Render 3D</dd></div><div><dt>Programa</dt><dd>Blender</dd></div></dl></div>
 <figure class="open"><img src="uploads/movil/calavera-full.webp" alt="Una mano ofrece una calavera que se deshace en luz rosa y amarilla" width="1800" height="753" decoding="async"></figure>
 <div class="ctx" id="cartel"><div class="lab"><span>Cartel reivindicativo · Escola Massana · 2026</span><i></i></div><h3>La vivenda és un dret, no un luxe</h3><dl class="fitxa"><div><dt>Año</dt><dd>2026</dd></div><div><dt>Técnica</dt><dd>Collage de papel y cuerda</dd></div><div><dt>Encargo</dt><dd>Trabajo de cartel reivindicativo</dd></div><div><dt>Centro</dt><dd>Escola Massana</dd></div></dl></div>
@@ -251,6 +313,17 @@ figure.solo,figure.mark,figure.open{max-width:56rem;margin-left:auto;margin-righ
 <div class="contact"><a href="mailto:adria.carreteromunoz@gmail.com">adria.carreteromunoz@gmail.com</a><a href="tel:+34660082358">+34 660 082 358</a></div></section>
 <footer><div class="flinks"><a href="mailto:adria.carreteromunoz@gmail.com">Email</a><a href="tel:+34660082358">Teléfono</a><a href="index.html?escritorio">Versión de escritorio</a></div><div class="copy">© 2026 Adrià Carretero</div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visor de páginas"><div class="bar"><span id="lbc"></span><button id="lbx" aria-label="Cerrar">✕</button></div><div class="view" id="lbv"><div id="lbw"><img id="lbi" alt=""></div></div><div class="nv"><button id="lbp" aria-label="Anterior">◀</button><button id="lbr" aria-label="Girar">⟳</button><button id="lbz" aria-label="Zoom">＋</button><button id="lbn" aria-label="Siguiente">▶</button></div></div>
+<script>
+/* escritorio: cada proyecto en baldosas (bento). Agrupa título + texto + imagen de apoyo */
+(function(){if(!matchMedia('(min-width:900px)').matches)return;
+var spans=[7,5,5,7,6,6,4,8];
+document.querySelectorAll('section').forEach(function(sec){var kids=[].slice.call(sec.children),n=0,i=0;
+while(i<kids.length){var k=kids[i];
+if(k.tagName==='H3'){var g=document.createElement('div');g.className='bx b'+(n%3);g.dataset.sp=spans[n%spans.length];sec.insertBefore(g,k);g.appendChild(k);i++;
+while(i<kids.length){var nx=kids[i];if(nx.tagName==='P'||(nx.tagName==='FIGURE'&&!nx.classList.contains('mark'))){g.appendChild(nx);i++}else break}
+if(g.querySelector('figure'))g.classList.add('hasfig');n++}else i++}});
+document.querySelectorAll('.ctx').forEach(function(c){var h=c.querySelector('h3'),d=c.querySelector('dl.fitxa');if(!h)return;var g=document.createElement('div');g.className='bx b1 ctxt';h.parentNode.insertBefore(g,h);g.appendChild(h);if(d)g.appendChild(d);var f=c.nextElementSibling;var w=document.createElement('div');w.className='vw';c.parentNode.insertBefore(w,c);w.appendChild(c);if(f&&f.tagName==='FIGURE')w.appendChild(f)})})();
+</script>
 <script>
 /* al abrir, siempre empieza arriba */
 try{history.scrollRestoration='manual'}catch(e){}
