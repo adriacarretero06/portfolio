@@ -335,6 +335,17 @@ section>header{grid-template-columns:1fr auto}
 /* brand identity: tablero a sangre, ancho completo */
 @media (min-width:900px){section>figure.brand{grid-column:1/-1;max-width:none;background:var(--bg);display:block}section>figure.brand img{height:auto;object-fit:contain}}
 figure.brand picture{display:block}figure.brand img{display:block;width:100%;height:auto}
+
+/* ficha personal en escritorio: foto + presentación, y herramientas con contacto */
+@media (min-width:900px){
+#d6>.foto{grid-column:span 4;width:68%;height:auto;aspect-ratio:1;margin:3rem auto;align-self:center;justify-self:center;border-radius:50%}
+#d6>.bx:nth-of-type(1){grid-column:span 9}
+#d6>.bx:nth-of-type(2){grid-column:span 5}
+#d6>.bx:nth-of-type(3){grid-column:span 8}
+#d6 .bx .tags{gap:.9rem 1.8rem}
+#d6 .bx .tags span{color:inherit;border-bottom-color:currentColor;font-size:1rem}
+#d6 .bx .contact a{color:inherit}
+}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
@@ -390,7 +401,7 @@ var spans=['8','5','5','8','8','5','5','8'];
 document.querySelectorAll('section').forEach(function(sec){var kids=[].slice.call(sec.children),n=0,i=0;
 while(i<kids.length){var k=kids[i];
 if(k.tagName==='H3'){var g=document.createElement('div');g.className='bx b'+(n%3);g.dataset.sp=spans[n%spans.length];sec.insertBefore(g,k);g.appendChild(k);i++;
-while(i<kids.length){var nx=kids[i];if(nx.tagName==='P'||(nx.tagName==='FIGURE'&&!nx.classList.contains('mark')&&!nx.classList.contains('brand'))){g.appendChild(nx);i++}else break}
+while(i<kids.length){var nx=kids[i];if(nx.tagName==='P'||nx.classList.contains('tags')||nx.classList.contains('contact')||(nx.tagName==='FIGURE'&&!nx.classList.contains('mark')&&!nx.classList.contains('brand'))){g.appendChild(nx);i++}else break}
 if(g.querySelector('figure'))g.classList.add('hasfig');n++}else i++}});
 document.querySelectorAll('.ctx').forEach(function(c){var h=c.querySelector('h3'),d=c.querySelector('dl.fitxa');if(!h)return;var g=document.createElement('div');g.className='bx b1 ctxt';h.parentNode.insertBefore(g,h);g.appendChild(h);if(d)g.appendChild(d);var f=c.nextElementSibling;var w=document.createElement('div');w.className='vw';c.parentNode.insertBefore(w,c);w.appendChild(c);if(f&&f.tagName==='FIGURE')w.appendChild(f)})})();
 </script>
