@@ -267,6 +267,33 @@ section>.strip,section>.strip.wide{padding:2.4rem 6% 2.6rem!important}
 section>figure.mark{padding:3rem}
 .bx figure{border-radius:0}
 }
+
+/* ===== libro: pasar las hojas de los PDF ===== */
+#bk{position:fixed;inset:0;z-index:80;background:#24050c;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .5s cubic-bezier(.2,.7,.2,1),visibility .5s}
+#bk.open{opacity:1;visibility:visible}
+#bk .bkbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:max(1.2rem,env(safe-area-inset-top)) 6% 1rem;color:#f2e9da;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+#bk button{background:none;border:1.5px solid #f2e9da;color:#f2e9da;cursor:pointer;font:inherit;width:2.8rem;height:2.8rem;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s}
+#bk button:hover{background:#f2e9da;color:#5c0f1c}
+#bkst{position:relative;box-shadow:0 2.5rem 6rem rgba(0,0,0,.55);transform:scale(.96);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#bk.open #bkst{transform:none}
+#bkst .pg{background:#fff;overflow:hidden}
+#bkst .pg img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+#bk .bknav{position:absolute;top:50%;transform:translateY(-50%)}
+#bk .bkp{left:3%}#bk .bkn{right:3%}
+@media (max-width:899px){#bk .bknav{top:auto;bottom:max(1.4rem,env(safe-area-inset-bottom));transform:none}#bk .bkp{left:6%}#bk .bkn{right:6%}}
+@media (prefers-reduced-motion:reduce){#bk,#bkst{transition:none}}
+.strip img{cursor:pointer}
+
+/* fichas sin recuadro: filas limpias con filete, sobre el color del bloque */
+@media (min-width:900px){
+section>header .fitxa,.vw>.ctx>.bx .fitxa,.ctx>.bx .fitxa{background:transparent!important;color:inherit!important;padding:0!important;min-width:16rem;max-width:22rem;box-shadow:none!important}
+section>header .fitxa{color:var(--cream)!important}
+.fitxa div{border-top:1px solid currentColor!important;opacity:1}
+.fitxa dt{color:inherit!important;opacity:.65}
+.fitxa dd{color:inherit}
+.vw>.ctx>.bx.ctxt{padding:3rem 6%}
+.vw>.ctx>.bx.ctxt .fitxa{margin-top:1.6rem;max-width:26rem}
+}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
@@ -313,6 +340,7 @@ section>figure.mark{padding:3rem}
 <div class="contact"><a href="mailto:adria.carreteromunoz@gmail.com">adria.carreteromunoz@gmail.com</a><a href="tel:+34660082358">+34 660 082 358</a></div></section>
 <footer><div class="flinks"><a href="mailto:adria.carreteromunoz@gmail.com">Email</a><a href="tel:+34660082358">Teléfono</a><a href="index.html?escritorio">Versión de escritorio</a></div><div class="copy">© 2026 Adrià Carretero</div></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visor de páginas"><div class="bar"><span id="lbc"></span><button id="lbx" aria-label="Cerrar">✕</button></div><div class="view" id="lbv"><div id="lbw"><img id="lbi" alt=""></div></div><div class="nv"><button id="lbp" aria-label="Anterior">◀</button><button id="lbr" aria-label="Girar">⟳</button><button id="lbz" aria-label="Zoom">＋</button><button id="lbn" aria-label="Siguiente">▶</button></div></div>
+<div id="bk" role="dialog" aria-modal="true" aria-label="Libro" aria-hidden="true"><div class="bkbar"><span id="bkc">1 / 1</span><button id="bkx" aria-label="Cerrar">✕</button></div><div id="bkst"></div><button class="bknav bkp" id="bkpv" aria-label="Página anterior">←</button><button class="bknav bkn" id="bknx" aria-label="Página siguiente">→</button></div>
 <script>
 /* escritorio: cada proyecto en baldosas (bento). Agrupa título + texto + imagen de apoyo */
 (function(){if(!matchMedia('(min-width:900px)').matches)return;
@@ -405,6 +433,30 @@ de.style.scrollBehavior='auto';mine=true;
 addEventListener('scroll',function(){if(mine)return;clearTimeout(t);t=setTimeout(settle,170)},{passive:true});
 ['touchstart','pointerdown','wheel','keydown'].forEach(function(n){addEventListener(n,function(){stop();mine=false;if(n==='touchstart')touching=true},{passive:true})});
 ['touchend','touchcancel'].forEach(function(n){addEventListener(n,function(){touching=false;clearTimeout(t);t=setTimeout(settle,260)},{passive:true})});
+})();
+
+/* libro con páginas que se pasan (StPageFlip) para los PDF */
+(function(){var bk=document.getElementById('bk'),st=document.getElementById('bkst'),cnt=document.getElementById('bkc'),pf=null,lib=null,total=0,last=null;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function loadLib(cb){if(window.St&&window.St.PageFlip)return cb();if(lib){lib.push(cb);return}lib=[cb];var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';sc.onload=function(){lib.forEach(function(f){f()});lib=null};sc.onerror=function(){lib=null;st.textContent='No se pudo cargar el libro.'};document.head.appendChild(sc)}
+function size(r){var vw=innerWidth,vh=innerHeight,wide=vw>=900,usable=vh*.74;var w,h,pw;
+if(wide){w=Math.min(vw*.9,(usable/r)*2);h=w/2*r}else{w=Math.min(vw*.94,usable/r);h=w*r}return {w:Math.round(w),h:Math.round(h),wide:wide}}
+function open(imgs,i){last=document.activeElement;var srcs=imgs.map(function(m){return m.currentSrc||m.src});total=srcs.length;
+var probe=new Image();probe.onload=function(){var r=probe.naturalHeight/probe.naturalWidth||1.4,z=size(r);
+st.innerHTML='';st.style.width=z.w+'px';st.style.height=z.h+'px';
+srcs.forEach(function(u){var d=document.createElement('div');d.className='pg';var im=document.createElement('img');im.src=u;im.alt='';d.appendChild(im);st.appendChild(d)});
+bk.classList.add('open');bk.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+loadLib(function(){if(pf){try{pf.destroy()}catch(e){}pf=null}
+var pw=z.wide?z.w/2:z.w;pf=new St.PageFlip(st,{width:Math.round(pw),height:z.h,size:'fixed',showCover:true,usePortrait:!z.wide,drawShadow:true,maxShadowOpacity:.45,flippingTime:rm?1:850,mobileScrollSupport:false,useMouseEvents:true,autoSize:false,startPage:Math.min(i,total-1)});
+pf.loadFromHTML(st.querySelectorAll('.pg'));
+pf.on('flip',function(e){cnt.textContent=(e.data+1)+' / '+total});cnt.textContent=(Math.min(i,total-1)+1)+' / '+total;document.getElementById('bkx').focus()})};
+probe.src=srcs[0]}
+function close(){bk.classList.remove('open');bk.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(function(){if(pf){try{pf.destroy()}catch(e){}pf=null}st.innerHTML=''},500);if(last&&last.focus)last.focus()}
+document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.strip img');if(!im)return;e.preventDefault();e.stopPropagation();var strip=im.closest('.strip'),imgs=[].slice.call(strip.querySelectorAll('img'));open(imgs,imgs.indexOf(im))},true);
+document.getElementById('bkx').addEventListener('click',close);
+document.getElementById('bkpv').addEventListener('click',function(){pf&&pf.flipPrev()});document.getElementById('bknx').addEventListener('click',function(){pf&&pf.flipNext()});
+document.addEventListener('keydown',function(e){if(!bk.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')pf&&pf.flipNext();else if(e.key==='ArrowLeft')pf&&pf.flipPrev()});
+bk.addEventListener('click',function(e){if(e.target===bk)close()});
 })();
 </script>
 </body></html>
