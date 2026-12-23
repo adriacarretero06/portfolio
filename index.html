@@ -183,9 +183,36 @@ html{scroll-snap-type:y proximity;scroll-padding-top:3.6rem}
 .hero,section>header,section>h3,section>figure,section>.strip,.ctx,.ctx>h3,.ctx>figure,footer{scroll-snap-align:start;scroll-snap-stop:normal}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+
+/* ===== escritorio: bento box de trabajos ===== */
+.bento{display:none}
+@media (min-width:900px){
+.bento{display:block;padding:4% 6% 6%}
+.bgrid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(9rem,15vw,16rem);gap:1.1%;grid-template-areas:"a a a a a b b b c c c c" "a a a a a d d d c c c c" "e e e f f f f g g g h h" "e e e f f f f g g g i i"}
+.bt{position:relative;display:block;overflow:hidden;border-radius:1.6rem;background:var(--track);color:var(--ink);text-decoration:none;opacity:0;transform:translate3d(0,1.6rem,0);transition:opacity .9s cubic-bezier(.22,.7,.2,1),transform .9s cubic-bezier(.22,.7,.2,1);transition-delay:var(--d,0ms)}
+.bt.in{opacity:1;transform:none}
+.bt img{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.bt.t-cream img,.bt.t-bur img{inset:8% 8% 22%;width:84%;height:70%}
+.bt:hover img{transform:scale(1.045)}
+.bt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(92,15,28,0) 45%,rgba(92,15,28,.78));pointer-events:none;transition:opacity .6s}
+.bt.t-cream::after,.bt.t-bur::after,.bt.t-bur2::after{display:none}
+.bt.t-cream{background:var(--cream)}.bt.t-bur,.bt.t-bur2{background:var(--bur);color:var(--cream)}
+.bt.t-cream{color:var(--bur);box-shadow:inset 0 0 0 1px var(--track)}
+.bc,.bn,.ba{position:absolute;z-index:2}
+.bc{left:1.2rem;bottom:3.6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#f2e9da;opacity:.85}
+.bn{left:1.2rem;bottom:1rem;right:1.2rem;font-family:var(--cond);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.4vw,2.6rem);line-height:.9;color:#f2e9da}
+.t-cream .bc,.t-cream .bn{color:var(--bur)}
+.ba{top:1rem;right:1.2rem;font-style:normal;font-size:1.3rem;color:#f2e9da;transform:translate(-.4rem,.4rem);opacity:0;transition:all .5s cubic-bezier(.2,.7,.2,1)}
+.t-cream .ba{color:var(--bur)}
+.bt:hover .ba{opacity:1;transform:none}
+.bt.t-bur2 .bn,.bt.t-cream[href^=mailto] .bn{font-size:clamp(1.3rem,2vw,2.2rem)}
+}
+@media (prefers-reduced-motion:reduce){.bt{opacity:1;transform:none;transition:none}.bt img{transition:none}}
+@media (min-width:900px){.bt.t-bur img{filter:invert(1) sepia(.25)}.bt[href='#cartel'] .bn{font-size:clamp(1.2rem,1.8vw,2rem)}.bento{padding-left:0;padding-right:0;margin:0 6%}}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
+<section id="trabajos" class="bento" aria-label="Trabajos"><div class="bgrid"><a class="bt t-cream" style="grid-area:a;--d:0ms" href="#d1"><img src="uploads/movil/pclub-logo.webp" alt="" loading="lazy" style="object-fit:contain"><span class="bc">Branding</span><b class="bn">Priority Club</b><i class="ba">↗</i></a><a class="bt " style="grid-area:b;--d:70ms" href="#d2"><img src="uploads/movil/severance-lumon.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Editorial</span><b class="bn">Severance</b><i class="ba">↗</i></a><a class="bt " style="grid-area:c;--d:140ms" href="#d4"><img src="uploads/movil/octane-portada.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Revista</span><b class="bn">Octane Redesign</b><i class="ba">↗</i></a><a class="bt " style="grid-area:d;--d:210ms" href="#vanitas"><img src="uploads/movil/calavera-full.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Render 3D</span><b class="bn">Vanitas</b><i class="ba">↗</i></a><a class="bt t-bur" style="grid-area:e;--d:280ms" href="#d7"><img src="uploads/monograma-solell.svg" alt="" loading="lazy" style="object-fit:contain"><span class="bc">Branding</span><b class="bn">Solell Café</b><i class="ba">↗</i></a><a class="bt " style="grid-area:f;--d:350ms" href="#d8"><img src="uploads/movil/rv-01.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Revista</span><b class="bn">Part de la llar</b><i class="ba">↗</i></a><a class="bt " style="grid-area:g;--d:420ms" href="#cartel"><img src="uploads/movil/cartell-habitatge.webp" alt="" loading="lazy" style="object-fit:cover"><span class="bc">Cartel</span><b class="bn">La vivenda és un dret</b><i class="ba">↗</i></a><a class="bt t-bur2" style="grid-area:h;--d:490ms" href="#d6"><span class="bc">Ficha</span><b class="bn">Quién soy</b><i class="ba">↗</i></a><a class="bt t-cream" style="grid-area:i;--d:560ms" href="mailto:adria.carreteromunoz@gmail.com"><span class="bc">Abierto a proyectos</span><b class="bn">Escríbeme</b><i class="ba">↗</i></a></div></section>
 <div class="ctx" id="vanitas"><div class="lab"><span>Render 3D</span><i></i></div><h3>Vanitas</h3><dl class="fitxa"><div><dt>Año</dt><dd>2025</dd></div><div><dt>Técnica</dt><dd>Render 3D</dd></div><div><dt>Programa</dt><dd>Blender</dd></div></dl></div>
 <figure class="open"><img src="uploads/movil/calavera-full.webp" alt="Una mano ofrece una calavera que se deshace en luz rosa y amarilla" width="1800" height="753" decoding="async"></figure>
 <div class="ctx" id="cartel"><div class="lab"><span>Cartel reivindicativo · Escola Massana · 2026</span><i></i></div><h3>La vivenda és un dret, no un luxe</h3><dl class="fitxa"><div><dt>Año</dt><dd>2026</dd></div><div><dt>Técnica</dt><dd>Collage de papel y cuerda</dd></div><div><dt>Encargo</dt><dd>Trabajo de cartel reivindicativo</dd></div><div><dt>Centro</dt><dd>Escola Massana</dd></div></dl></div>
@@ -289,5 +316,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mu.classLis
 
 /* rueda del ratón: desplaza las tiras en horizontal */
 document.querySelectorAll('.strip').forEach(function(t){t.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)<=Math.abs(e.deltaX)||t.scrollWidth<=t.clientWidth)return;var m=t.scrollWidth-t.clientWidth,l=t.scrollLeft;if((e.deltaY<0&&l<=0)||(e.deltaY>0&&l>=m-1))return;e.preventDefault();t.scrollLeft+=e.deltaY},{passive:false})});
+
+document.querySelectorAll('.bt').forEach(function(t){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){t.classList.add('in');o.disconnect()}},{threshold:.15}).observe(t)});
 </script>
 </body></html>
