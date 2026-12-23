@@ -308,6 +308,9 @@ section>figure.mark{grid-column:span 5}section>figure.solo,section>figure.open{g
 .vw>.ctx>.bx.ctxt{grid-column:span 5}.vw>figure.open{grid-column:span 8}
 section>header{grid-template-columns:1fr auto}
 }
+
+/* modo oscuro: un solo burdeos (el de la página); las baldosas burdeos se funden con el fondo */
+@media (prefers-color-scheme:dark){:root{--bur:#4b0b16}.lab,.bx.b1{box-shadow:none}}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
