@@ -294,6 +294,13 @@ section>header .fitxa{color:var(--cream)!important}
 .vw>.ctx>.bx.ctxt{padding:3rem 6%}
 .vw>.ctx>.bx.ctxt .fitxa{margin-top:1.6rem;max-width:26rem}
 }
+
+/* cada proyecto ocupa como mínimo el 100% de la altura de la pantalla */
+@media (min-width:900px){
+section,.vw{min-height:100vh;min-height:100svh;align-content:stretch}
+section>header{align-content:end}
+.vw>.ctx>.bx.ctxt{justify-content:center}
+}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
