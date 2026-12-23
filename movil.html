@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2e9da" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#4b0b16" media="(prefers-color-scheme: dark)"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Adrià Carretero — Portfolio</title>
 <style>@font-face{font-family:'Archivo Cond';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(uploads/fonts/archivo-wdth.woff2) format('woff2')}
@@ -130,6 +130,32 @@ figure.mark{margin:0 6% 4%}figure.mark img{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){.rv.slow{opacity:1;transform:none;transition:none}}
 .fitxa{margin:6% 7% 0;padding:0;font-size:.9rem}.fitxa div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.25rem;padding:.8rem 0;border-top:1px solid var(--track)}.fitxa dt{flex:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding-top:.15rem}.fitxa dd{margin:0}header .fitxa{margin:5% 6% 0}header .fitxa div{align-items:flex-start;text-align:left}#lbx{background:none;border:2px solid #e9e0cc;color:#e9e0cc;width:2.6rem;height:2.6rem;font-size:1.1rem;cursor:pointer}
 @media (prefers-color-scheme:dark){.mono img{filter:invert(1)}}
+
+/* ===== editorial burdeos + crema ===== */
+:root{--bg:#f2e9da;--ink:#5c0f1c;--body:#33201f;--body2:#43302d;--accent:#7a1426;--muted:#8d6f68;--track:#dccbb2;--bg-rgb:242,233,218;--cream:#f2e9da;--bur:#5c0f1c}
+@media (prefers-color-scheme:dark){:root{--bg:#4b0b16;--ink:#f2e9da;--body:#ecdfcb;--body2:#decfb8;--accent:#f2e9da;--muted:#c5a99f;--track:#6b1f2b;--bg-rgb:75,11,22}}
+.menu{background:var(--bur);color:var(--cream)}
+.bar.mo{background:var(--bur)}.bar.mo .brand{color:var(--cream)}.bar.mo #mn i{background:var(--cream)}
+h1{font-size:20.6vw;line-height:.82;letter-spacing:-.015em}
+h2{letter-spacing:-.01em}
+.hero .role{font-family:var(--cond);font-stretch:62%;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:1.25rem}
+.skills{letter-spacing:.16em;font-weight:500}
+/* hairline que se dibuja bajo el nombre */
+.hero h1::after{content:'';display:block;height:1px;background:var(--ink);margin-top:5%;transform:scaleX(0);transform-origin:left;animation:rule 1.6s cubic-bezier(.65,0,.2,1) 1s forwards}
+@keyframes rule{to{transform:scaleX(1)}}
+/* nombre: entrada enmascarada más lenta */
+.ln i{animation-duration:1.3s;animation-timing-function:cubic-bezier(.16,.8,.2,1)}
+/* imágenes: revelado suave con máscara + leve zoom */
+.rv.strip img,.rv.solo img,.rv.foto img,figure.rv img{clip-path:inset(0 0 100% 0);transform:scale(1.06);transition:clip-path 1.3s cubic-bezier(.65,0,.2,1) .15s,transform 1.8s cubic-bezier(.2,.7,.2,1) .15s}
+.rv.in.strip img,.rv.in.solo img,.rv.in.foto img,figure.rv.in img{clip-path:inset(0);transform:none}
+.rv.strip,.rv.solo,.rv.foto{transform:translate3d(0,1.2rem,0)}.rv.in{transform:none}
+.rv{transition-duration:1s}
+/* títulos: subida lenta */
+h2.rv{transform:translate3d(0,1.2rem,0);transition-duration:1.1s}
+::selection{background:var(--bur);color:var(--cream)}
+@media (prefers-reduced-motion:reduce){.hero h1::after{animation:none;transform:none}.rv img{clip-path:none!important;transform:none!important;transition:none}}
+.rv.solo,.rv.foto,figure.rv{overflow:hidden}
+h1{font-size:20.2vw}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1>ADRIÀ<br>CARRETERO</h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
