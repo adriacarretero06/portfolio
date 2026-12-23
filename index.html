@@ -325,6 +325,12 @@ section>header{grid-template-columns:1fr auto}
 .bx.hasfig>figure{grid-column:2;grid-row:1/span 6;align-self:center;margin:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem}
 .bx.hasfig>figure img{max-height:min(70svh,44rem);width:auto;max-width:100%}
 }
+
+/* tiras de 1-2 piezas (Octane): se ven todas a la vez, sin libro */
+.strip.duo{display:flex;flex-direction:column;align-items:center;gap:1.6rem;overflow:visible;scroll-snap-type:none}
+.strip.duo figure{width:86%}
+.strip.duo img{cursor:default}
+@media (min-width:900px){.strip.duo{flex-direction:row;justify-content:center;align-items:center;gap:4%;padding:2.4rem 6%}.strip.duo figure{width:auto;flex:0 1 42%}.strip.duo img{width:auto;max-width:100%;max-height:82svh;margin:0 auto}}
 </style></head><body>
 <div class="bar"><a class="brand" href="#top" aria-label="Inicio">ADRIÀ CARRETERO</a><button id="mn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 <div class="hero" id="top"><h1><span class="ln"><i>ADRIÀ</i></span><span class="ln"><i style="animation-delay:.14s">MUÑOZ</i></span></h1><p class="role">Creador &amp; artista visual · Barcelona</p><p class="skills">Branding · editorial · motion · 3D · producto</p></div>
@@ -479,7 +485,7 @@ wr.appendChild(st);wr.appendChild(ct);strip.appendChild(wr);var cnt=ct.querySele
 loadLib(function(){var pf=new St.PageFlip(st,{width:wide?Math.round(w/2):w,height:h,size:'fixed',showCover:true,usePortrait:!wide,drawShadow:true,maxShadowOpacity:.45,flippingTime:rm?1:850,mobileScrollSupport:false,useMouseEvents:true,autoSize:false,startPage:Math.min(start||0,d.srcs.length-1)});
 pf.loadFromHTML(st.querySelectorAll('.pg'));strip._pf=pf;pf.on('flip',function(e){cnt.textContent=(e.data+1)+' / '+d.srcs.length});cnt.textContent=(Math.min(start||0,d.srcs.length-1)+1)+' / '+d.srcs.length;
 bt[0].onclick=function(){pf.flipPrev()};bt[1].onclick=function(){pf.flipNext()}},function(){strip.classList.remove('bkon');strip.innerHTML=strip._orig})}
-function init(strip){if(strip._d)return;var imgs=[].slice.call(strip.querySelectorAll('img')),srcs=imgs.map(function(m){return m.currentSrc||m.src});strip._d={srcs:srcs,r:1.4};var pr=new Image();pr.onload=function(){strip._d.r=pr.naturalHeight/pr.naturalWidth||1.4;mount(strip,0)};pr.src=srcs[0]}
+function init(strip){if(strip._d)return;if(strip.querySelectorAll('img').length<=2){strip._d=1;strip.classList.add('duo');return}var imgs=[].slice.call(strip.querySelectorAll('img')),srcs=imgs.map(function(m){return m.currentSrc||m.src});strip._d={srcs:srcs,r:1.4};var pr=new Image();pr.onload=function(){strip._d.r=pr.naturalHeight/pr.naturalWidth||1.4;mount(strip,0)};pr.src=srcs[0]}
 var strips=[].slice.call(document.querySelectorAll('.strip'));
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);init(e.target)}})},{rootMargin:'400px 0px'});strips.forEach(function(s){io.observe(s)})}else strips.forEach(init);
 var t,lw=innerWidth>=900;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){var nw=innerWidth>=900;strips.forEach(function(s){if(!s._pf)return;var cur=0;try{cur=s._pf.getCurrentPageIndex()}catch(e){}s._av=0;s.classList.remove('bkon');s.style.paddingLeft=s.style.paddingRight='';var cs=getComputedStyle(s);s._av=0;mount(s,cur)})},300)});
